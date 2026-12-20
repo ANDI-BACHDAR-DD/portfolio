@@ -13,6 +13,8 @@ The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indon
 | HirePulse AI | Multi-tenant applicant tracking with row-level security and AI resume scoring | [hirepulse-ai-orpin.vercel.app](https://hirepulse-ai-orpin.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/hirepulse-ai) |
 | Rutekita | Express and PostgreSQL REST API with measured query improvements | [rutekita-five.vercel.app](https://rutekita-five.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/rutekita) |
 
+The site also lists earlier work: Jogja Wisata, CDR Analyzer, a warehouse management system and data science coursework.
+
 ## Built with
 
 Next.js 16 (App Router, every page static), React 19, TypeScript in strict mode, and Tailwind CSS 4. Fonts are self-hosted with `next/font/local` (Latin subsets of Bricolage Grotesque, Public Sans and JetBrains Mono, all under the SIL Open Font License; see `src/fonts`). There is no client-side JavaScript apart from the theme switch.

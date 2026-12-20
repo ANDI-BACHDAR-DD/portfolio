@@ -1,4 +1,4 @@
-import { ProjectBlock } from "@/components/project-block";
+import { ProjectBlock, Rich } from "@/components/project-block";
 import { Container } from "@/components/site-chrome";
 import { otherWork, projects } from "@/content/projects";
 import { certifications, education, experience, person, siteUrl, skills } from "@/content/site";
@@ -92,13 +92,25 @@ export default function Home() {
 
           <div className="border-t border-rule py-14">
             <h3 className="text-2xl font-semibold tracking-tight">Earlier work</h3>
-            <ul className="mt-6 grid gap-8 md:grid-cols-3">
+            <p className="mt-2 max-w-[60ch] text-muted">Coursework, research and bootcamp projects from 2025 and 2026.</p>
+            <ul className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
               {otherWork.map((w) => (
-                <li key={w.name}>
-                  <a className="link font-display text-lg font-semibold" href={w.href}>
-                    {w.name}
-                  </a>
-                  <p className="mt-1.5 text-[0.97rem] text-muted">{w.detail}</p>
+                <li key={w.name} className="flex flex-col gap-2">
+                  <h4 className="font-display text-xl font-semibold">{w.name}</h4>
+                  <p className="text-[0.97rem]">
+                    <Rich text={w.detail} />
+                  </p>
+                  <p className="text-sm text-muted">{w.stack}</p>
+                  <p className="flex gap-5 text-[0.95rem]">
+                    {w.live && (
+                      <a className="link" href={w.live}>
+                        Live demo<span className="sr-only"> of {w.name}</span>
+                      </a>
+                    )}
+                    <a className="link" href={w.code}>
+                      Source code<span className="sr-only"> of {w.name}</span>
+                    </a>
+                  </p>
                 </li>
               ))}
             </ul>

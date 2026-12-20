@@ -358,21 +358,36 @@ export const projects: Project[] = [
   },
 ];
 
-export const otherWork = [
+export type OtherWork = { name: string; detail: string; stack: string; code: string; live?: string };
+
+export const otherWork: OtherWork[] = [
   {
-    name: "Warehouse Management System",
-    detail: "Express, TypeScript, PostgreSQL and Prisma, with strict FIFO label scanning. Final project of a Universitas Gadjah Mada bootcamp, rated Excellent.",
-    href: repo("wms-fullstack-portfolio"),
+    name: "Jogja Wisata",
+    detail:
+      "Ticket booking for 62 attractions around Yogyakarta, built as one service in a graduate interoperability course. Partner services book through a versioned, OpenAPI-documented API with an `Idempotency-Key` header, and receive HMAC-signed webhooks when a booking changes.",
+    stack: "Python, Flask, SQLite, OpenAPI",
+    code: repo("Jogja_wista"),
+    live: "https://jogja-wista.vercel.app",
   },
   {
     name: "CDR Analyzer",
-    detail: "FastAPI, MongoDB and React. Turns call detail records into movement maps and contact networks, using DBSCAN clustering.",
-    href: repo("Cdr-analayzer-deceng"),
+    detail:
+      "A research tool for my master’s studies at Universitas Gadjah Mada. It turns call detail records into movement maps and contact networks, clustering locations with DBSCAN.",
+    stack: "FastAPI, MongoDB, NetworkX, React, Leaflet",
+    code: repo("tesis_andi_cdr_trajectory"),
+  },
+  {
+    name: "Warehouse Management System",
+    detail:
+      "Warehouses, suppliers, assets and storage bins behind a JWT-protected REST API, with strict FIFO label scanning. Final project of a Universitas Gadjah Mada bootcamp, rated Excellent.",
+    stack: "Next.js, Express, TypeScript, PostgreSQL, Prisma",
+    code: repo("wms-fullstack-portfolio"),
   },
   {
     name: "Data science coursework",
-    detail: "Customer churn prediction, bike-sharing analysis and other notebooks from IDCamp 2025 and Dicoding, in Python with pandas and scikit-learn.",
-    href: "https://github.com/ANDI-BACHDAR-DD?tab=repositories",
+    detail: "Customer churn prediction, bike-sharing analysis and other projects from IDCamp 2025 (Expert level) and Dicoding.",
+    stack: "Python, pandas, scikit-learn",
+    code: "https://github.com/ANDI-BACHDAR-DD?tab=repositories",
   },
 ];
 
