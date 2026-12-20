@@ -1,0 +1,55 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { person } from "@/content/site";
+
+export const Container = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
+  <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>
+);
+
+export function SiteHeader() {
+  return (
+    <header className="border-b border-rule">
+      <Container className="flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="whitespace-nowrap font-display text-base font-semibold tracking-tight sm:text-lg">
+          {person.name}
+        </Link>
+        <nav aria-label="Main" className="flex items-center gap-0.5 text-[0.95rem] sm:gap-2">
+          <Link href="/#work" className="rounded px-1.5 py-1.5 text-muted hover:text-ink sm:px-2">
+            Work
+          </Link>
+          <Link href="/#about" className="rounded px-1.5 py-1.5 text-muted hover:text-ink sm:px-2">
+            About
+          </Link>
+          <a href={person.resume} className="rounded px-1.5 py-1.5 text-muted hover:text-ink sm:px-2">
+            Resume
+          </a>
+          <ThemeToggle />
+        </nav>
+      </Container>
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-24 border-t border-rule">
+      <Container className="flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          {person.name}, {person.location}.
+        </p>
+        <p className="flex gap-4">
+          <a className="link" href={`mailto:${person.email}`}>
+            Email
+          </a>
+          <a className="link" href={person.github}>
+            GitHub
+          </a>
+          <a className="link" href={person.linkedin}>
+            LinkedIn
+          </a>
+        </p>
+      </Container>
+    </footer>
+  );
+}

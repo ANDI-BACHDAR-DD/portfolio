@@ -1,0 +1,52 @@
+# Andi Bachdar DD: portfolio
+
+The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents six projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check.
+
+## Projects on the site
+
+| Project | What it shows | Live | Code |
+| --- | --- | --- | --- |
+| RaceGate | Flash-sale registration with atomic Redis Lua locks, idempotent Midtrans webhooks, signed QR passes, offline check-in | [racegate-ticketing.vercel.app](https://racegate-ticketing.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/racegate-ticketing) |
+| ArchBoard AI | Multiplayer diagrams with Yjs CRDTs over Supabase Realtime, an AI compiler whose output is validated | [archboard-ai.vercel.app](https://archboard-ai.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/archboard-ai) |
+| FlowForge AI | Workflow automation on a queue, crash-safe runs, SSRF protection | [flowforge-ai-lyart.vercel.app](https://flowforge-ai-lyart.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/flowforge-ai) |
+| SlotPay POS | Booking and POS where PostgreSQL rejects double bookings and guards the commission ledger | [slotpay-pos.vercel.app](https://slotpay-pos.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/slotpay-pos) |
+| HirePulse AI | Multi-tenant applicant tracking with row-level security and AI resume scoring | [hirepulse-ai-orpin.vercel.app](https://hirepulse-ai-orpin.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/hirepulse-ai) |
+| Rutekita | Express and PostgreSQL REST API with measured query improvements | [rutekita-five.vercel.app](https://rutekita-five.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/rutekita) |
+
+## Built with
+
+Next.js 16 (App Router, every page static), React 19, TypeScript in strict mode, and Tailwind CSS 4. Fonts are self-hosted with `next/font/local` (Latin subsets of Bricolage Grotesque, Public Sans and JetBrains Mono, all under the SIL Open Font License; see `src/fonts`). There is no client-side JavaScript apart from the theme switch.
+
+Locally, Lighthouse on a simulated phone scores 95 for performance with a layout shift of 0, and 100 for accessibility, best practices and SEO.
+
+## Where things are
+
+| Path | Contents |
+| --- | --- |
+| `src/content/projects.ts` | Every project: summary, evidence, highlights, decisions, demo steps, limits, links |
+| `src/content/site.ts` | Contact links, skills, experience, education and certifications |
+| `src/app/page.tsx` | Home page |
+| `src/app/work/[slug]/page.tsx` | One case study per project, generated at build time |
+| `src/app/opengraph-image.tsx` | The link-preview image, rendered at build time |
+| `public/work/` | Screenshots from the live demos |
+| `public/andi-bachdar-dd-resume.pdf` | Resume offered for download |
+
+## Updating the content
+
+All text lives in the two files under `src/content`. Every claim there is copied from the project's own README or measured on its live site, so change the project's README first and copy from it. Words between backticks are shown as code.
+
+To add a project, add an entry to `projects` and a 16:10 screenshot to `public/work/`. The home page, the case-study page, the sitemap and the metadata follow automatically.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Deploy
+
+The site needs no environment variables on Vercel: canonical URLs use `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets. After connecting a custom domain, set `NEXT_PUBLIC_SITE_URL` (for example `https://andibachdar.dev`) and redeploy so the sitemap and link previews use it.

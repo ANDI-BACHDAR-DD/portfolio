@@ -1,0 +1,91 @@
+/** Facts about Andi, copied from his English CV (public/andi-bachdar-dd-resume.pdf). Keep the two in step. */
+
+export const person = {
+  name: "Andi Bachdar DD",
+  role: "Full-stack engineer",
+  location: "Yogyakarta, Indonesia",
+  email: "andibahdar44@gmail.com",
+  github: "https://github.com/ANDI-BACHDAR-DD",
+  linkedin: "https://www.linkedin.com/in/andi-bachdar-dd-62084a380",
+  resume: "/andi-bachdar-dd-resume.pdf",
+};
+
+export const siteUrl = (() => {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  if (explicit) return explicit.replace(/\/$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return vercel ? `https://${vercel}` : "http://localhost:3000";
+})();
+
+export const skills: { group: string; items: string[] }[] = [
+  {
+    group: "Back end and data integrity",
+    items: [
+      "Node.js and Express",
+      "PostgreSQL: row-level security, exclusion constraints, trigram indexes, transactions",
+      "Redis with Lua scripts",
+      "Queues and schedules with Upstash QStash",
+      "Idempotent payment webhooks (Midtrans)",
+      "REST API design, Zod validation, OpenAPI",
+    ],
+  },
+  {
+    group: "Front end and real time",
+    items: [
+      "TypeScript (strict)",
+      "Next.js App Router and React",
+      "Tailwind CSS",
+      "Yjs CRDTs over Supabase Realtime",
+      "React Flow",
+      "IndexedDB and service workers for offline use",
+    ],
+  },
+  {
+    group: "AI, testing and delivery",
+    items: [
+      "Vercel AI SDK with Gemini structured output",
+      "Prompt-injection handling and output validation",
+      "Vitest against real PostgreSQL and Redis",
+      "GitHub Actions CI",
+      "Vercel and Supabase",
+    ],
+  },
+  {
+    group: "Data analysis",
+    items: ["Python with pandas, NumPy and scikit-learn", "SQL", "Matplotlib and Seaborn", "ETL"],
+  },
+];
+
+export const experience = [
+  {
+    title: "Back End Developer (freelance)",
+    org: "PT Stechoq Robotika Indonesia",
+    place: "Sleman, Yogyakarta",
+    period: "Jun 2026 – Sep 2026",
+    points: [
+      "Built and maintained server-side applications, APIs and databases to project requirements.",
+      "Integrated APIs with front-end developers, and debugged and optimised systems for performance, security and stability.",
+      "Wrote technical documentation and supported deployments.",
+    ],
+  },
+  {
+    title: "Android Developer (intern)",
+    org: "Amikom Center and PT GIT Solution",
+    place: "Yogyakarta",
+    period: "Mar 2023 – May 2023",
+    points: ["Two-month, project-based team internship."],
+  },
+];
+
+export const education = [
+  { degree: "Master of Information Technology", school: "Universitas Gadjah Mada", period: "2025 – present" },
+  { degree: "Bachelor of Information Technology (S.Kom.)", school: "Universitas Amikom Yogyakarta", period: "2020 – 2024, GPA 3.58 of 4" },
+];
+
+export const certifications = [
+  { name: "AWS Academy Graduate: Cloud Architecting", issuer: "AWS Academy", date: "Apr 2026" },
+  { name: "Generative AI and Machine Learning Systems (150 hours)", issuer: "Microsoft Elevate", date: "Jun 2026" },
+  { name: "IDCamp 2025 Data Scientist, Expert level (110 hours)", issuer: "Indosat Ooredoo Hutchison and Dicoding", date: "May 2026" },
+  { name: "Junior Cybersecurity Analyst Career Path", issuer: "Cisco Networking Academy", date: "Jun 2026" },
+  { name: "Associate Data Scientist", issuer: "Komdigi Digital Talent", date: "Jul 2026" },
+];
