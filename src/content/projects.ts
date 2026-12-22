@@ -17,7 +17,7 @@ export type Project = {
   proof: string;
   highlights: [string, string, string];
   decisions: Decision[];
-  /** Steps on the live demo. Button names are quoted as they appear, in Indonesian, with a gloss. */
+  /** Steps on the live demo. Button names are quoted as they appear; Indonesian ones get a gloss. */
   tryIt: string[];
   limits: string[];
   stack: string[];
@@ -86,6 +86,65 @@ export const projects: Project[] = [
       code: repo("racegate-ticketing"),
       architecture: `${repo("racegate-ticketing")}#arsitektur`,
       architectureLabel: "Architecture diagram",
+    },
+  },
+  {
+    slug: "pulselake",
+    name: "PulseLake",
+    year: 2026,
+    tagline: "API monitoring with a SQL editor that is safe to open to strangers",
+    summary:
+      "Averages hide the requests that make customers leave. PulseLake collects API events, shows the slowest ones and which service was behind them, raises alerts, and lets anyone on the team question the data in SQL or plain English.",
+    proof:
+      "On the live demo, one button sends 500 requests with a failing checkout. They are stored in under 200 ms and set off two alerts, which close by themselves once the trouble has passed.",
+    highlights: [
+      "Runs SQL typed by strangers on a shared database. An allowlist checks the syntax tree, and a restricted PostgreSQL role still refuses whatever gets past it.",
+      "Answers `202` from a Redis stream and writes to PostgreSQL in bulk. Events leave Redis only after the commit, and storing one twice does nothing.",
+      "Keeps events in monthly partitions with BRIN indexes, so an expired month is dropped whole instead of deleted row by row.",
+    ],
+    decisions: [
+      {
+        title: "“Is it a SELECT?” is the wrong question",
+        body: "`SELECT pg_sleep(60)` and `SELECT * INTO copy FROM event_logs` are both SELECTs. The guard walks the whole syntax tree and refuses every table, function, type conversion and node it does not know, with a reason the person can act on.",
+      },
+      {
+        title: "The parser is not the boundary",
+        body: "A parser written in JavaScript will at some point read a query differently from PostgreSQL. So many of the attack tests skip the guard, and the database has to refuse by itself: a role that may only read events, a read-only transaction that is always rolled back, and a five-second limit.",
+      },
+      {
+        title: "The query cannot choose its project",
+        body: "Any SELECT may call `set_config()`, so a setting that names the current project could be changed by the query itself. The security policy looks the project up by transaction id instead, in a table the query cannot write.",
+      },
+      {
+        title: "No event lost, none counted twice",
+        body: "Every event gets its id before it enters Redis. If a worker dies after the commit but before clearing the stream, the next one stores the same events again and nothing changes. That also lets two workers run at once without a lock.",
+      },
+      {
+        title: "Old data leaves without hurting a neighbour",
+        body: "A monthly partition holds every project's events, so dropping it when one project's 7 days are over would erase another's 90. It is dropped only when no project needs it, and shorter retentions are enforced by deleting rows.",
+      },
+      {
+        title: "The AI has no privileges",
+        body: "Gemini writes the query, but it passes the same guard and the same sandbox as typed SQL. If PostgreSQL finds a mistake, the model gets the error back once to correct it.",
+      },
+    ],
+    tryIt: [
+      "Open the live site and press “Open the live demo”. No sign-up needed.",
+      "Press “Simulate traffic spike”, then open Alerts to see two incidents firing.",
+      "Open SQL Studio and pick an example question, or try to break it with `drop table event_logs`.",
+    ],
+    limits: [
+      "Alerts appear in the app. They are not sent by email or chat yet.",
+      "The database is on a free plan, so each project can send 25,000 events a day.",
+    ],
+    stack: ["Next.js", "TypeScript", "PostgreSQL (partitions, BRIN)", "Supabase", "Upstash Redis (Lua)", "QStash", "Drizzle ORM", "Recharts", "Vercel AI SDK", "Gemini", "Vitest"],
+    tests: "235 tests run against real PostgreSQL and Redis on every push, attacks on the SQL sandbox included.",
+    image: { src: "/work/pulselake.webp", width: 1373, height: 858, alt: "PulseLake overview: latency drawn as depth, with an outage on 20 December, a new spike at the right edge and two alerts firing" },
+    links: {
+      live: "https://pulselake-analytics.vercel.app",
+      code: repo("pulselake-analytics"),
+      architecture: `${repo("pulselake-analytics")}#how-a-query-stays-inside-its-project`,
+      architectureLabel: "How the SQL sandbox works",
     },
   },
   {

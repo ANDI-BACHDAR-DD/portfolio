@@ -66,7 +66,7 @@ export default function Home() {
                 Selected work
               </h2>
               <p className="mt-3 max-w-[46ch] text-muted">
-                Six projects from 2026. Each one runs live with a demo that needs no sign-up, has its source on GitHub, and names one piece of evidence you
+                Seven projects from 2026. Each one runs live with a demo that needs no sign-up, has its source on GitHub, and names one piece of evidence you
                 can check.
               </p>
             </div>

@@ -22,8 +22,8 @@ export const skills: { group: string; items: string[] }[] = [
     group: "Back end and data integrity",
     items: [
       "Node.js and Express",
-      "PostgreSQL: row-level security, exclusion constraints, trigram indexes, transactions",
-      "Redis with Lua scripts",
+      "PostgreSQL: row-level security, partitioning, exclusion constraints, BRIN and trigram indexes",
+      "Redis with Lua scripts and streams",
       "Queues and schedules with Upstash QStash",
       "Idempotent payment webhooks (Midtrans)",
       "REST API design, Zod validation, OpenAPI",
