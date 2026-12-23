@@ -1,7 +1,8 @@
+import Image from "next/image";
 import { ProjectBlock, Rich } from "@/components/project-block";
 import { Container } from "@/components/site-chrome";
 import { otherWork, projects } from "@/content/projects";
-import { certifications, education, experience, person, siteUrl, skills } from "@/content/site";
+import { awsCertification, certifications, education, experience, person, siteUrl, skills } from "@/content/site";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -13,6 +14,14 @@ const personJsonLd = {
   address: { "@type": "PostalAddress", addressLocality: "Yogyakarta", addressCountry: "ID" },
   alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
   sameAs: [person.github, person.linkedin],
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    name: awsCertification.name,
+    credentialCategory: "certification",
+    recognizedBy: { "@type": "Organization", name: awsCertification.issuer },
+    validFrom: awsCertification.issued,
+    expires: awsCertification.expires,
+  },
 };
 
 export default function Home() {
@@ -25,7 +34,7 @@ export default function Home() {
           I build web apps that stay correct when hundreds of people click at once.
         </h1>
         <p className="mt-8 max-w-[62ch] text-lg text-muted sm:text-xl">
-          I’m Andi, a full-stack engineer in Yogyakarta, Indonesia. I work in TypeScript, Node.js and PostgreSQL, and I’m strongest in the
+          I’m Andi, a full-stack engineer in Yogyakarta, Indonesia, and an AWS Certified Solutions Architect – Associate. I work in TypeScript, Node.js and PostgreSQL, and I’m strongest in the
           parts where a mistake costs money: concurrency, payments and access control.
         </p>
 
@@ -66,7 +75,7 @@ export default function Home() {
                 Selected work
               </h2>
               <p className="mt-3 max-w-[46ch] text-muted">
-                Eight projects from 2026. Each one runs live with a demo that needs no sign-up, has its source on GitHub, and names one piece of evidence you
+                Nine projects from 2026. Each one runs live with a demo that needs no sign-up, has its source on GitHub, and names one piece of evidence you
                 can check.
               </p>
             </div>
@@ -192,6 +201,15 @@ export default function Home() {
               </ul>
 
               <h3 className="mt-12 text-2xl font-semibold tracking-tight">Certifications</h3>
+              <div className="mt-6 flex items-center gap-5">
+                <Image src={awsCertification.badge.src} width={awsCertification.badge.width} height={awsCertification.badge.height} alt="" className="h-auto w-[5.5rem] shrink-0" />
+                <div>
+                  <p className="font-semibold">{awsCertification.name}</p>
+                  <p className="text-[0.95rem] text-muted">
+                    {awsCertification.issuer}, {awsCertification.period}.
+                  </p>
+                </div>
+              </div>
               <ul className="mt-6 flex flex-col gap-4">
                 {certifications.map((c) => (
                   <li key={c.name}>

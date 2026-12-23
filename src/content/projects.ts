@@ -207,6 +207,62 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "civitascat",
+    name: "CivitasCAT",
+    year: 2026,
+    tagline: "Practice exams for Indonesia's civil service test, timed by the server and scored by the 2026 rules",
+    summary:
+      "Applicants to Indonesia's civil service often pass the exam's limits and still go no further, because only the top places continue: three times the number of vacancies. CivitasCAT runs the computer-based test as a practice exam and shows whether a score is high enough for the job someone wants.",
+    proof:
+      "Turn off your network in the middle of a practice exam and keep answering. When it comes back, the answers are sent, and the server's clock never stopped.",
+    highlights: [
+      "Keeps the answer key out of reach in PostgreSQL: the role that serves signed-in users has no right to read scores or explanations, so a careless query fails instead of leaking.",
+      "Ranks candidates in Redis with one number that sorts like the real selection. If Redis is empty or away, PostgreSQL gives the same places.",
+      "Makes the AI pass its own test: Gemini writes questions, then solves them without the key, and only those with the same answer twice are shown.",
+    ],
+    decisions: [
+      {
+        title: "The server's clock is the only clock",
+        body: "The browser shows a countdown, but PostgreSQL compares its own time with the end of the exam in the transaction that stores each answer. Redis can turn away a request that is certainly too late. It can never end an exam early or extend one.",
+      },
+      {
+        title: "An answer is not lost on the way",
+        body: "The browser sends one request at a time, merges what changes meanwhile and tries again with growing pauses. Unsent answers stay in the browser's storage, and a reload picks them up.",
+      },
+      {
+        title: "The question bank could be guessed",
+        body: "In the first draft, the best answer was also the longest one in 82 of 110 questions. The wrong options were rewritten, and a test now checks that always choosing the longest option fails the exam.",
+      },
+      {
+        title: "The AI reads, the code decides",
+        body: "In the registration simulator, Gemini only reports what is on an example document. The verdict comes from ordinary code with the 2026 document rules, so a sentence hidden in a letter cannot ask to be accepted. With a free API key, the server sends no real person's documents to the AI.",
+      },
+      {
+        title: "The payment popup proves nothing",
+        body: "Paid access starts only from a Midtrans notification with a valid SHA-512 signature, or from the server's own request to Midtrans when that is late. Repeated notifications change nothing, and a refund ends the access.",
+      },
+    ],
+    tryIt: [
+      "Open the live site and press “Buka demo tanpa daftar” (open the demo without signing up). The interface is in Indonesian, because its users are.",
+      "Start “Mini Tryout SKD 1”, turn off your network, answer a few questions, then turn it on again and hand in.",
+      "Open the second full tryout to see scores per topic. Under “Jadi VIP” (become VIP), press “Simulasikan pembayaran” (simulate the payment) and let the AI write five questions on the weakest topic.",
+    ],
+    limits: [
+      "It is not connected to the civil service agency. Vacancies and competitors are simulated, and all questions were written for this project.",
+      "Payments run in the Midtrans sandbox, so no real money moves.",
+      "The points per answer in the situational judgement part are my own judgement and have not been reviewed by an expert.",
+    ],
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Upstash Redis", "Drizzle ORM", "Gemini", "Midtrans", "Recharts", "Vitest"],
+    tests: "191 tests run against real PostgreSQL and Redis on every push.",
+    image: { src: "/work/civitascat.webp", width: 1168, height: 730, alt: "CivitasCAT exam result: a score of 396 passes every limit but ranks 30th for 24 places, shown on a ladder of candidates" },
+    links: {
+      live: "https://civitas-cat.vercel.app",
+      code: repo("Deceng_civitas-cat"),
+      architecture: `${repo("Deceng_civitas-cat")}#how-the-parts-fit-together`,
+      architectureLabel: "Architecture diagram",
+    },
+  },
+  {
     slug: "archboard-ai",
     name: "ArchBoard AI",
     year: 2026,

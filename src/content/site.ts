@@ -83,6 +83,16 @@ export const education = [
   { degree: "Bachelor of Information Technology (S.Kom.)", school: "Universitas Amikom Yogyakarta", period: "2020 – 2024, GPA 3.58 of 4" },
 ];
 
+/** The badge comes from AWS with the certificate. After the end date, renew it or take it off the site. */
+export const awsCertification = {
+  name: "AWS Certified Solutions Architect – Associate",
+  issuer: "Amazon Web Services",
+  issued: "2026-12-23",
+  expires: "2029-12-23",
+  period: "Dec 2026, valid until Dec 2029",
+  badge: { src: "/aws-solutions-architect-associate.webp", width: 208, height: 240 },
+};
+
 export const certifications = [
   { name: "AWS Academy Graduate: Cloud Architecting", issuer: "AWS Academy", date: "Apr 2026" },
   { name: "Generative AI and Machine Learning Systems (150 hours)", issuer: "Microsoft Elevate", date: "Jun 2026" },
