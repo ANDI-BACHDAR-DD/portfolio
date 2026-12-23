@@ -23,6 +23,7 @@ export const skills: { group: string; items: string[] }[] = [
     items: [
       "Node.js and Express",
       "PostgreSQL: row-level security, partitioning, exclusion constraints, BRIN and trigram indexes",
+      "PostGIS: linear referencing, spatial indexes",
       "Redis with Lua scripts and streams",
       "Queues and schedules with Upstash QStash",
       "Idempotent payment webhooks (Midtrans)",
@@ -36,7 +37,7 @@ export const skills: { group: string; items: string[] }[] = [
       "Next.js App Router and React",
       "Tailwind CSS",
       "Yjs CRDTs over Supabase Realtime",
-      "React Flow",
+      "React Flow and MapLibre GL (3D maps)",
       "IndexedDB and service workers for offline use",
     ],
   },

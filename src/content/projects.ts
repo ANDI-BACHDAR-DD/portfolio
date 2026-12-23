@@ -89,6 +89,65 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "trailguard",
+    name: "TrailGuard Command",
+    year: 2026,
+    tagline: "Race control for mountain ultras: live positions, lost signals and rescue teams on a 3D map",
+    summary:
+      "On a 100 km mountain race, a runner without signal and a runner in trouble look the same from race control. TrailGuard knows how far along the trail everyone is, works out what happened in a dead zone, and shows which rescue team gets there first.",
+    proof:
+      "On the live demo, a four-minute race with 25 runners plays out: one disappears for 25 minutes and has her track filled in, one strays into fog, and one sends an SOS near the 3,600 m summit.",
+    highlights: [
+      "Measures every GPS signal in PostGIS against a course that uses the same trail out and back, so km 26 and km 82 at the same lake camp are never confused.",
+      "Fills in the way through a dead zone along the real trail, slower uphill than down, and marks it as a reconstruction with a confidence.",
+      "Compares rescue teams by walking time over the trail network with Dijkstra, because the closest one on the map can be on the wrong side of a ridge.",
+    ],
+    decisions: [
+      {
+        title: "Distance is a lookup, not a fraction",
+        body: "PostGIS can place a point on a line as a fraction of its flat length, but with 6,115 m of climbing that is not the distance run. A trigger stores the 3D distance from the start in every vertex, and every question about distance reads it from there.",
+      },
+      {
+        title: "The nearest point can be the wrong one",
+        body: "Where the course passes the same place twice, a position alone cannot say which pass it is. Matching only looks at the stretch a runner can have reached since their last signal.",
+      },
+      {
+        title: "The simulator does not fake the result",
+        body: "It only makes up what the beacons would send. The gap, the alerts and the projections come from the code that handles real signals. Running it exposed a real bug: a rest at an aid station could count as lying on the trail.",
+      },
+      {
+        title: "A rounding error that silenced a runner",
+        body: "On the live site one runner's signals all failed. PostGIS had returned a position of 1.0000000000000002 on a scale that ends at 1. The fraction is now kept in range, and that exact spot on the course is a regression test.",
+      },
+      {
+        title: "Families cannot see what they should hear from a person",
+        body: "The public page uses its own database role, which may read five views and no table. There is no medical column in them, and an SOS reads “Racing”. A careless query fails instead of leaking.",
+      },
+      {
+        title: "Nothing is sent before it is stored",
+        body: "The runner's page keeps every position in IndexedDB first and deletes it only after the server has confirmed it. An SOS goes first and alone, so a bad packet cannot hold it back.",
+      },
+    ],
+    tryIt: [
+      "Open the live site and press “Open the live demo”. No sign-up needed.",
+      "Open the 3D command center and press “Start live race simulation (25 runners)”.",
+      "When the SOS arrives, compare the two rescue units and send one. Then open `/live/rinjani-skyultra-100k` to see what families see.",
+    ],
+    limits: [
+      "The runners are invented and the race is a demonstration. The trail is real, from OpenStreetMap.",
+      "A browser gives no positions while the phone is locked, so a real race would need dedicated trackers.",
+    ],
+    stack: ["Next.js", "TypeScript", "PostGIS", "Supabase", "MapLibre GL", "Upstash Redis", "QStash", "Drizzle ORM", "TanStack Query", "IndexedDB", "Vitest"],
+    tests: "211 tests run against real PostGIS and Redis on every push.",
+    image: { src: "/work/trailguard.webp", width: 1400, height: 875, alt: "TrailGuard command center: a 3D map of Mount Rinjani with runners, aid stations and three rescue units, above the elevation profile. Map data © OpenStreetMap contributors" },
+    links: {
+      live: "https://trailguard-command.vercel.app",
+      code: repo("trailguard-command"),
+      architecture: `${repo("trailguard-command")}#how-a-position-becomes-a-distance`,
+      architectureLabel: "How a position becomes a distance",
+    },
+  },
+  {
     slug: "pulselake",
     name: "PulseLake",
     year: 2026,
