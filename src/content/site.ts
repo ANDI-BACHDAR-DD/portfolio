@@ -90,13 +90,37 @@ export const awsCertification = {
   issued: "2026-12-23",
   expires: "2029-12-23",
   period: "Dec 2026, valid until Dec 2029",
+  /** Andi's public badge wallet, where AWS itself confirms the certificate. */
+  verify: "https://www.credly.com/users/andi-bachdar-dd.56ddb0f6",
   badge: { src: "/aws-solutions-architect-associate.webp", width: 208, height: 240 },
 };
 
-export const certifications = [
-  { name: "AWS Academy Graduate: Cloud Architecting", issuer: "AWS Academy", date: "Apr 2026" },
-  { name: "Generative AI and Machine Learning Systems (150 hours)", issuer: "Microsoft Elevate", date: "Jun 2026" },
-  { name: "IDCamp 2025 Data Scientist, Expert level (110 hours)", issuer: "Indosat Ooredoo Hutchison and Dicoding", date: "May 2026" },
-  { name: "Junior Cybersecurity Analyst Career Path", issuer: "Cisco Networking Academy", date: "Jun 2026" },
-  { name: "Associate Data Scientist", issuer: "Komdigi Digital Talent", date: "Jul 2026" },
+/** Newest issuer first, and the newest course first within an issuer. */
+export const certifications: { issuer: string; items: { name: string; date: string }[] }[] = [
+  {
+    issuer: "AWS Academy Graduate",
+    items: [
+      { name: "Cloud Web Application Builder", date: "Oct 2026" },
+      { name: "Cloud Architecting", date: "Apr 2026" },
+    ],
+  },
+  { issuer: "Komdigi Digital Talent", items: [{ name: "Associate Data Scientist", date: "Jul 2026" }] },
+  {
+    issuer: "Cisco Networking Academy",
+    items: [
+      { name: "Junior Cybersecurity Analyst Career Path", date: "Jun 2026" },
+      { name: "Networking Devices and Initial Configuration", date: "Jan 2026" },
+      { name: "Networking Basics", date: "Jan 2026" },
+      { name: "Introduction to Cybersecurity", date: "Jan 2026" },
+    ],
+  },
+  { issuer: "Microsoft Elevate", items: [{ name: "Generative AI and Machine Learning Systems (150 hours)", date: "Jun 2026" }] },
+  { issuer: "Indosat Ooredoo Hutchison and Dicoding", items: [{ name: "IDCamp 2025 Data Scientist, Expert level (110 hours)", date: "May 2026" }] },
+  {
+    issuer: "IBM SkillsBuild",
+    items: [
+      { name: "Career Management Essentials", date: "Dec 2025" },
+      { name: "Data Classification and Summarization Using IBM Granite", date: "Aug 2025" },
+    ],
+  },
 ];

@@ -17,6 +17,7 @@ const personJsonLd = {
   hasCredential: {
     "@type": "EducationalOccupationalCredential",
     name: awsCertification.name,
+    url: awsCertification.verify,
     credentialCategory: "certification",
     recognizedBy: { "@type": "Organization", name: awsCertification.issuer },
     validFrom: awsCertification.issued,
@@ -208,18 +209,24 @@ export default function Home() {
                   <p className="text-[0.95rem] text-muted">
                     {awsCertification.issuer}, {awsCertification.period}.
                   </p>
+                  <a className="link mt-1 inline-block text-[0.95rem]" href={awsCertification.verify}>
+                    Verify on Credly
+                  </a>
                 </div>
               </div>
-              <ul className="mt-6 flex flex-col gap-4">
+              <dl className="mt-8 flex flex-col gap-5">
                 {certifications.map((c) => (
-                  <li key={c.name}>
-                    <p className="font-medium">{c.name}</p>
-                    <p className="text-[0.95rem] text-muted">
-                      {c.issuer}, {c.date}.
-                    </p>
-                  </li>
+                  <div key={c.issuer}>
+                    <dt className="font-medium">{c.issuer}</dt>
+                    {c.items.map((item) => (
+                      <dd key={item.name} className="mt-1 flex justify-between gap-4 text-[0.95rem] text-muted">
+                        <span>{item.name}</span>
+                        <span className="shrink-0 whitespace-nowrap">{item.date}</span>
+                      </dd>
+                    ))}
+                  </div>
                 ))}
-              </ul>
+              </dl>
             </div>
           </div>
         </Container>
