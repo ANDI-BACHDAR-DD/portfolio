@@ -39,6 +39,7 @@ export const skills: { group: string; items: string[] }[] = [
       "Yjs CRDTs over Supabase Realtime",
       "React Flow and MapLibre GL (3D maps)",
       "IndexedDB and service workers for offline use",
+      "WebAssembly in web workers: DuckDB and Pyodide",
     ],
   },
   {

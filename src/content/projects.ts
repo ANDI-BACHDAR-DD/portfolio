@@ -89,6 +89,66 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "statflow",
+    name: "StatFlow",
+    year: 2026,
+    tagline: "Statistics software in the browser that checks a test's assumptions before it shows a p-value",
+    summary:
+      "Statistics programs calculate whatever test you click, even when the data does not allow it. StatFlow runs a database and Python inside the browser, says when a test does not fit and which one does, and never uploads the file.",
+    proof:
+      "On the demo's clinical trial, the usual t-test finds nothing (p = .120). StatFlow says why it is the wrong test, and the one it suggests finds the effect (p = .004).",
+    highlights: [
+      "Calculates every result twice, in TypeScript and with SciPy in WebAssembly, and compares each number before it says “confirmed”.",
+      "Opens CSV, Excel, Parquet and JSON files of up to a million rows with DuckDB in a web worker, while the page draws about thirty rows.",
+      "Writes each result as an APA paragraph in English and Indonesian, a LaTeX table, a 300 DPI figure, and Python and R scripts that repeat it.",
+    ],
+    decisions: [
+      {
+        title: "Two engines that share nothing",
+        body: "Python takes a while to download, so a TypeScript engine answers first. The same columns then go to SciPy, statsmodels or scikit-learn in the browser. If the two disagree, the page shows Python's values and says how many differed. The reference numbers behind the tests were also confirmed in R.",
+      },
+      {
+        title: "The guard looks at more than a p-value",
+        body: "With thousands of cases, a normality test rejects data that is fine for a t-test, and with ten it lets nearly everything pass. The guard weighs the skewness against the sample size instead. It asks before it switches, and shows all candidate tests side by side.",
+      },
+      {
+        title: "Rows cannot leave the browser",
+        body: "The page's security policy lets it talk to its own server only, so DuckDB and Python are served from there. The server accepts counts, sums and curves, and refuses a result that still holds single cases. Categories with fewer than five cases are merged before anything is saved.",
+      },
+      {
+        title: "A script nobody ran is a guess",
+        body: "Every analysis comes with a Python and an R script. The tests generate them, run them on the original file and compare the printed numbers with the page, including a file with semicolons, decimal commas and every cleaning step.",
+      },
+      {
+        title: "A bug that only WebAssembly had",
+        body: "Large groups gave wrong results in the browser and right ones on a laptop. Counts are 32 bits wide in WebAssembly, and multiplying two of them overflowed. The CI run caught it, because it uses the same Python build as the browser.",
+      },
+      {
+        title: "The AI comments, the code calculates",
+        body: "Results are written by rules, so they say the same every time. Gemini only reviews the method and drafts a discussion, from the tables and never from rows. A draft with a number that is not in the result is sent back once and then thrown away.",
+      },
+    ],
+    tryIt: [
+      "Open the live site and press “Open the demo lab”. No sign-up needed.",
+      "Open “Randomized clinical trial”, go to Analyze and press “Run analysis”. Then press “Switch to Mann–Whitney U test”.",
+      "Back on the home page, press “Open a finished report” to see what a thesis advisor gets.",
+    ],
+    limits: [
+      "The four built-in datasets are simulated, with a known effect, so a correct analysis can be recognised.",
+      "The first analysis downloads Python once, which takes a moment on a slow connection. Safari has not been tested.",
+      "The AI reviewer runs on a free quota and can be busy. Everything else works without it.",
+    ],
+    stack: ["Next.js", "TypeScript", "DuckDB-Wasm", "Pyodide (SciPy, statsmodels)", "Web Workers", "PostgreSQL", "Supabase", "Drizzle ORM", "Vercel AI SDK", "Gemini", "Vitest"],
+    tests: "201 tests run on every push, against real PostgreSQL, DuckDB and the browser's own Python.",
+    image: { src: "/work/statflow.webp", width: 1328, height: 830, alt: "StatFlow result: a warning that Student's t test is not safe for this data, with a button to the Mann–Whitney test, above the distribution of both groups" },
+    links: {
+      live: "https://statflow-wasm.vercel.app",
+      code: repo("statflow-wasm"),
+      architecture: `${repo("statflow-wasm")}#how-it-fits-together`,
+      architectureLabel: "Architecture diagram",
+    },
+  },
+  {
     slug: "trailguard",
     name: "TrailGuard Command",
     year: 2026,
