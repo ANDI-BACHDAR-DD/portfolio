@@ -46,6 +46,7 @@ export const skills: { group: string; items: string[] }[] = [
     group: "AI, testing and delivery",
     items: [
       "Vercel AI SDK with Gemini structured output",
+      "Agents with tool calls (MCP), human approval and evaluations",
       "Prompt-injection handling and output validation",
       "Vitest against real PostgreSQL and Redis",
       "GitHub Actions CI",

@@ -68,7 +68,7 @@ export default async function CaseStudy({ params }: Props) {
               className="h-auto w-full"
             />
           </div>
-          <figcaption className="mt-3 text-sm text-muted">{project.image.alt}. Screenshot from the live demo.</figcaption>
+          <figcaption className="mt-3 text-sm text-muted">{project.image.alt}. Screenshot of the demo.</figcaption>
         </figure>
 
         <div className="mt-16 grid gap-x-12 gap-y-14 lg:grid-cols-12">

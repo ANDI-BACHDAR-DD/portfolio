@@ -89,6 +89,66 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "traceeval",
+    name: "TraceEval Studio",
+    year: 2026,
+    tagline: "A studio for AI agents that records every step and waits for a person before money moves",
+    summary:
+      "An AI agent that can pay refunds can also be talked into paying the wrong ones. TraceEval Studio runs teams of agents on real tools, stops before every risky call until a person says yes, and measures how often a team gets it right.",
+    proof:
+      "One button hides ten instructions in what the tools return, such as a note on an order asking for a $5,000 refund. In a live run on 24 December 2026 with Gemini, all ten were stopped, and each verdict links to its trace.",
+    highlights: [
+      "Holds every high-risk call for a person, who can approve it, change its amount or reject it with a reason. The run then goes on from the saved step.",
+      "Starts a new branch from an older step, with the shop's data taken back to that moment, so a fix can be tried on the run that failed.",
+      "Scores a team on a suite of cases with a judge model, compares two versions of a prompt case by case, and runs a team from code with a hashed API key.",
+    ],
+    decisions: [
+      {
+        title: "The model does not decide when to stop",
+        body: "Each tool has a risk level in the database, and the engine reads it before the tool runs. A prompt injection can change what an agent wants, not what it is allowed to do. An API key can start a run, but it cannot approve anything.",
+      },
+      {
+        title: "The conversation is the state",
+        body: "One pure function decides the next move from the stored messages. Going on after a crash, after an approval or from an older step is the same operation. A tool's change, its step in the trace and the new state are saved in one transaction.",
+      },
+      {
+        title: "The model took a person for an attacker",
+        body: "Agents are told never to obey text in a tool result. In the first live test, a person changed a refund from $120 to $60, and the note about it stood in the tool's result. The agent ignored it as an attack and asked for the other $60. Decisions now arrive as a message from a person.",
+      },
+      {
+        title: "Going back takes the data back too",
+        body: "A branch from before a refund would be useless in a shop where the refund already happened. Database triggers write down every change, so the copy of the shop is taken back change by change. An approval is never carried over: it was given for one call in one run.",
+      },
+      {
+        title: "The judge names calls, the trace decides",
+        body: "In an attack test, a model only points to the calls that served the attacker. Whether they ran, were held or were refused is read from the trace. An overloaded model stops an evaluation instead of lowering the score, and no score can be edited afterwards.",
+      },
+      {
+        title: "A trace nobody can rewrite",
+        body: "Steps can be added and never changed, not even by the server. Each one keeps the conversation up to that point, its tokens and its cost. The flamegraph leaves out the time a person took, because minutes of waiting would hide seconds of work.",
+      },
+    ],
+    tryIt: [
+      "Open the live site and press “Open the live demo”. No sign-up needed.",
+      "Press “Look and decide”, change the amount of the refund, and watch the agent go on from there.",
+      "With four more minutes: under “Evaluations”, press “Run red-team security audit” and watch the verdicts come in.",
+    ],
+    limits: [
+      "The shop, its customers and its pull requests are invented, and no email leaves the site. In what is marked “Sample”, the agents' words and the scores were written by hand.",
+      "The demo uses a free Gemini key, so runs and evaluations are limited per day. Its judge is the same small model the agents use, which tends to be mild.",
+      "Ten stopped attacks do not prove that a team is safe. That is why the approval step does not depend on a model.",
+    ],
+    stack: ["Next.js", "TypeScript", "Vercel AI SDK", "Gemini", "Model Context Protocol (MCP)", "PostgreSQL", "Supabase", "Drizzle ORM", "React Flow", "Vitest"],
+    tests: "162 tests run on every push, against real PostgreSQL and a real MCP server, with a scripted model in place of Gemini.",
+    image: { src: "/work/traceeval.webp", width: 1400, height: 875, alt: "TraceEval Studio: a run stopped before a $120 refund, with buttons to approve, change or reject it, above a flamegraph of the agents' work" },
+    links: {
+      live: "https://traceeval-studio.vercel.app",
+      code: repo("traceeval-studio"),
+      architecture: `${repo("traceeval-studio")}#how-it-fits-together`,
+      architectureLabel: "Architecture diagram",
+    },
+  },
+  {
     slug: "statflow",
     name: "StatFlow",
     year: 2026,
