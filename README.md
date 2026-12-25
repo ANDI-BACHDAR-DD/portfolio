@@ -1,6 +1,6 @@
 # Andi Bachdar DD: portfolio
 
-The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents twelve projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check.
+The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents thirteen projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check.
 
 ## Projects on the site
 
@@ -8,6 +8,7 @@ The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indon
 | --- | --- | --- | --- |
 | RaceGate | Flash-sale registration with atomic Redis Lua locks, idempotent Midtrans webhooks, signed QR passes, offline check-in | [racegate-ticketing.vercel.app](https://racegate-ticketing.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/racegate-ticketing) |
 | ChronoMove | Movement data on PostGIS and in 3D: a gap-filling method tested on 91 recorded people, a location-privacy sandbox, and phone records read only in the browser | [chronomove-mie.vercel.app](https://chronomove-mie.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/chronomove-mie) |
+| SynthMove-ETH | A synthetic city for infrastructure experiments: generated days in Zurich and Yogyakarta, link cuts with rerouting and mode choice, charger siting, and a fidelity lab that shows which published statistics the model misses | [synthmove-eth.vercel.app](https://synthmove-eth.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/synthmove-eth) |
 | TraceEval Studio | Teams of AI agents with approvals before risky calls, an append-only trace, branches from any step, scored evaluations and prompt-injection tests | [traceeval-studio.vercel.app](https://traceeval-studio.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/traceeval-studio) |
 | StatFlow | Statistics in the browser with DuckDB and Python in WebAssembly: assumption checks, results calculated twice, APA, LaTeX and scripts, and no uploads | [statflow-wasm.vercel.app](https://statflow-wasm.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/statflow-wasm) |
 | TrailGuard Command | Race control on PostGIS and a 3D map: dead-zone reconstruction, alerts, rescue routing, a live simulator and a public page without medical data | [trailguard-command.vercel.app](https://trailguard-command.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/trailguard-command) |
@@ -32,7 +33,7 @@ Locally, Lighthouse on a simulated phone scores 95 for performance with a layout
 | Path | Contents |
 | --- | --- |
 | `src/content/projects.ts` | Every project: summary, evidence, highlights, decisions, demo steps, limits, links |
-| `src/content/site.ts` | Contact links, skills, experience, education and certifications |
+| `src/content/site.ts` | Contact links, skills, experience, publications, education and certifications |
 | `src/app/page.tsx` | Home page |
 | `src/app/work/[slug]/page.tsx` | One case study per project, generated at build time |
 | `src/app/opengraph-image.tsx` | The link-preview image, rendered at build time |

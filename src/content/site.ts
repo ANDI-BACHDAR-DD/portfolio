@@ -85,6 +85,16 @@ export const education = [
   { degree: "Bachelor of Information Technology (S.Kom.)", school: "Universitas Amikom Yogyakarta", period: "2020 – 2024, GPA 3.58 of 4" },
 ];
 
+/** As registered with Crossref. */
+export const publications = [
+  {
+    authors: "A. B. D. Daimina, Widyawan and A. E. Permanasari",
+    title: "Adaptive Coordinate Gap Interpolation (ACGI): a Threshold-based Algorithm for Trajectory Reconstruction from Sparse GPS Mobility Data",
+    venue: "18th International Conference on Information Technology and Electrical Engineering (ICITEE), Lombok, 2026, pp. 341–346",
+    doi: "10.1109/ICITEE71123.2026.11831745",
+  },
+];
+
 /** The badge comes from AWS with the certificate. After the end date, renew it or take it off the site. */
 export const awsCertification = {
   name: "AWS Certified Solutions Architect – Associate",

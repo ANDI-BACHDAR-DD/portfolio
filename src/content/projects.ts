@@ -151,6 +151,68 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "synthmove",
+    name: "SynthMove-ETH",
+    year: 2026,
+    tagline: "A synthetic city for testing bridges and chargers without tracking a single person",
+    summary:
+      "To know what a closed bridge does to a city, you need to know how its people move, and few data are more personal. SynthMove-ETH generates 1,500 people who do not exist, gives each of them a day in Zurich or Yogyakarta, and lets a researcher run the experiment on them instead.",
+    proof:
+      "Cut Quaibrücke, and the same 1,500 people live their day again without it: 266 take another way, for 13.6 minutes more a day on average, and 21 change how they travel.",
+    highlights: [
+      "Generates each day from an established mobility model, exploration and preferential return, coupled to a network of rail, road and paths. The same seed gives the same people, minute by minute.",
+      "Runs two what-if experiments in the browser: cut any link and follow rerouting, mode choice and congestion, or place up to ten fast chargers. Four more in Zurich raise the low batteries that find a charger from 32% to 63%.",
+      "Tests itself in a fidelity lab, against published statistics and against its own chance variation, and exports the scorecard as a LaTeX table.",
+    ],
+    decisions: [
+      {
+        title: "The model fails its own exam, and the lab shows it",
+        body: "The pass marks were set before the first comparison with the official statistics of Zurich. Four checks are independent of the calibration, and the model passes none. The way to work misses by a hair: 15.1% off where 15% was allowed. I moved neither the limit nor the model. It compares scenarios, and it does not forecast.",
+      },
+      {
+        title: "A fitted number is no evidence",
+        body: "Mode shares and workplaces agree with the city's figures almost exactly, because the model was fitted to them. The lab marks both as fitted and leaves them out of the count. Every published figure names its source.",
+      },
+      {
+        title: "How different are two synthetic cities by chance?",
+        body: "Two populations with the same settings are never identical, so a fixed threshold would mean little. A permutation test shuffles the people 999 times and corrects for five measures. On 300 independent pairs it raised a false alarm in 1.3%, where 1% is expected.",
+      },
+      {
+        title: "Nobody changes mode without a reason",
+        body: "Redrawing everyone's choice after a cut would make people switch at random and look like an effect. Each person keeps the tastes that explain what they chose before, drawn from a truncated Gumbel distribution, and only the travel times change.",
+      },
+      {
+        title: "The anomaly radar never sees the answer",
+        body: "It gets noisy phone reports, one every 30 seconds, and has to find spoofed positions, traffic jams and detours on its own. Over 24 populations with 104,000 trips it found 135 of 144 and raised no false alarm. Real data are messier, so this is an upper bound.",
+      },
+      {
+        title: "From one track to a whole city",
+        body: "Its sister project ChronoMove repairs and protects the track of one person. SynthMove-ETH asks what can be learned about a city when no real track is used at all. Both cover Zurich and Yogyakarta, where people get around in very different ways: a third of the trips by rail, tram and bus in one, two thirds by motorbike in the other.",
+      },
+    ],
+    tryIt: [
+      "Open the live site and press “Open the live demo”. No sign-up needed.",
+      "Press “Cut a link”, choose Quaibrücke and switch between “Normal day” and “With the cut”.",
+      "Press “Place chargers” and raise the number from 4 to 10. The load curve follows.",
+      "Press “Open the fidelity lab” to see what the model gets right and wrong, with the sources.",
+    ],
+    limits: [
+      "Not a validated model of Zurich: it has too few short car trips, too few people on trams and bicycles to work, and too few trips per person. Yogyakarta could not be checked at all, because no open survey with comparable numbers was found.",
+      "The network holds the main links only. Capacities, zone weights and existing chargers are assumptions.",
+      "No real person's movements went into it, so the privacy audit demonstrates a method. It is not a certificate under the GDPR or the Swiss FADP.",
+      "An independent project, not affiliated with ETH Zurich or Universitas Gadjah Mada.",
+    ],
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "PostGIS", "Supabase", "Drizzle ORM", "MapLibre GL", "deck.gl", "Web Workers", "Vitest"],
+    tests: "119 tests run on every push, against real PostGIS. One cuts every link of both cities and checks that nobody gains time.",
+    image: { src: "/work/synthmove.webp", width: 1400, height: 875, alt: "SynthMove-ETH: Zurich in the morning peak without Quaibrücke, with synthetic people on their way, the detours glowing amber, and a panel with the extra time and the change of mode. Map data © OpenStreetMap contributors" },
+    links: {
+      live: "https://synthmove-eth.vercel.app",
+      code: repo("synthmove-eth"),
+      architecture: `${repo("synthmove-eth")}#the-model`,
+      architectureLabel: "Model and equations",
+    },
+  },
+  {
     slug: "traceeval",
     name: "TraceEval Studio",
     year: 2026,

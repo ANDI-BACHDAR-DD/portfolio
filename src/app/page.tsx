@@ -1,8 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ProjectBlock, Rich } from "@/components/project-block";
 import { Container } from "@/components/site-chrome";
 import { otherWork, projects } from "@/content/projects";
-import { awsCertification, certifications, education, experience, person, siteUrl, skills } from "@/content/site";
+import { awsCertification, certifications, education, experience, person, publications, siteUrl, skills } from "@/content/site";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -37,6 +38,21 @@ export default function Home() {
         <p className="mt-8 max-w-[62ch] text-lg text-muted sm:text-xl">
           I’m Andi, a full-stack engineer in Yogyakarta, Indonesia, and an AWS Certified Solutions Architect – Associate. I work in TypeScript, Node.js and PostgreSQL, and I’m strongest in the
           parts where a mistake costs money: concurrency, payments and access control.
+        </p>
+        <p className="mt-4 max-w-[62ch] text-lg text-muted sm:text-xl">
+          I also do research on human mobility data. From my master’s studies at Universitas Gadjah Mada comes a{" "}
+          <a className="link text-ink" href="#publication">
+            method published at ICITEE 2026
+          </a>
+          , and on my own I built two tools with public code,{" "}
+          <Link className="link text-ink" href="/work/chronomove">
+            ChronoMove
+          </Link>{" "}
+          and{" "}
+          <Link className="link text-ink" href="/work/synthmove">
+            SynthMove-ETH
+          </Link>
+          .
         </p>
 
         <div className="mt-8 flex max-w-[62ch] gap-3">
@@ -76,7 +92,7 @@ export default function Home() {
                 Selected work
               </h2>
               <p className="mt-3 max-w-[46ch] text-muted">
-                Twelve projects from 2026. Each one runs live with a demo that needs no sign-up, has its source on GitHub, and names one piece of evidence you
+                Thirteen projects from 2026. Each one runs live with a demo that needs no sign-up, has its source on GitHub, and names one piece of evidence you
                 can check.
               </p>
             </div>
@@ -187,6 +203,22 @@ export default function Home() {
                   </li>
                 ))}
               </ol>
+
+              <h3 id="publication" className="mt-12 scroll-mt-8 text-2xl font-semibold tracking-tight">
+                Publication
+              </h3>
+              <ul className="mt-6 flex flex-col gap-6">
+                {publications.map((p) => (
+                  <li key={p.doi} className="max-w-[62ch]">
+                    <p className="font-semibold">{p.title}</p>
+                    <p className="mt-1">{p.authors}</p>
+                    <p className="text-muted">{p.venue}.</p>
+                    <a className="link mt-1 inline-block break-all text-[0.95rem]" href={`https://doi.org/${p.doi}`}>
+                      doi.org/{p.doi}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="lg:col-span-5">
               <h3 className="text-2xl font-semibold tracking-tight">Education</h3>
