@@ -1,12 +1,13 @@
 # Andi Bachdar DD: portfolio
 
-The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents eleven projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check.
+The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents twelve projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check.
 
 ## Projects on the site
 
 | Project | What it shows | Live | Code |
 | --- | --- | --- | --- |
 | RaceGate | Flash-sale registration with atomic Redis Lua locks, idempotent Midtrans webhooks, signed QR passes, offline check-in | [racegate-ticketing.vercel.app](https://racegate-ticketing.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/racegate-ticketing) |
+| ChronoMove | Movement data on PostGIS and in 3D: a gap-filling method tested on 91 recorded people, a location-privacy sandbox, and phone records read only in the browser | [chronomove-mie.vercel.app](https://chronomove-mie.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/chronomove-mie) |
 | TraceEval Studio | Teams of AI agents with approvals before risky calls, an append-only trace, branches from any step, scored evaluations and prompt-injection tests | [traceeval-studio.vercel.app](https://traceeval-studio.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/traceeval-studio) |
 | StatFlow | Statistics in the browser with DuckDB and Python in WebAssembly: assumption checks, results calculated twice, APA, LaTeX and scripts, and no uploads | [statflow-wasm.vercel.app](https://statflow-wasm.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/statflow-wasm) |
 | TrailGuard Command | Race control on PostGIS and a 3D map: dead-zone reconstruction, alerts, rescue routing, a live simulator and a public page without medical data | [trailguard-command.vercel.app](https://trailguard-command.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/trailguard-command) |

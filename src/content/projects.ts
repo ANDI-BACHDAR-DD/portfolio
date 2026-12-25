@@ -89,6 +89,68 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "chronomove",
+    name: "ChronoMove",
+    year: 2026,
+    tagline: "A workbench for movement data that fills the gaps in GPS tracks and measures what hides a home",
+    summary:
+      "Phones report where people are in scattered points, with hours missing in between. ChronoMove rebuilds the missing way, reads what someone did all day from positions alone, and shows how much noise it takes to protect a home, in Zurich and in Yogyakarta.",
+    proof:
+      "On 12,418 gaps in the recorded tracks of 91 people it was not tuned on, my method ACGI‑2 is off by 232.7 m on average and map matching by 241.2 m. The protocol and the code are in the repository.",
+    highlights: [
+      "Hides up to 95% of a track and rebuilds it with five methods side by side, scored with paired tests and effect sizes.",
+      "Draws whole days as a 3D space-time cube over a street map. Every line and point opens a card with its time, distance, speed and data source.",
+      "Opens GPS files, call records (CDR) and mobile positioning data (MPD) in CSV or Excel. Phone records are read in a web worker and never leave the browser.",
+    ],
+    decisions: [
+      {
+        title: "My own published method lost, so I replaced it",
+        body: "The method from my ICITEE 2026 paper came out far behind a plain straight line on recorded tracks. It stays in the comparison exactly as published. ACGI‑2 takes the geometric median of up to four plausible journeys, along the street and straight, and its error is 46.8% lower.",
+      },
+      {
+        title: "Settings fixed before the test",
+        body: "ACGI‑2 was tuned on 91 people of the public Geolife data. The settings were written down, and only then was it run on the other 91. On the site's simulated days it only draws with map matching, and the results page says so.",
+      },
+      {
+        title: "Fresh noise does not hide a home",
+        body: "The planar Laplace mechanism protects one report, but a phone sends a thousand a day. With about 200 m of noise on every point, an attacker still finds the three simulated homes in 99% of the draws, because fresh noise averages out. One noisy answer per place brings that down to 27%.",
+      },
+      {
+        title: "Phone records stay in the browser",
+        body: "Call records are personal data, so there is no upload to protect. A web worker reads the file and keeps the rows, and the page only gets results. Homes and flows of fewer than five people are held back.",
+      },
+      {
+        title: "No number is typed in",
+        body: "One command calculates the site's benchmark with the code the pages run, and a test fails when the committed files differ. The server calculates every saved experiment again instead of trusting the browser.",
+      },
+      {
+        title: "A model may tell the way, not invent it",
+        body: "Gemini describes a route by its landmarks from sentences the code has already measured. Each sentence it returns is checked against those facts, and one that fails is replaced by the plain version.",
+      },
+    ],
+    tryIt: [
+      "Open the live site and press “Open the live demo”. No sign-up needed.",
+      "Click any line in the two cubes and walk through that person's day with the arrows on the card.",
+      "Open “Reconstruction”, drag the slider to 95%, switch to blackouts and press “The longest one” to see where each method went wrong.",
+      "Under “Phone records”, press “Try simulated CDR” to see homes, flows and how few moments give somebody away.",
+    ],
+    limits: [
+      "The ten travellers and the phone records on the site are simulated, on real streets. Only the 91-person test and the travel-mode model use recorded tracks, all from Geolife.",
+      "ACGI‑2 has not been compared with neural networks, and its version for phone records has never been tried on real ones.",
+      "The CO2 simulator borrows its effects from published studies. It compares scenarios and does not forecast.",
+      "An independent project, not affiliated with ETH Zurich or Universitas Gadjah Mada.",
+    ],
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "PostGIS", "Supabase", "Drizzle ORM", "MapLibre GL", "deck.gl", "Python", "Gemini", "Vitest"],
+    tests: "282 tests run on every push, against real PostGIS and against reference values from SciPy.",
+    image: { src: "/work/chronomove.webp", width: 1400, height: 875, alt: "ChronoMove: ten simulated days drawn as space-time cubes for Zurich and Yogyakarta, with a card on one car ride showing its time, distance, speed and GPS source" },
+    links: {
+      live: "https://chronomove-mie.vercel.app",
+      code: repo("chronomove-mie"),
+      architecture: `${repo("chronomove-mie")}#how-it-fits-together`,
+      architectureLabel: "Architecture diagram",
+    },
+  },
+  {
     slug: "traceeval",
     name: "TraceEval Studio",
     year: 2026,
