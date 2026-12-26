@@ -106,6 +106,37 @@ code {
   }
 }
 
+/* The CV: a page on the screen, two sheets of A4 on paper. Sizes on paper are in points. */
+.cv { font-size: 0.98rem; line-height: 1.55; }
+.cv-section { padding-block: 1.6rem; }
+.cv-section:last-child { padding-bottom: 0; }
+.cv-list > li + li { margin-top: 1rem; }
+.cv-tight > li + li, .cv-pairs > div + div { margin-top: 0.4rem; }
+.cv-more { margin-top: 1rem; }
+.cv-points { margin-top: 0.35rem; list-style: disc; padding-left: 1.1rem; }
+.cv-points ::marker { color: var(--accent); }
+.cv-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+.cv-link:hover { text-decoration-color: currentColor; }
+
+@page { size: A4; margin: 14mm 15mm 13mm; }
+
+@media print {
+  /* Paper is white, whatever theme the screen has. */
+  :root, [data-theme="dark"] { --paper: #fff; --surface: #fff; --ink: #15181a; --muted: #4d5359; --rule: #cfd3cb; --accent: #3340b8; color-scheme: light; }
+  body { min-height: 0; }
+  .cv { font-size: 10pt; line-height: 1.42; print-color-adjust: exact; }
+  .cv p, .cv li { text-wrap: wrap; }
+  .cv h1 { font-size: 27pt; }
+  .cv-headline { margin-top: 2.2mm; font-size: 12pt; }
+  .cv-contact { margin-top: 2.6mm; gap: 0.3mm 4.5mm; font-size: 9.5pt; }
+  .cv-photo { width: 23mm; border-radius: 1.5mm; }
+  .cv-section { grid-template-columns: 31mm minmax(0, 1fr); gap: 0 5mm; padding-block: 3mm; }
+  .cv-section h2 { font-size: 10.5pt; }
+  .cv-list > li + li, .cv-more { margin-top: 2mm; }
+  .cv-tight > li + li, .cv-pairs > div + div { margin-top: 0.6mm; }
+  .cv-pairs > div { grid-template-columns: 22mm minmax(0, 1fr); gap: 0 3mm; }
+  .cv-points { margin-top: 0.6mm; padding-left: 4mm; }
+}
 @media print {
   header nav,
   .no-print {

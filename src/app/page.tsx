@@ -44,13 +44,17 @@ export default function Home() {
           <a className="link text-ink" href="#publication">
             method published at ICITEE 2026
           </a>
-          , and on my own I built two tools with public code,{" "}
+          , and on my own I built three tools with public code,{" "}
           <Link className="link text-ink" href="/work/chronomove">
             ChronoMove
-          </Link>{" "}
-          and{" "}
+          </Link>
+          ,{" "}
           <Link className="link text-ink" href="/work/synthmove">
             SynthMove-ETH
+          </Link>{" "}
+          and{" "}
+          <Link className="link text-ink" href="/work/cognipath">
+            CogniPath-ETH
           </Link>
           .
         </p>
@@ -72,9 +76,9 @@ export default function Home() {
           <a href={`mailto:${person.email}`} className="rounded-full bg-ink px-5 py-2.5 font-medium text-paper transition-opacity hover:opacity-85">
             Email me
           </a>
-          <a href={person.resume} className="rounded-full border border-ink px-5 py-2.5 font-medium transition-colors hover:bg-ink hover:text-paper">
-            Download resume (PDF)
-          </a>
+          <Link href="/cv" className="rounded-full border border-ink px-5 py-2.5 font-medium transition-colors hover:bg-ink hover:text-paper">
+            Read my CV
+          </Link>
           <a className="link" href={person.github}>
             GitHub
           </a>
@@ -92,7 +96,7 @@ export default function Home() {
                 Selected work
               </h2>
               <p className="mt-3 max-w-[46ch] text-muted">
-                Thirteen projects from 2026. Each one runs live with a demo that needs no sign-up, has its source on GitHub, and names one piece of evidence you
+                Fourteen projects from 2026. Each one runs live with a demo that needs no sign-up, has its source on GitHub, and names one piece of evidence you
                 can check.
               </p>
             </div>

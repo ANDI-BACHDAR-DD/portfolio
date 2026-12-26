@@ -213,6 +213,68 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "cognipath",
+    name: "CogniPath-ETH",
+    year: 2026,
+    tagline: "An evacuation simulator for people who have never been in the building",
+    summary:
+      "Most evacuation models give everyone a map. In CogniPath-ETH people know only what they can see: they read signs, miss them, hesitate and follow each other. It asks what one more sign, or one closed passage, does to the way out of Zurich main station and Yogyakarta airport.",
+    proof:
+      "Close Passage Bahnhofstrasse and measure it. The same ten crowds of 1,000 people need 29.5 seconds longer until 95% are out, with a 95% confidence interval from 27.3 to 31.7.",
+    highlights: [
+      "Moves up to 1,000 people with the social force model of Helbing, Farkas and Vicsek (2000). Each has a 120° view cut off by walls, and a memory for the last four signs and landmarks.",
+      "Lets anyone drag a new sign onto the plan, turn it, and shut a passage while the crowd is walking towards it. Nobody is told, so people find out when they see it.",
+      "Runs every experiment on the same 5, 10 or 20 crowds, reports differences with confidence intervals, and exports them as a LaTeX table or CSV.",
+    ],
+    decisions: [
+      {
+        title: "Two models, because one could be wrong",
+        body: "A second, much simpler model walks people along a graph of the building. Both find that two signs help in Yogyakarta. In Zurich the simple one promises 15% and the simulation finds 2%, because the last to leave there are people who walk slowly, and no sign makes them faster. The front page shows both numbers.",
+      },
+      {
+        title: "One crowd proves nothing",
+        body: "A single run can be lucky. Two experiments therefore use the same people in the same places, and each crowd is compared with itself in a paired test. If the interval contains zero, the app says “within chance”.",
+      },
+      {
+        title: "The easiest way is not the shortest",
+        body: "The route comparator sets Dijkstra beside the simplest path of Duckham and Kulik (2003), which counts what has to be remembered instead of metres. Between Halle Löwenstrasse and Landesmuseum, one metre more saves two of three turns.",
+      },
+      {
+        title: "People walked into a dead end they knew about",
+        body: "After the first release, a crowd gathered before a closed passage. The people had seen the barrier and still went on to the last junction before turning round. Now they turn where they see it, which took 34 seconds off a test run, and an automated test keeps it that way.",
+      },
+      {
+        title: "Nobody can be locked in",
+        body: "The app works out which passages a barrier would really shut, and refuses a closure that leaves anyone without a way out. An escalator does not count as one, because not everyone can use it.",
+      },
+      {
+        title: "No secret in the deployment",
+        body: "The site holds no database password and no service key. PostgreSQL's row-level security decides from the signed token what each person may see, and visitors of the shared demo account never see each other's experiments.",
+      },
+    ],
+    tryIt: [
+      "Open the live site and press “Open the live demo”. No sign-up needed.",
+      "Press play and 4×, then “See through someone’s eyes”. The building goes dark except for what this person can see.",
+      "Under “Edit”, drag a sign onto the plan or close Passage Bahnhofstrasse, and press “Measure this plan”.",
+      "Under “Routes”, press “Where the two differ most” to compare the shortest way with the simplest.",
+    ],
+    limits: [
+      "Not validated against an observed evacuation. It compares designs with each other and is no safety assessment.",
+      "The plans are schematics after the real buildings, not surveys. All measures and most signs are assumptions.",
+      "Shares and habits of the crowd, such as how long people hesitate or how often they follow others, are assumptions too, listed in the README.",
+      "An independent project, not affiliated with ETH Zurich, SBB or the airport.",
+    ],
+    stack: ["Next.js", "TypeScript", "HTML5 Canvas", "Web Workers", "PostgreSQL", "Supabase", "Drizzle ORM", "Framer Motion", "Recharts", "Vitest"],
+    tests: "93 tests run on every push, against real PostgreSQL. One bars every passage in turn and checks that everyone still gets out.",
+    image: { src: "/work/cognipath.webp", width: 1400, height: 875, alt: "CogniPath-ETH: the concourse below Zurich main station, dark except for what one first-time visitor can see, with a card that lists the signs and landmarks this person remembers" },
+    links: {
+      live: "https://cognipath-eth.vercel.app",
+      code: repo("cognipath-eth"),
+      architecture: `${repo("cognipath-eth")}#the-simulation`,
+      architectureLabel: "Model and equations",
+    },
+  },
+  {
     slug: "traceeval",
     name: "TraceEval Studio",
     year: 2026,

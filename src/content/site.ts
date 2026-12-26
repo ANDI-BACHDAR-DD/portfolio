@@ -1,4 +1,4 @@
-/** Facts about Andi, copied from his English CV (public/andi-bachdar-dd-resume.pdf). Keep the two in step. */
+/** Facts about Andi for the home page. The CV has its own texts in cv.ts. Keep the two in step. */
 
 export const person = {
   name: "Andi Bachdar DD",
@@ -7,7 +7,6 @@ export const person = {
   email: "andibahdar44@gmail.com",
   github: "https://github.com/ANDI-BACHDAR-DD",
   linkedin: "https://www.linkedin.com/in/andi-bachdar-dd-62084a380",
-  resume: "/andi-bachdar-dd-resume.pdf",
 };
 
 export const siteUrl = (() => {

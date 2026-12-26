@@ -9,7 +9,7 @@ export const Container = ({ children, className = "" }: { children: ReactNode; c
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-rule">
+    <header className="border-b print:hidden border-rule">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link href="/" className="whitespace-nowrap font-display text-base font-semibold tracking-tight sm:text-lg">
           {person.name}
@@ -21,9 +21,9 @@ export function SiteHeader() {
           <Link href="/#about" className="rounded px-1.5 py-1.5 text-muted hover:text-ink sm:px-2">
             About
           </Link>
-          <a href={person.resume} className="rounded px-1.5 py-1.5 text-muted hover:text-ink sm:px-2">
-            Resume
-          </a>
+          <Link href="/cv" className="rounded px-1.5 py-1.5 text-muted hover:text-ink sm:px-2">
+            CV
+          </Link>
           <ThemeToggle />
         </nav>
       </Container>
@@ -33,7 +33,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-rule">
+    <footer className="mt-24 print:hidden border-t border-rule">
       <Container className="flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
           {person.name}, {person.location}.
