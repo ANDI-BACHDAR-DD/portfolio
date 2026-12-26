@@ -22,6 +22,8 @@ export type Cv = {
   engineering: Work[];
   more: { label: string; items: { name: string; href: string; text: string }[] };
   method: string;
+  /** Has public code but no live site. */
+  coursework: { name: string; href: string; stack: string; text: string };
   skills: Pair[];
   certifications: Pair[];
   languages: Pair[];
@@ -58,7 +60,6 @@ const live = {
   slotpay: { name: "SlotPay POS", href: "https://slotpay-pos.vercel.app" },
   hirepulse: { name: "HirePulse AI", href: "https://hirepulse-ai-orpin.vercel.app" },
   rutekita: { name: "Rutekita", href: "https://rutekita-five.vercel.app" },
-  wms: { name: "Warehouse Management System", href: repo("wms-fullstack-portfolio") },
 } as const;
 
 export const cv: Record<Lang, Cv> = {
@@ -96,10 +97,11 @@ export const cv: Record<Lang, Cv> = {
       label: "Also live",
       items: [
         { ...live.trailguard, text: "race control on PostGIS" }, { ...live.pulselake, text: "API monitoring" }, { ...live.civitas, text: "practice exams" }, { ...live.archboard, text: "multiplayer diagrams" },
-        { ...live.flowforge, text: "workflow automation" }, { ...live.slotpay, text: "booking and POS" }, { ...live.hirepulse, text: "applicant tracking" }, { ...live.rutekita, text: "travel REST API" }, { ...live.wms, text: "UGM bootcamp final project, rated “Excellent”" },
+        { ...live.flowforge, text: "workflow automation" }, { ...live.slotpay, text: "booking and POS" }, { ...live.hirepulse, text: "applicant tracking" }, { ...live.rutekita, text: "travel REST API" },
       ],
     },
     method: "Personal projects from 2026, live with public code. Built with an AI coding assistant and checked with automated tests.",
+    coursework: { name: "Warehouse Management System", href: repo("wms-fullstack-portfolio"), stack: "Express, Prisma", text: "Final project of a Universitas Gadjah Mada bootcamp, rated “Excellent”. Code only." },
     skills: [
       { term: "Languages", text: "TypeScript, JavaScript, Python, SQL, Dart" },
       { term: "Back end", text: "Node.js, Express, FastAPI, REST and OpenAPI, PostgreSQL (row-level security, partitioning), PostGIS, Redis, MongoDB, Prisma, Drizzle" },
@@ -158,10 +160,11 @@ export const cv: Record<Lang, Cv> = {
       label: "Juga tayang",
       items: [
         { ...live.trailguard, text: "kendali lomba dengan PostGIS" }, { ...live.pulselake, text: "pemantauan API" }, { ...live.civitas, text: "latihan CAT CPNS" }, { ...live.archboard, text: "diagram kolaboratif" },
-        { ...live.flowforge, text: "otomasi alur kerja" }, { ...live.slotpay, text: "booking dan kasir" }, { ...live.hirepulse, text: "portal rekrutmen" }, { ...live.rutekita, text: "REST API perjalanan" }, { ...live.wms, text: "proyek akhir bootcamp UGM, predikat “Excellent”" },
+        { ...live.flowforge, text: "otomasi alur kerja" }, { ...live.slotpay, text: "booking dan kasir" }, { ...live.hirepulse, text: "portal rekrutmen" }, { ...live.rutekita, text: "REST API perjalanan" },
       ],
     },
     method: "Proyek pribadi tahun 2026, bisa dicoba langsung, kodenya terbuka. Dibuat dengan bantuan asisten AI dan diperiksa dengan tes otomatis.",
+    coursework: { name: "Warehouse Management System", href: repo("wms-fullstack-portfolio"), stack: "Express, Prisma", text: "Proyek akhir bootcamp Universitas Gadjah Mada, predikat “Excellent”. Kode saja." },
     skills: [
       { term: "Bahasa", text: "TypeScript, JavaScript, Python, SQL, Dart" },
       { term: "Back end", text: "Node.js, Express, FastAPI, REST dan OpenAPI, PostgreSQL (row-level security, partisi), PostGIS, Redis, MongoDB, Prisma, Drizzle" },

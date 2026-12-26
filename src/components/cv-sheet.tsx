@@ -87,6 +87,7 @@ export function CvSheet({ lang }: { lang: Lang }) {
           {works(c.engineering)}
           <p className="cv-more"><span className="font-semibold">{c.more.label}:</span> {c.more.items.map((m, i) => <span key={m.name}>{i > 0 && ", "}<a className="cv-link" href={m.href}>{m.name}</a> ({m.text})</span>)}.</p>
           <p className="cv-more text-muted">{c.method}</p>
+          <div className="cv-more"><p><a className="cv-link font-semibold" href={c.coursework.href}>{c.coursework.name}</a> <span className="text-muted">{c.coursework.stack}</span></p><p>{c.coursework.text}</p></div>
         </Section>
 
         <Section title={c.labels.skills}>{pairs(c.skills)}</Section>
