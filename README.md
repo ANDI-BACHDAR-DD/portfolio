@@ -1,6 +1,6 @@
 # Andi Bachdar DD: portfolio
 
-The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents fourteen projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check, and his CV in English and Indonesian.
+The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents fifteen projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check, and his CV in English and Indonesian.
 
 ## Projects on the site
 
@@ -10,6 +10,7 @@ The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indon
 | ChronoMove | Movement data on PostGIS and in 3D: a gap-filling method tested on 91 recorded people, a location-privacy sandbox, and phone records read only in the browser | [chronomove-mie.vercel.app](https://chronomove-mie.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/chronomove-mie) |
 | SynthMove-ETH | A synthetic city for infrastructure experiments: generated days in Zurich and Yogyakarta, link cuts with rerouting and mode choice, charger siting, and a fidelity lab that shows which published statistics the model misses | [synthmove-eth.vercel.app](https://synthmove-eth.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/synthmove-eth) |
 | CogniPath-ETH | Evacuation of two buildings by people who only know what they can see: social forces, 120° views, working memory, a route comparator, and experiments with confidence intervals | [cognipath-eth.vercel.app](https://cognipath-eth.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/cognipath-eth) |
+| Deceng PDF | Nine PDF tools that run in the browser and never upload a file: scan, convert, compress with text kept, sign, clean metadata, AES-256 lock, all working offline | [deceng-pdf.vercel.app](https://deceng-pdf.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-pdf) |
 | TraceEval Studio | Teams of AI agents with approvals before risky calls, an append-only trace, branches from any step, scored evaluations and prompt-injection tests | [traceeval-studio.vercel.app](https://traceeval-studio.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/traceeval-studio) |
 | StatFlow | Statistics in the browser with DuckDB and Python in WebAssembly: assumption checks, results calculated twice, APA, LaTeX and scripts, and no uploads | [statflow-wasm.vercel.app](https://statflow-wasm.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/statflow-wasm) |
 | TrailGuard Command | Race control on PostGIS and a 3D map: dead-zone reconstruction, alerts, rescue routing, a live simulator and a public page without medical data | [trailguard-command.vercel.app](https://trailguard-command.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/trailguard-command) |

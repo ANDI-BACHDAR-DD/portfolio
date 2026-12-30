@@ -275,6 +275,62 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "deceng-pdf",
+    name: "Deceng PDF",
+    year: 2026,
+    tagline: "Nine PDF tools that run inside the browser and never upload a file",
+    summary:
+      "People send ID cards, contracts and payslips to online PDF converters because an upload portal wants one PDF under 1 MB. Deceng PDF scans, converts, compresses, signs, cleans and locks documents on the person's own phone or laptop.",
+    proof:
+      "Visit the site once, then switch off the network. All nine tools still open your files, do the work and save the result.",
+    highlights: [
+      "Gets a PDF under a chosen limit such as 1 MB and keeps its text as text. Pages become pictures only when nothing else is enough, and the result says so.",
+      "Finds a sheet of paper in the camera image, straightens it, works out its true proportions and evens out shadows, all in a web worker.",
+      "Shows the author, dates, software and photo locations hidden in a PDF, removes them, and inspects the copy again before it is saved.",
+    ],
+    decisions: [
+      {
+        title: "The browser enforces the promise",
+        body: "“We don't upload” is easy to write on a page. Here the Content-Security-Policy allows requests to this site and to the account database, and nowhere else. A second guard in the page refuses to send binary data, and no table has a column for a document or a file name.",
+      },
+      {
+        title: "Compression that leaves text alone",
+        body: "Many compressors turn each page into a picture, and the text can no longer be searched or copied. This one first drops unused objects, then draws only the pictures again, at the resolution they really have on the page. A search over ten quality steps stops at the best one that fits.",
+      },
+      {
+        title: "A photo knows the shape of the paper",
+        body: "Straightening a page photographed at an angle can leave it stretched. The vanishing points of its edges give the focal length and with it the true aspect ratio, a method Zhang and He published in 2007.",
+      },
+      {
+        title: "The saved file is checked, not the preview",
+        body: "A watermark looked right on screen while the saved PDF had lost most of its letters: the library had cut the font down too far. I found it by drawing the saved file with a second PDF program. A small font now goes in whole, and a test compares it byte by byte.",
+      },
+      {
+        title: "An account keeps drawings, not documents",
+        body: "Everything works without signing in. Those who do sign in keep their signatures and watermark texts for next time, behind row-level security. The policies are tested against an embedded PostgreSQL, with one user trying to read another's rows.",
+      },
+    ],
+    tryIt: [
+      "Open “Sign & watermark” on the live site and choose any PDF. No sign-up needed. Press “New signature” and draw one with your finger or mouse.",
+      "Open “Compress & resize”, choose “1 MB”, and drag the divider across the page to compare before and after.",
+      "Switch off the network, open “Lock & unlock” and give the PDF a password.",
+    ],
+    limits: [
+      "A placed signature is a picture of a signature, not a certified electronic one.",
+      "The scanner finds a light page on a darker surface. Elsewhere, the corners are set by hand.",
+      "Tested in Chrome, on desktop and at phone sizes. Safari and Firefox have not been tested.",
+    ],
+    stack: ["Next.js", "TypeScript", "Web Workers", "WebAssembly (qpdf)", "pdf-lib", "PDF.js", "SheetJS", "Service worker (PWA)", "Supabase", "Vitest"],
+    tests: "155 automated tests, including the database policies on an embedded PostgreSQL.",
+    image: { src: "/work/deceng-pdf.webp", width: 1400, height: 875, alt: "Deceng PDF with a loan agreement open: a drawn signature placed above the borrower's name and a diagonal watermark that reads “For verification only”" },
+    links: {
+      live: "https://deceng-pdf.vercel.app",
+      code: repo("deceng-pdf"),
+      architecture: `${repo("deceng-pdf")}#how-the-privacy-promise-is-kept`,
+      architectureLabel: "Architecture diagram",
+    },
+  },
+  {
     slug: "traceeval",
     name: "TraceEval Studio",
     year: 2026,

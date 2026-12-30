@@ -49,6 +49,7 @@ const base = {
   chronomove: { name: "ChronoMove", href: "https://chronomove-mie.vercel.app", code: repo("chronomove-mie"), stack: "TypeScript, Python, PostGIS, deck.gl" },
   racegate: { name: "RaceGate", href: "https://racegate-ticketing.vercel.app", code: repo("racegate-ticketing"), stack: "Next.js, PostgreSQL, Redis Lua, Midtrans" },
   traceeval: { name: "TraceEval Studio", href: "https://traceeval-studio.vercel.app", code: repo("traceeval-studio"), stack: "Next.js, PostgreSQL, Gemini, MCP" },
+  deceng: { name: "Deceng PDF", href: "https://deceng-pdf.vercel.app", code: repo("deceng-pdf"), stack: "Next.js, WebAssembly, Web Workers, Supabase" },
   statflow: { name: "StatFlow", href: "https://statflow-wasm.vercel.app", code: repo("statflow-wasm"), stack: "Next.js, DuckDB, Pyodide" },
 } as const;
 const live = {
@@ -91,6 +92,7 @@ export const cv: Record<Lang, Cv> = {
     engineering: [
       { ...base.racegate, text: "Race registration for flash sales. When 50 bots race for the last 3 places, exactly 3 get one. Idempotent payment webhooks, offline QR check-in, 67 automated tests." },
       { ...base.traceeval, text: "AI agents that wait for a person before money moves, with full traces, scored evaluations and prompt-injection tests. 162 automated tests." },
+      { ...base.deceng, text: "Nine PDF tools that run entirely in the browser, from scanning and compressing to signing and AES-256 locking. No uploads, works offline, 155 automated tests." },
       { ...base.statflow, text: "Statistics in the browser that checks a test’s assumptions first and calculates every result twice, in TypeScript and SciPy." },
     ],
     more: {
@@ -154,6 +156,7 @@ export const cv: Record<Lang, Cv> = {
     engineering: [
       { ...base.racegate, text: "Pendaftaran lomba lari yang tahan war tiket. Saat 50 bot berebut 3 tempat terakhir, tepat 3 yang dapat. Webhook pembayaran idempoten, check-in QR offline, 67 tes." },
       { ...base.traceeval, text: "Agen AI yang menunggu persetujuan manusia sebelum uang berpindah, dengan jejak lengkap, evaluasi berskor, dan uji prompt injection. 162 tes otomatis." },
+      { ...base.deceng, text: "Sembilan alat PDF yang berjalan sepenuhnya di browser, dari memindai dan mengompres sampai tanda tangan dan kunci AES-256. Berkas tidak pernah diunggah, dan semuanya tetap jalan tanpa internet. 155 tes otomatis." },
       { ...base.statflow, text: "Statistik di browser yang memeriksa asumsi uji lebih dulu dan menghitung setiap hasil dua kali, dengan TypeScript dan SciPy." },
     ],
     more: {
