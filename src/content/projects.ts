@@ -303,7 +303,7 @@ export const projects: Project[] = [
       },
       {
         title: "The saved file is checked, not the preview",
-        body: "A watermark looked right on screen while the saved PDF had lost most of its letters: the library had cut the font down too far. I found it by drawing the saved file with a second PDF program. A small font now goes in whole, and a test compares it byte by byte.",
+        body: "A watermark looked right on screen while the saved PDF had lost most of its letters: the library had cut the font down too far. Drawing the saved file with a second PDF program exposed it. A small font now goes in whole, and a test compares it byte by byte.",
       },
       {
         title: "An account keeps drawings, not documents",
