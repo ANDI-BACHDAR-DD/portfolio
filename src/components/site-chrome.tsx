@@ -10,18 +10,18 @@ export const Container = ({ children, className = "" }: { children: ReactNode; c
 export function SiteHeader() {
   return (
     <header className="border-b print:hidden border-rule">
-      <Container className="flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="whitespace-nowrap font-display text-base font-semibold tracking-tight sm:text-lg">
+      <Container className="flex h-16 items-center justify-between gap-2 sm:gap-4">
+        <Link href="/" className="whitespace-nowrap font-display text-base max-[359px]:text-sm font-semibold tracking-tight sm:text-lg">
           {person.name}
         </Link>
-        <nav aria-label="Main" className="flex items-center gap-0.5 text-[0.95rem] sm:gap-2">
-          <Link href="/#work" className="rounded px-1.5 py-1.5 text-muted hover:text-ink sm:px-2">
+        <nav aria-label="Main" className="flex items-center gap-0.5 text-[0.95rem] max-[359px]:text-sm sm:gap-2">
+          <Link href="/#work" className="rounded px-1.5 py-1.5 text-muted hover:text-ink max-[359px]:px-1 sm:px-2">
             Work
           </Link>
-          <Link href="/#about" className="rounded px-1.5 py-1.5 text-muted hover:text-ink sm:px-2">
+          <Link href="/#about" className="rounded px-1.5 py-1.5 text-muted hover:text-ink max-[359px]:px-1 sm:px-2">
             About
           </Link>
-          <Link href="/cv" className="rounded px-1.5 py-1.5 text-muted hover:text-ink sm:px-2">
+          <Link href="/cv" className="rounded px-1.5 py-1.5 text-muted hover:text-ink max-[359px]:px-1 sm:px-2">
             CV
           </Link>
           <ThemeToggle />
