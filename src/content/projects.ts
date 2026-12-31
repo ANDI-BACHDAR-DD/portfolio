@@ -738,6 +738,66 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "deceng-pasal",
+    name: "Deceng Pasal",
+    year: 2026,
+    tagline: "Reads a contract clause by clause before you sign it, and tells later whether the PDF is still the same",
+    summary:
+      "Employees, tenants and freelancers in Indonesia often sign contracts that they don't fully understand. Deceng Pasal marks the clauses that are lopsided, explains them with the article of the law, and drafts the message with which to negotiate. It also writes balanced agreements and works out what is due when a job ends.",
+    proof:
+      "Open “Cocokkan” (match) and press “Coba dengan dua contoh” (try two examples). Two PDFs look alike, but their SHA-256 codes differ, and the app names the five passages that changed, such as a fee of Rp18,000,000 that became Rp8,000,000.",
+    highlights: [
+      "Reads PDFs, scans and photos in the browser and answers at once with 45 fixed rules for employment, rent, service and loan contracts.",
+      "Sends clauses to Gemini only on request, after taking out names and numbers it recognises, and shows the exact text before it goes.",
+      "Fingerprints a signed PDF with SHA-256, exports a certificate, and compares two versions word by word.",
+    ],
+    decisions: [
+      {
+        title: "The model cannot invent a law",
+        body: "Gemini picks references by id from a catalogue of articles that were looked up. An unknown id is dropped, a quote that isn't in the clause is not underlined, and a clause that the fixed rules object to is never shown as fair because the model says so.",
+      },
+      {
+        title: "No finding is not a good score",
+        body: "The score follows a fixed formula in which fair clauses add nothing, so ten harmless clauses can't hide one trap. When the rules find nothing the score stays empty, because that is not the same as being safe.",
+      },
+      {
+        title: "The templates have to pass the audit",
+        body: "A test draws every variant of the five agreements and runs the rules of the app over them. None may object, and none may leave a gap in its numbering.",
+      },
+      {
+        title: "A different code is explained",
+        body: "A PDF gets another digest when somebody changes a sum, and also when somebody just saves it again. The app therefore compares the words as well and says which of the two it sees.",
+      },
+      {
+        title: "Checked against the law in force",
+        body: "The severance tables follow Law 27 of 2026, which applies since 28 October 2026. Each amount shows its formula and its article, so an employee can compare it with the figures of the company.",
+      },
+    ],
+    tryIt: [
+      "Open the live site and choose the first sample, an invented employment contract. No sign-up is needed. The app is in Indonesian.",
+      "Press “Masalah berikutnya” (next problem) and open “Kalimat negosiasi” for the message to send.",
+      "Go to “Buat” (create), press “Isi dengan contoh” (fill in the example) and download the PDF.",
+      "Go to “Hitung” (calculate), choose “Karyawan tetap” (permanent employee) and a reason.",
+      "Go to “Cocokkan” and compare the two examples.",
+    ],
+    limits: [
+      "It is an educational tool. No lawyer has reviewed its judgements or its templates.",
+      "Law 27 of 2026 was read in an unofficial copy, so the tables should be compared with the official text before anybody relies on them.",
+      "The fixed rules know common wordings only and miss traps that are phrased in an unusual way.",
+      "A matching digest proves the same content. It doesn't prove who signed or when.",
+      "The optional archive was tested against PostgreSQL and a stand-in for the account server. It is not switched on on the live site.",
+    ],
+    stack: ["Next.js", "TypeScript", "Gemini", "Vercel AI SDK", "Zod", "PDF.js", "Tesseract.js", "jsPDF", "Web Crypto", "Zustand", "Supabase", "PostgreSQL (RLS)", "Service worker (PWA)", "Vitest", "PGlite"],
+    tests: "202 automated tests, including the rules with harmful and harmless sentences, real PDFs that are made and read back, single changed bits, and the database rules.",
+    image: { src: "/work/deceng-pasal.webp", width: 1400, height: 875, alt: "Deceng Pasal on a sample employment contract: a fairness score of 47 out of 100, four high-risk clauses, and a strip that shows each clause in the colour of its verdict" },
+    links: {
+      live: "https://deceng-pasal.vercel.app",
+      code: repo("deceng-pasal"),
+      architecture: `${repo("deceng-pasal")}#how-a-contract-is-checked`,
+      architectureLabel: "Architecture diagram",
+    },
+  },
+  {
     slug: "traceeval",
     name: "TraceEval Studio",
     year: 2026,

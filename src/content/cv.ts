@@ -21,6 +21,7 @@ export type Cv = {
   research: Work[];
   engineering: Work[];
   more: { label: string; items: { name: string; href: string; text: string }[] };
+  /** Stands under the research software and covers the engineering projects, too. */
   method: string;
   /** Has public code but no live site. */
   coursework: { name: string; href: string; text: string };
@@ -56,6 +57,7 @@ const base = {
   obat: { name: "Deceng Obat", href: "https://deceng-obat.vercel.app", code: repo("deceng-obat"), stack: "Next.js, IndexedDB, Gemini, Supabase" },
   trip: { name: "Deceng Trip", href: "https://deceng-trip.vercel.app", code: repo("deceng-trip"), stack: "Next.js, IndexedDB, Web Crypto, Gemini" },
   kas: { name: "Deceng Kas", href: "https://deceng-kas.vercel.app", code: repo("deceng-kas"), stack: "Next.js, IndexedDB, Gemini, Supabase" },
+  pasal: { name: "Deceng Pasal", href: "https://deceng-pasal.vercel.app", code: repo("deceng-pasal"), stack: "Next.js, Gemini, PDF.js, Web Crypto" },
   kompas: { name: "Deceng Kompas", href: "https://deceng-kompas.vercel.app", code: repo("deceng-kompas"), stack: "Next.js, MapLibre, IndexedDB, Web Audio" },
 } as const;
 const live = {
@@ -94,7 +96,7 @@ export const cv: Record<Lang, Cv> = {
     research: [
       { ...base.cognipath, text: "Evacuation simulator in which people know only what they can see. On the same ten crowds, two added signs clear a model of Yogyakarta airport 12% sooner and one of Zurich main station 2% sooner. Results come with confidence intervals." },
       { ...base.synthmove, text: "Synthetic population of 1,500 people in Zurich and Yogyakarta for testing bridge closures and EV chargers without tracking anyone. Its fidelity lab reports openly which published statistics the model misses." },
-      { ...base.chronomove, text: "Rebuilds gaps in GPS tracks and measures location privacy. On 12,418 gaps of 91 people held out from tuning, my method ACGI-2 is off by 232.7 m on average, map matching by 241.2 m." },
+      { ...base.chronomove, text: "Rebuilds GPS gaps and measures location privacy. On 12,418 gaps of 91 people held out from tuning, my method ACGI-2 is off by 232.7 m on average, map matching by 241.2 m." },
     ],
     engineering: [
       { ...base.racegate, text: "Race registration: when 50 bots race for the last 3 places, exactly 3 get one. 67 tests." },
@@ -107,6 +109,7 @@ export const cv: Record<Lang, Cv> = {
       { ...base.kompas, text: "Offline volcano maps, off-trail alarm, hazard zones, SOS signals. 314 tests." },
       { ...base.trip, text: "Trips offline: tickets, bag weights, debts settled in fewest transfers. 86 tests." },
       { ...base.kas, text: "Turns one sentence into expenses, and says what is safe to spend. 223 tests." },
+      { ...base.pasal, text: "Flags unfair contract clauses, drafts fair ones, detects altered PDFs. 202 tests." },
     ],
     more: {
       label: "Also live",
@@ -115,7 +118,7 @@ export const cv: Record<Lang, Cv> = {
         { ...live.flowforge, text: "workflows" }, { ...live.slotpay, text: "booking and POS" }, { ...live.hirepulse, text: "hiring" }, { ...live.rutekita, text: "travel API" },
       ],
     },
-    method: "Personal projects, 2026, with public code. AI-assisted, with automated tests.",
+    method: "Personal projects (research and apps), 2026: public code, AI-assisted, automated tests.",
     coursework: { name: "Warehouse Management System", href: repo("wms-fullstack-portfolio"), text: "UGM bootcamp project, rated “Excellent” (code only)" },
     skills: [
       { term: "Languages", text: "TypeScript, JavaScript, Python, SQL, Dart" },
@@ -162,9 +165,9 @@ export const cv: Record<Lang, Cv> = {
     ],
     publication: { text: paper, note: "Terbit dengan nama lengkap saya, Andi Bachdar Dachlan Daimina.", doi },
     research: [
-      { ...base.cognipath, text: "Simulator evakuasi yang orang-orangnya hanya tahu apa yang mereka lihat. Pada sepuluh kerumunan yang sama, dua rambu tambahan mempercepat evakuasi model bandara Yogyakarta 12% dan model stasiun Zurich 2%. Hasilnya disertai selang kepercayaan." },
+      { ...base.cognipath, text: "Simulator evakuasi yang orang-orangnya hanya tahu apa yang mereka lihat. Pada sepuluh kerumunan yang sama, dua rambu tambahan mempercepat evakuasi model bandara Yogyakarta 12% dan model stasiun Zurich 2%, dengan selang kepercayaan." },
       { ...base.synthmove, text: "Populasi sintetis 1.500 orang di Zurich dan Yogyakarta untuk menguji penutupan jembatan dan lokasi pengisian mobil listrik tanpa melacak siapa pun. Statistik resmi yang tidak dicapai modelnya ditampilkan apa adanya." },
-      { ...base.chronomove, text: "Memulihkan celah pada jejak GPS dan mengukur privasi lokasi. Pada 12.418 celah dari 91 orang di luar data penyetelan, metode saya ACGI-2 rata-rata meleset 232,7 m, sedangkan map matching 241,2 m." },
+      { ...base.chronomove, text: "Memulihkan celah GPS dan menguji privasi lokasi. Pada 12.418 celah 91 orang di luar data penyetelan, metode saya ACGI-2 rata-rata meleset 232,7 m, map matching 241,2 m." },
     ],
     engineering: [
       { ...base.racegate, text: "Pendaftaran lomba: 50 bot berebut 3 tempat terakhir, tepat 3 yang dapat. 67 tes." },
@@ -177,6 +180,7 @@ export const cv: Record<Lang, Cv> = {
       { ...base.kompas, text: "Peta gunung offline, alarm keluar jalur, zona bahaya, sinyal SOS. 314 tes." },
       { ...base.trip, text: "Perjalanan offline: tiket, berat koper, patungan dengan transfer tersedikit. 86 tes." },
       { ...base.kas, text: "Satu kalimat jadi catatan keuangan, plus jatah aman belanja harian. 223 tes." },
+      { ...base.pasal, text: "Menandai pasal kontrak yang berat sebelah dan PDF yang diubah. 202 tes." },
     ],
     more: {
       label: "Juga tayang",
@@ -185,7 +189,7 @@ export const cv: Record<Lang, Cv> = {
         { ...live.flowforge, text: "alur kerja" }, { ...live.slotpay, text: "booking dan kasir" }, { ...live.hirepulse, text: "rekrutmen" }, { ...live.rutekita, text: "API perjalanan" },
       ],
     },
-    method: "Proyek pribadi 2026, kode terbuka. Dibuat dengan bantuan asisten AI, diuji otomatis.",
+    method: "Proyek pribadi (riset dan aplikasi), 2026: kode terbuka, dibantu AI, diuji otomatis.",
     coursework: { name: "Warehouse Management System", href: repo("wms-fullstack-portfolio"), text: "proyek akhir bootcamp UGM, “Excellent” (kode saja)" },
     skills: [
       { term: "Bahasa", text: "TypeScript, JavaScript, Python, SQL, Dart" },

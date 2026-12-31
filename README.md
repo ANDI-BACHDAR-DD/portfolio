@@ -1,6 +1,6 @@
 # Andi Bachdar DD: portfolio
 
-The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents twenty-two projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check, and his CV in English and Indonesian.
+The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents twenty-three projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check, and his CV in English and Indonesian.
 
 ## Projects on the site
 
@@ -18,6 +18,7 @@ The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indon
 | Deceng Kompas | Offline maps of Merapi, Merbabu and Rinjani: an off-trail alarm, the way back over recorded steps, a compass with true north, hazard zones and shelters, first aid, and SOS by sound, light and text | [deceng-kompas.vercel.app](https://deceng-kompas.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-kompas) |
 | Deceng Trip | A trip in airplane mode: itinerary, encrypted tickets, bag weights with advice on what to move, and shared costs in six currencies settled with the fewest transfers | [deceng-trip.vercel.app](https://deceng-trip.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-trip) |
 | Deceng Kas | Personal finance from one typed or spoken sentence: safe to spend today, receipt scanning, bills, goals, and Excel and PDF reports | [deceng-kas.vercel.app](https://deceng-kas.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-kas) |
+| Deceng Pasal | Contracts read clause by clause: 45 fixed rules on the device, Gemini on request with references it cannot invent, negotiation messages, balanced agreements, severance under Law 27 of 2026, and SHA-256 checks that name what changed | [deceng-pasal.vercel.app](https://deceng-pasal.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-pasal) |
 | TraceEval Studio | Teams of AI agents with approvals before risky calls, an append-only trace, branches from any step, scored evaluations and prompt-injection tests | [traceeval-studio.vercel.app](https://traceeval-studio.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/traceeval-studio) |
 | StatFlow | Statistics in the browser with DuckDB and Python in WebAssembly: assumption checks, results calculated twice, APA, LaTeX and scripts, and no uploads | [statflow-wasm.vercel.app](https://statflow-wasm.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/statflow-wasm) |
 | TrailGuard Command | Race control on PostGIS and a 3D map: dead-zone reconstruction, alerts, rescue routing, a live simulator and a public page without medical data | [trailguard-command.vercel.app](https://trailguard-command.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/trailguard-command) |

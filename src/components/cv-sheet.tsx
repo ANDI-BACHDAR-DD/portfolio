@@ -73,6 +73,7 @@ export function CvSheet({ lang }: { lang: Lang }) {
 
         <Section title={c.labels.education}>
           <ul className="cv-list">{c.education.map((e) => <li key={e.title}><Line date={e.period}><span className="font-semibold">{e.title}</span></Line><p className="text-muted">{e.org}</p></li>)}</ul>
+          <p className="cv-more"><a className="cv-link font-semibold" href={c.coursework.href}>{c.coursework.name}</a> {c.coursework.text}</p>
         </Section>
 
         <Section title={c.labels.publication}>
@@ -81,13 +82,14 @@ export function CvSheet({ lang }: { lang: Lang }) {
           <p className="text-muted">{c.publication.note}</p>
         </Section>
 
-        <Section title={c.labels.research}>{works(c.research)}</Section>
+        <Section title={c.labels.research}>
+          {works(c.research)}
+          <p className="cv-more text-muted">{c.method}</p>
+        </Section>
 
         <Section title={c.labels.engineering} turn>
           {works(c.engineering)}
           <p className="cv-more"><span className="font-semibold">{c.more.label}:</span> {c.more.items.map((m, i) => <span key={m.name}>{i > 0 && ", "}<a className="cv-link" href={m.href}>{m.name}</a> ({m.text})</span>)}.</p>
-          <p className="cv-more text-muted">{c.method}</p>
-          <p className="cv-more"><a className="cv-link font-semibold" href={c.coursework.href}>{c.coursework.name}</a> {c.coursework.text}</p>
         </Section>
 
         <Section title={c.labels.skills}>{pairs(c.skills)}</Section>
