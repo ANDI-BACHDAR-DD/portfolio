@@ -1,6 +1,6 @@
 # Andi Bachdar DD: portfolio
 
-The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents twenty projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check, and his CV in English and Indonesian.
+The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents twenty-two projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check, and his CV in English and Indonesian.
 
 ## Projects on the site
 
@@ -15,7 +15,9 @@ The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indon
 | Deceng Brankas | A family vault encrypted on the device: Shamir 2-of-3 shares, a dead-man's switch, an heirs' portal, a medical card and an inheritance simulator | [deceng-brankas.vercel.app](https://deceng-brankas.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-brankas) |
 | Deceng Link & QR | QR codes that never expire, QRIS with the bill filled in, a WhatsApp queue, notes that open once, short links and bio pages | [deceng-link-qr.vercel.app](https://deceng-link-qr.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-link-qr) |
 | Deceng Obat | A medicine schedule for a family: label scanning, interaction rules that work offline, syrup doses by weight, a senior mode, an emergency card and optional sync | [deceng-obat.vercel.app](https://deceng-obat.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-obat) |
-| Deceng Kompas | Offline maps of Merapi, Merbabu and Rinjani: an off-trail alarm, the way back over recorded steps, a compass with true north, and SOS by sound, light and text. Still being built | [deceng-kompas.vercel.app](https://deceng-kompas.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-kompas) |
+| Deceng Kompas | Offline maps of Merapi, Merbabu and Rinjani: an off-trail alarm, the way back over recorded steps, a compass with true north, hazard zones and shelters, first aid, and SOS by sound, light and text | [deceng-kompas.vercel.app](https://deceng-kompas.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-kompas) |
+| Deceng Trip | A trip in airplane mode: itinerary, encrypted tickets, bag weights with advice on what to move, and shared costs in six currencies settled with the fewest transfers | [deceng-trip.vercel.app](https://deceng-trip.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-trip) |
+| Deceng Kas | Personal finance from one typed or spoken sentence: safe to spend today, receipt scanning, bills, goals, and Excel and PDF reports | [deceng-kas.vercel.app](https://deceng-kas.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-kas) |
 | TraceEval Studio | Teams of AI agents with approvals before risky calls, an append-only trace, branches from any step, scored evaluations and prompt-injection tests | [traceeval-studio.vercel.app](https://traceeval-studio.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/traceeval-studio) |
 | StatFlow | Statistics in the browser with DuckDB and Python in WebAssembly: assumption checks, results calculated twice, APA, LaTeX and scripts, and no uploads | [statflow-wasm.vercel.app](https://statflow-wasm.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/statflow-wasm) |
 | TrailGuard Command | Race control on PostGIS and a 3D map: dead-zone reconstruction, alerts, rescue routing, a live simulator and a public page without medical data | [trailguard-command.vercel.app](https://trailguard-command.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/trailguard-command) |

@@ -23,7 +23,7 @@ export type Cv = {
   more: { label: string; items: { name: string; href: string; text: string }[] };
   method: string;
   /** Has public code but no live site. */
-  coursework: { name: string; href: string; stack: string; text: string };
+  coursework: { name: string; href: string; text: string };
   skills: Pair[];
   certifications: Pair[];
   languages: Pair[];
@@ -54,6 +54,8 @@ const base = {
   brankas: { name: "Deceng Brankas", href: "https://deceng-brankas.vercel.app", code: repo("deceng-brankas"), stack: "Next.js, Web Crypto, PostgreSQL, Supabase" },
   link: { name: "Deceng Link & QR", href: "https://deceng-link-qr.vercel.app", code: repo("deceng-link-qr"), stack: "Next.js, Web Crypto, Supabase, Drizzle" },
   obat: { name: "Deceng Obat", href: "https://deceng-obat.vercel.app", code: repo("deceng-obat"), stack: "Next.js, IndexedDB, Gemini, Supabase" },
+  trip: { name: "Deceng Trip", href: "https://deceng-trip.vercel.app", code: repo("deceng-trip"), stack: "Next.js, IndexedDB, Web Crypto, Gemini" },
+  kas: { name: "Deceng Kas", href: "https://deceng-kas.vercel.app", code: repo("deceng-kas"), stack: "Next.js, IndexedDB, Gemini, Supabase" },
   kompas: { name: "Deceng Kompas", href: "https://deceng-kompas.vercel.app", code: repo("deceng-kompas"), stack: "Next.js, MapLibre, IndexedDB, Web Audio" },
 } as const;
 const live = {
@@ -95,24 +97,26 @@ export const cv: Record<Lang, Cv> = {
       { ...base.chronomove, text: "Rebuilds gaps in GPS tracks and measures location privacy. On 12,418 gaps of 91 people held out from tuning, my method ACGI-2 is off by 232.7 m on average, map matching by 241.2 m." },
     ],
     engineering: [
-      { ...base.racegate, text: "Race registration for flash sales. When 50 bots race for the last 3 places, exactly 3 get one. Idempotent payment webhooks, offline QR check-in, 67 automated tests." },
-      { ...base.traceeval, text: "AI agents that wait for a person before money moves, with full traces, scored evaluations and prompt-injection tests. 162 automated tests." },
+      { ...base.racegate, text: "Race registration: when 50 bots race for the last 3 places, exactly 3 get one. 67 tests." },
+      { ...base.traceeval, text: "AI agents that wait for a person before money moves, with full traces. 162 tests." },
       { ...base.deceng, text: "Nine PDF tools in the browser, from scanning to AES-256 locking. No uploads. 155 tests." },
       { ...base.media, text: "Compresses, trims, transcribes and makes ID photos without uploads. 179 tests." },
       { ...base.brankas, text: "Zero-knowledge family vault. Any two of three key shares open it. 111 tests." },
       { ...base.link, text: "Fills the bill into a static QRIS, and sends notes that open once. 322 tests." },
       { ...base.obat, text: "Family medicine schedule: label scans, offline interaction rules, ER card. 214 tests." },
-      { ...base.kompas, text: "Offline volcano maps, off-trail alarm, SOS signals. In development. 296 tests." },
+      { ...base.kompas, text: "Offline volcano maps, off-trail alarm, hazard zones, SOS signals. 314 tests." },
+      { ...base.trip, text: "Trips offline: tickets, bag weights, debts settled in fewest transfers. 86 tests." },
+      { ...base.kas, text: "Turns one sentence into expenses, and says what is safe to spend. 223 tests." },
     ],
     more: {
       label: "Also live",
       items: [
-        { ...live.statflow, text: "statistics in the browser" }, { ...live.trailguard, text: "race control on PostGIS" }, { ...live.pulselake, text: "API monitoring" }, { ...live.civitas, text: "practice exams" }, { ...live.archboard, text: "multiplayer diagrams" },
-        { ...live.flowforge, text: "workflow automation" }, { ...live.slotpay, text: "booking and POS" }, { ...live.hirepulse, text: "applicant tracking" }, { ...live.rutekita, text: "travel REST API" },
+        { ...live.statflow, text: "statistics" }, { ...live.trailguard, text: "race control" }, { ...live.pulselake, text: "API monitoring" }, { ...live.civitas, text: "practice exams" }, { ...live.archboard, text: "diagrams" },
+        { ...live.flowforge, text: "workflows" }, { ...live.slotpay, text: "booking and POS" }, { ...live.hirepulse, text: "hiring" }, { ...live.rutekita, text: "travel API" },
       ],
     },
     method: "Personal projects, 2026, with public code. AI-assisted, with automated tests.",
-    coursework: { name: "Warehouse Management System", href: repo("wms-fullstack-portfolio"), stack: "Express, Prisma", text: "Final project of a Universitas Gadjah Mada bootcamp, rated “Excellent”. Code only." },
+    coursework: { name: "Warehouse Management System", href: repo("wms-fullstack-portfolio"), text: "UGM bootcamp project, rated “Excellent” (code only)" },
     skills: [
       { term: "Languages", text: "TypeScript, JavaScript, Python, SQL, Dart" },
       { term: "Back end", text: "Node.js, Express, FastAPI, REST and OpenAPI, PostgreSQL (row-level security, partitioning), PostGIS, Redis, MongoDB, Prisma, Drizzle" },
@@ -163,24 +167,26 @@ export const cv: Record<Lang, Cv> = {
       { ...base.chronomove, text: "Memulihkan celah pada jejak GPS dan mengukur privasi lokasi. Pada 12.418 celah dari 91 orang di luar data penyetelan, metode saya ACGI-2 rata-rata meleset 232,7 m, sedangkan map matching 241,2 m." },
     ],
     engineering: [
-      { ...base.racegate, text: "Pendaftaran lomba lari yang tahan war tiket. Saat 50 bot berebut 3 tempat terakhir, tepat 3 yang dapat. Webhook pembayaran idempoten, check-in QR offline, 67 tes." },
-      { ...base.traceeval, text: "Agen AI yang menunggu persetujuan manusia sebelum uang berpindah, dengan jejak lengkap, evaluasi berskor, dan uji prompt injection. 162 tes otomatis." },
+      { ...base.racegate, text: "Pendaftaran lomba: 50 bot berebut 3 tempat terakhir, tepat 3 yang dapat. 67 tes." },
+      { ...base.traceeval, text: "Agen AI yang menunggu persetujuan manusia sebelum uang berpindah. 162 tes." },
       { ...base.deceng, text: "Sembilan alat PDF di browser, dari pindai sampai kunci AES-256. Tanpa unggah. 155 tes." },
       { ...base.media, text: "Kompres, potong, transkrip, dan pas foto di browser tanpa unggah. 179 tes." },
       { ...base.brankas, text: "Brankas keluarga yang tidak terbaca server. Dua dari tiga kunci membukanya. 111 tes." },
       { ...base.link, text: "Mengisi nominal ke QRIS statis dan mengirim catatan sekali buka. 322 tes." },
       { ...base.obat, text: "Jadwal obat keluarga: pindai etiket, cek interaksi offline, kartu IGD. 214 tes." },
-      { ...base.kompas, text: "Peta gunung offline, alarm keluar jalur, sinyal SOS. Masih dikembangkan. 296 tes." },
+      { ...base.kompas, text: "Peta gunung offline, alarm keluar jalur, zona bahaya, sinyal SOS. 314 tes." },
+      { ...base.trip, text: "Perjalanan offline: tiket, berat koper, patungan dengan transfer tersedikit. 86 tes." },
+      { ...base.kas, text: "Satu kalimat jadi catatan keuangan, plus jatah aman belanja harian. 223 tes." },
     ],
     more: {
       label: "Juga tayang",
       items: [
-        { ...live.statflow, text: "statistik di browser" }, { ...live.trailguard, text: "kendali lomba dengan PostGIS" }, { ...live.pulselake, text: "pemantauan API" }, { ...live.civitas, text: "latihan CAT CPNS" }, { ...live.archboard, text: "diagram kolaboratif" },
-        { ...live.flowforge, text: "otomasi alur kerja" }, { ...live.slotpay, text: "booking dan kasir" }, { ...live.hirepulse, text: "portal rekrutmen" }, { ...live.rutekita, text: "REST API perjalanan" },
+        { ...live.statflow, text: "statistik" }, { ...live.trailguard, text: "kendali lomba" }, { ...live.pulselake, text: "pemantauan API" }, { ...live.civitas, text: "latihan CAT CPNS" }, { ...live.archboard, text: "diagram" },
+        { ...live.flowforge, text: "alur kerja" }, { ...live.slotpay, text: "booking dan kasir" }, { ...live.hirepulse, text: "rekrutmen" }, { ...live.rutekita, text: "API perjalanan" },
       ],
     },
     method: "Proyek pribadi 2026, kode terbuka. Dibuat dengan bantuan asisten AI, diuji otomatis.",
-    coursework: { name: "Warehouse Management System", href: repo("wms-fullstack-portfolio"), stack: "Express, Prisma", text: "Proyek akhir bootcamp Universitas Gadjah Mada, predikat “Excellent”. Kode saja." },
+    coursework: { name: "Warehouse Management System", href: repo("wms-fullstack-portfolio"), text: "proyek akhir bootcamp UGM, “Excellent” (kode saja)" },
     skills: [
       { term: "Bahasa", text: "TypeScript, JavaScript, Python, SQL, Dart" },
       { term: "Back end", text: "Node.js, Express, FastAPI, REST dan OpenAPI, PostgreSQL (row-level security, partisi), PostGIS, Redis, MongoDB, Prisma, Drizzle" },

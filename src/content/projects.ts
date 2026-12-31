@@ -566,13 +566,13 @@ export const projects: Project[] = [
     year: 2026,
     tagline: "Mountain maps, a trail alarm and rescue signals that work without a signal",
     summary:
-      "On Indonesian volcanoes the phone signal often ends long before the trail does. Deceng Kompas stores the maps of Merapi, Merbabu and Rinjani on the phone before the hike, and shows position, climb and time left, the way back, and signals for rescuers.",
+      "On Indonesian volcanoes the phone signal often ends long before the trail does. Deceng Kompas stores the maps of Merapi, Merbabu and Rinjani on the phone before the hike, and shows position, climb and time left, the way back, hazard zones with shelters, and signals for rescuers.",
     proof:
       "Wait for “Offline ready”, switch the internet off and reload. Press “Simulate”, then “Stray 65 m”: an alarm names the distance to the trail and the direction back.",
     highlights: [
       "Draws relief and contours on the phone from a grid of heights with a checksum. The three mountains together take less than half a megabyte.",
       "Records steps and leads back along them. Loops are taken out first, so somebody lost on the way down isn't sent up to the summit again.",
-      "Sends SOS in Morse as sound and light, and writes a text message with the position. A person always presses send.",
+      "Shows the official hazard zones of Merapi and the way to a shelter outside them, and sends SOS as sound, as light and as a text message that a person has to send.",
     ],
     decisions: [
       {
@@ -592,6 +592,10 @@ export const projects: Project[] = [
         body: "A step faster than 12 m/s counts only when the next position agrees. Where nothing was recorded, the app says that the line is a guess.",
       },
       {
+        title: "Never towards the crater",
+        body: "A shelter is left out, however near, when the way there comes closer to the crater. If none remains, the app shows no arrow and says why. A test walks around the mountain in steps of 15 degrees and checks every line.",
+      },
+      {
         title: "Closed means closed",
         body: "All routes on Merapi have been closed since 2018, and the app says so on the map. Every note about access shows its source and the day it was checked.",
       },
@@ -601,20 +605,135 @@ export const projects: Project[] = [
       "Press “Stray 65 m” and follow the arrow, then press “Backtrack to trailhead”.",
       "Open “Compass” and paste a position in degrees, UTM or as a Plus Code.",
       "Open “SOS” and read the text message that would go out.",
+      "Open “Hazard & Med” for the zones and shelters of Merapi, first aid and the medical card.",
     ],
     limits: [
-      "Still being built: as of 31 December 2026, evacuation shelters, first aid and the medical card are missing.",
+      "The list of shelters covers only Sleman. For Magelang, Boyolali and Klaten no public list with positions was found.",
+      "No doctor has reviewed the first-aid guide. Each topic links to its source.",
       "The compass, the camera lamp and the message app were tested with stand-ins, not yet on real phones or on a mountain.",
-      "The circles around Merapi show distances, not the official hazard zones, which follow the valleys.",
       "It helps a map, a guide and good judgement. It doesn't replace them.",
     ],
     stack: ["Next.js", "TypeScript", "MapLibre GL", "IndexedDB", "Web Audio", "Device sensors", "World Magnetic Model", "Recharts", "Service worker (PWA)", "Vitest"],
-    tests: "296 automated tests, including NOAA's values for the magnetic model and positions converted with PROJ.",
+    tests: "314 automated tests, including NOAA's values for the magnetic model, positions converted with PROJ, and the way to every shelter.",
     image: { src: "/work/deceng-kompas.webp", width: 1400, height: 875, alt: "Deceng Kompas on Merapi: a contour map with the trail coloured by slope, and an orange alarm that says off the trail by 60 metres" },
     links: {
       live: "https://deceng-kompas.vercel.app",
       code: repo("deceng-kompas"),
       architecture: `${repo("deceng-kompas")}#how-it-stays-useful-without-a-signal`,
+      architectureLabel: "Architecture diagram",
+    },
+  },
+  {
+    slug: "deceng-trip",
+    name: "Deceng Trip",
+    year: 2026,
+    tagline: "Itinerary, tickets, bag weights and shared costs for a trip, also in airplane mode",
+    summary:
+      "On the way to an airport the plan is in one app, the boarding pass in a mail and the shared costs in a chat, and abroad there is often no connection. Deceng Trip keeps all of it on the phone, weighs the bags before the counter does, and works out who owes whom.",
+    proof:
+      "Open the Zurich sample and go to “Packing”. The checked bag is 1.2 kg too heavy, and the app names the item to move. Press “Move it” and both bags are within their limits, also with the internet switched off.",
+    highlights: [
+      "Weighs cabin bag, checked bag and running vest from the packing list, warns above 85% and says what to move when a bag is too heavy.",
+      "Splits expenses in six currencies evenly, by amount or by item, and settles them with the fewest possible transfers.",
+      "Keeps boarding passes encrypted on the phone and reads flights, trains and hotels from a pasted confirmation mail with fixed rules.",
+    ],
+    decisions: [
+      {
+        title: "The fewest transfers, not just few",
+        body: "Matching the largest debt with the largest claim can need one transfer too many. For up to 15 people the app looks for groups whose balances cancel out among themselves. A test compares the result with a search through every possible way to pay.",
+      },
+      {
+        title: "No cent gets lost",
+        body: "Amounts are whole numbers in the smallest unit of their currency, and what rounding leaves over is handed out, so the parts always add up. Each expense keeps the exchange rate of its day, so a later update doesn't change old debts.",
+      },
+      {
+        title: "One stored page for every address",
+        body: "The server can't know trips that live on a phone. The service worker therefore answers each address with one stored page, and a deep link opens in airplane mode, too.",
+      },
+      {
+        title: "It says what it did not find",
+        body: "The mail reader runs on the device and leaves a field empty instead of guessing. Gemini is an extra, and gets a text or screenshot only after somebody taps for it.",
+      },
+    ],
+    tryIt: [
+      "Open the live site. Two sample trips are already there, and no sign-up is needed.",
+      "Open the trip to Zurich, choose “Packing” and press “Move it”.",
+      "Go to “Expenses” to see the two transfers that settle everything.",
+      "Go to “Survival” for emergency numbers, phrases and the currency converter.",
+      "Wait for “Offline ready” on the first page, switch the internet off and open any page again.",
+    ],
+    limits: [
+      "Flights, prices and booking codes in the sample trips are invented.",
+      "Nobody who speaks them natively has checked the phrases, above all those in Swiss German.",
+      "The encryption of tickets protects a copied database, not a phone that somebody holds unlocked.",
+      "The optional sync was tested against PostgreSQL, not yet with real accounts. Ticket files are never synced.",
+    ],
+    stack: ["Next.js", "TypeScript", "IndexedDB", "Web Crypto", "Zod", "Gemini", "Vercel AI SDK", "PDF.js", "jsPDF", "Supabase", "PostgreSQL (RLS)", "Service worker (PWA)", "Vitest", "PGlite"],
+    tests: "86 automated tests, including a search through every way to settle a debt, and the sync with row-level security.",
+    image: { src: "/work/deceng-trip.webp", width: 1400, height: 875, alt: "The packing page of Deceng Trip for a trip to Zurich: the checked bag weighs 24.2 of 23 kg, and the app suggests moving the shirts into the cabin bag" },
+    links: {
+      live: "https://deceng-trip.vercel.app",
+      code: repo("deceng-trip"),
+      architecture: `${repo("deceng-trip")}#how-it-stays-useful-without-a-connection`,
+      architectureLabel: "Architecture diagram",
+    },
+  },
+  {
+    slug: "deceng-kas",
+    name: "Deceng Kas",
+    year: 2026,
+    tagline: "Personal finance as quick as a chat message, with one number for what is safe to spend today",
+    summary:
+      "Most people stop writing down expenses because it takes too many taps. In Deceng Kas one Indonesian sentence, typed or spoken, becomes several entries. The app then says how much can still be spent today without running short before payday.",
+    proof:
+      "Type “gajian masuk 7jt ke BCA, bayar listrik 275rb, kopi 28rb pakai GoPay” on the first page. A salary, a bill and a coffee appear with amount, category and wallet, also with the internet switched off.",
+    highlights: [
+      "Reads amounts as people write them, such as 28rb, 1,5jt, “lima puluh ribu” or “ceban”, on the device and without AI.",
+      "Divides what is left of the budget, less the open bills, by the days until payday. The money that is really there sets a second limit.",
+      "Reads receipts, QRIS confirmations and bank screenshots with Gemini, adds up the lines itself and says when they don't match the total.",
+    ],
+    decisions: [
+      {
+        title: "An unsure amount asks first",
+        body: "“kopi 28” could mean 28 or 28,000 rupiah. The app suggests 28,000 and can't save it until a person agrees. Everything else can be corrected in the preview, and corrected categories are remembered.",
+      },
+      {
+        title: "Balances are counted, never stored",
+        body: "A balance is the opening amount plus all entries, in whole rupiah. Moving money between wallets changes two balances and neither income nor expenses.",
+      },
+      {
+        title: "A bill is paid once",
+        body: "The id of a payment is made of the bill and its due date. Two phones that pay the same bill offline record it once, and typing “bayar listrik” settles the bill that is due.",
+      },
+      {
+        title: "A loose form for the model, strict checks after it",
+        body: "Google refused the first schema of the scanner because a list of 60 lines had limits inside. Gemini now fills in a form without limits, and the server checks lengths and amounts before anything reaches the page. A test keeps it that way.",
+      },
+      {
+        title: "Reports that keep calculating",
+        body: "The Excel file has real formulas, so totals follow when somebody edits a cell. It and the PDF are made on the device.",
+      },
+    ],
+    tryIt: [
+      "Open the live site. Invented sample data is already there, and no sign-up is needed. The app is in Indonesian.",
+      "Type a sentence into the field at the top and press Enter. “Batalkan” (undo) takes it back.",
+      "Open “Pindai struk” (scan a receipt) and choose one of the three samples.",
+      "Open “Analitik” (analytics) and press “Unduh Excel” (download Excel).",
+    ],
+    limits: [
+      "The scanner was tested on three invented receipts, not yet on a large set of real ones.",
+      "Dictation uses the speech service of the browser and was tested with a stand-in, not yet on a real phone.",
+      "Synced data is not end-to-end encrypted. The page says so before the switch.",
+      "The sync was tested with two browsers against a local stand-in for Supabase, not yet with two real phones.",
+      "It counts in rupiah only, and its numbers are no financial advice.",
+    ],
+    stack: ["Next.js", "TypeScript", "IndexedDB", "Zustand", "Gemini", "Vercel AI SDK", "Zod", "Recharts", "SheetJS", "jsPDF", "Supabase", "PostgreSQL (RLS)", "Web Speech", "Service worker (PWA)", "Vitest", "PGlite"],
+    tests: "223 automated tests, including the sentence parser, the sample books on every day of two years, and two devices that sync through the real migrations.",
+    image: { src: "/work/deceng-kas.webp", width: 1400, height: 875, alt: "Deceng Kas: one typed sentence is split into a salary, an electricity bill and a coffee, above the amount that is safe to spend today and four wallets" },
+    links: {
+      live: "https://deceng-kas.vercel.app",
+      code: repo("deceng-kas"),
+      architecture: `${repo("deceng-kas")}#how-it-fits-together`,
       architectureLabel: "Architecture diagram",
     },
   },
