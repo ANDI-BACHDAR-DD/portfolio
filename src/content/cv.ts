@@ -53,6 +53,8 @@ const base = {
   media: { name: "Deceng Media", href: "https://deceng-media.vercel.app", code: repo("deceng-media"), stack: "Next.js, FFmpeg, Whisper, ONNX Runtime, Gemini" },
   brankas: { name: "Deceng Brankas", href: "https://deceng-brankas.vercel.app", code: repo("deceng-brankas"), stack: "Next.js, Web Crypto, PostgreSQL, Supabase" },
   link: { name: "Deceng Link & QR", href: "https://deceng-link-qr.vercel.app", code: repo("deceng-link-qr"), stack: "Next.js, Web Crypto, Supabase, Drizzle" },
+  obat: { name: "Deceng Obat", href: "https://deceng-obat.vercel.app", code: repo("deceng-obat"), stack: "Next.js, IndexedDB, Gemini, Supabase" },
+  kompas: { name: "Deceng Kompas", href: "https://deceng-kompas.vercel.app", code: repo("deceng-kompas"), stack: "Next.js, MapLibre, IndexedDB, Web Audio" },
 } as const;
 const live = {
   statflow: { name: "StatFlow", href: "https://statflow-wasm.vercel.app" },
@@ -95,10 +97,12 @@ export const cv: Record<Lang, Cv> = {
     engineering: [
       { ...base.racegate, text: "Race registration for flash sales. When 50 bots race for the last 3 places, exactly 3 get one. Idempotent payment webhooks, offline QR check-in, 67 automated tests." },
       { ...base.traceeval, text: "AI agents that wait for a person before money moves, with full traces, scored evaluations and prompt-injection tests. 162 automated tests." },
-      { ...base.deceng, text: "Nine PDF tools that run entirely in the browser, from scanning and compressing to signing and AES-256 locking. No uploads, works offline, 155 automated tests." },
-      { ...base.media, text: "Seven video, sound and photo tools in the browser: compresses to a size limit, transcribes Indonesian and English, makes ID photos. No uploads, 179 automated tests." },
-      { ...base.brankas, text: "Zero-knowledge family vault. The key is split into three shares, any two open it, and the server releases its share after 45 days of silence. 111 automated tests." },
-      { ...base.link, text: "Fills the bill into a shop’s static QRIS, makes QR codes that never expire, and sends encrypted notes that open once. 322 automated tests." },
+      { ...base.deceng, text: "Nine PDF tools in the browser, from scanning to AES-256 locking. No uploads. 155 tests." },
+      { ...base.media, text: "Compresses, trims, transcribes and makes ID photos without uploads. 179 tests." },
+      { ...base.brankas, text: "Zero-knowledge family vault. Any two of three key shares open it. 111 tests." },
+      { ...base.link, text: "Fills the bill into a static QRIS, and sends notes that open once. 322 tests." },
+      { ...base.obat, text: "Family medicine schedule: label scans, offline interaction rules, ER card. 214 tests." },
+      { ...base.kompas, text: "Offline volcano maps, off-trail alarm, SOS signals. In development. 296 tests." },
     ],
     more: {
       label: "Also live",
@@ -107,7 +111,7 @@ export const cv: Record<Lang, Cv> = {
         { ...live.flowforge, text: "workflow automation" }, { ...live.slotpay, text: "booking and POS" }, { ...live.hirepulse, text: "applicant tracking" }, { ...live.rutekita, text: "travel REST API" },
       ],
     },
-    method: "Personal projects, 2026, with public code. AI-assisted and checked by automated tests.",
+    method: "Personal projects, 2026, with public code. AI-assisted, with automated tests.",
     coursework: { name: "Warehouse Management System", href: repo("wms-fullstack-portfolio"), stack: "Express, Prisma", text: "Final project of a Universitas Gadjah Mada bootcamp, rated “Excellent”. Code only." },
     skills: [
       { term: "Languages", text: "TypeScript, JavaScript, Python, SQL, Dart" },
@@ -117,7 +121,7 @@ export const cv: Record<Lang, Cv> = {
       { term: "Delivery", text: "Git, GitHub Actions, Vitest, AWS, Vercel, Supabase, Docker (training)" },
     ],
     certifications: [
-      { term: "AWS Certified Solutions Architect – Associate", text: "Amazon Web Services, valid until Dec 2029", href: credly, date: "Dec 2026" },
+      { term: "AWS Certified Solutions Architect – Associate", text: "valid until Dec 2029", href: credly, date: "Dec 2026" },
       { term: "Cloud Web Application Builder, Cloud Architecting", text: "AWS Academy Graduate", date: "2026" },
       { term: "Associate Data Scientist and Python", text: "Komdigi Digital Talent, 31 hours", date: "Jul 2026" },
       { term: "Generative AI and Machine Learning Systems", text: "Microsoft Elevate, 150 hours", date: "Jun 2026" },
@@ -161,10 +165,12 @@ export const cv: Record<Lang, Cv> = {
     engineering: [
       { ...base.racegate, text: "Pendaftaran lomba lari yang tahan war tiket. Saat 50 bot berebut 3 tempat terakhir, tepat 3 yang dapat. Webhook pembayaran idempoten, check-in QR offline, 67 tes." },
       { ...base.traceeval, text: "Agen AI yang menunggu persetujuan manusia sebelum uang berpindah, dengan jejak lengkap, evaluasi berskor, dan uji prompt injection. 162 tes otomatis." },
-      { ...base.deceng, text: "Sembilan alat PDF di browser, dari memindai dan mengompres sampai tanda tangan dan kunci AES-256. Tanpa unggah, tetap jalan tanpa internet, 155 tes otomatis." },
-      { ...base.media, text: "Tujuh alat video, suara, dan foto di browser: kompres ke batas ukuran, transkrip bahasa Indonesia dan Inggris, pas foto. Tanpa unggah, 179 tes otomatis." },
-      { ...base.brankas, text: "Brankas keluarga yang isinya tidak terbaca server. Kuncinya dibagi tiga, dua cukup untuk membuka. Server melepas bagiannya setelah 45 hari tanpa kabar. 111 tes." },
-      { ...base.link, text: "Mengisi nominal ke QRIS statis toko, membuat kode QR tanpa kedaluwarsa, dan mengirim catatan terenkripsi yang hanya bisa dibuka sekali. 322 tes otomatis." },
+      { ...base.deceng, text: "Sembilan alat PDF di browser, dari pindai sampai kunci AES-256. Tanpa unggah. 155 tes." },
+      { ...base.media, text: "Kompres, potong, transkrip, dan pas foto di browser tanpa unggah. 179 tes." },
+      { ...base.brankas, text: "Brankas keluarga yang tidak terbaca server. Dua dari tiga kunci membukanya. 111 tes." },
+      { ...base.link, text: "Mengisi nominal ke QRIS statis dan mengirim catatan sekali buka. 322 tes." },
+      { ...base.obat, text: "Jadwal obat keluarga: pindai etiket, cek interaksi offline, kartu IGD. 214 tes." },
+      { ...base.kompas, text: "Peta gunung offline, alarm keluar jalur, sinyal SOS. Masih dikembangkan. 296 tes." },
     ],
     more: {
       label: "Juga tayang",
@@ -183,7 +189,7 @@ export const cv: Record<Lang, Cv> = {
       { term: "Alat", text: "Git, GitHub Actions, Vitest, AWS, Vercel, Supabase, Docker (pelatihan)" },
     ],
     certifications: [
-      { term: "AWS Certified Solutions Architect – Associate", text: "Amazon Web Services, berlaku sampai Des 2029", href: credly, date: "Des 2026" },
+      { term: "AWS Certified Solutions Architect – Associate", text: "berlaku sampai Des 2029", href: credly, date: "Des 2026" },
       { term: "Cloud Web Application Builder, Cloud Architecting", text: "AWS Academy Graduate", date: "2026" },
       { term: "Associate Data Scientist dan Python", text: "Komdigi Digital Talent, 31 jam", date: "Jul 2026" },
       { term: "Generative AI dan Sistem Machine Learning", text: "Microsoft Elevate, 150 jam", date: "Jun 2026" },

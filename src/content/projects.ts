@@ -503,6 +503,122 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "deceng-obat",
+    name: "Deceng Obat",
+    year: 2026,
+    tagline: "A medicine schedule for the whole family, with checks that work without internet",
+    summary:
+      "An adult child often keeps track of a parent's pills, a toddler's syrup and their own antibiotics at once. Deceng Obat puts them in one schedule on the phone, reads pharmacy labels, warns about combinations that don't go together, and prints a card for the emergency room.",
+    proof:
+      "The sample father is allergic to penicillin. On the page “Interaksi” (interactions), choose “Ayah” (father) and add amoxicillin. The app warns at once, also with the internet switched off.",
+    highlights: [
+      "Checks more than 80 active ingredients and 36 Indonesian brands against each other, food, allergies, age and conditions. Medical rules link to their source.",
+      "Reads a photographed pharmacy label with Gemini. What can't be read stays empty, and nothing reaches the schedule before a person confirms it.",
+      "Turns a child's weight and the strength on the bottle into millilitres, and gives no number when the answer should be a doctor.",
+    ],
+    decisions: [
+      {
+        title: "Rules decide, and AI only adds",
+        body: "The interaction check is plain code on the device and gives the same answer every time. Gemini can offer a second opinion in a box of its own, but can't soften or remove a warning. A medicine outside the list is shown as unknown, never as safe.",
+      },
+      {
+        title: "Stock is counted, not subtracted",
+        body: "What is left is the last count minus the doses taken since. Undoing a dose puts it back by itself. Each dose has an id made of medicine, day and time slot, so two people who mark it on two phones record it once.",
+      },
+      {
+        title: "Rounding stays inside the safe range",
+        body: "For syrups, the lower end is rounded up and the upper end down to what a syringe can measure. A test walks through every weight in steps of 100 g and every bottle.",
+      },
+      {
+        title: "Sync is a choice, and says what it stores",
+        body: "Without an account the schedule stays on the device. Signing in uploads nothing until a second switch is on. Row-level security keeps each family apart, and a trigger clears names and health data when somebody is removed.",
+      },
+      {
+        title: "One tap for older eyes",
+        body: "“Mode Lansia” (senior mode) shows one medicine at a time in large letters with strong contrast, and the schedule can be read aloud in Indonesian.",
+      },
+    ],
+    tryIt: [
+      "Open the live site. A sample family is already there, and no sign-up is needed. The app is in Indonesian.",
+      "Press “Sudah diminum” (taken) on a dose, then undo it with the arrow beside it.",
+      "Switch on “Mode Lansia” (senior mode) at the top.",
+      "Open “Darurat” (emergency), choose “Ayah” (father) and press “Unduh PDF” (download the PDF).",
+    ],
+    limits: [
+      "No pharmacist has reviewed the rules yet, and the list is not complete. The app is a reason to ask one.",
+      "Synced data is not end-to-end encrypted. The page says so before the switch.",
+      "Notifications come only while the app is open, so important medicines still need an alarm.",
+      "The sync was tested with two browsers against a local stand-in for Supabase, not yet with two real phones.",
+    ],
+    stack: ["Next.js", "TypeScript", "IndexedDB", "Gemini", "Vercel AI SDK", "Zod", "Supabase", "PostgreSQL (RLS)", "Web Speech", "jsPDF", "Service worker (PWA)", "Vitest", "PGlite"],
+    tests: "214 automated tests, including the interaction rules, the syrup calculator and two phones that sync through the real migrations.",
+    image: { src: "/work/deceng-obat.webp", width: 1400, height: 875, alt: "The schedule of a sample father in Deceng Obat: a 24-hour dial shows two of three medicines taken, beside the doses for morning and evening" },
+    links: {
+      live: "https://deceng-obat.vercel.app",
+      code: repo("deceng-obat"),
+      architecture: `${repo("deceng-obat")}#how-it-fits-together`,
+      architectureLabel: "Architecture diagram",
+    },
+  },
+  {
+    slug: "deceng-kompas",
+    name: "Deceng Kompas",
+    year: 2026,
+    tagline: "Mountain maps, a trail alarm and rescue signals that work without a signal",
+    summary:
+      "On Indonesian volcanoes the phone signal often ends long before the trail does. Deceng Kompas stores the maps of Merapi, Merbabu and Rinjani on the phone before the hike, and shows position, climb and time left, the way back, and signals for rescuers.",
+    proof:
+      "Wait for “Offline ready”, switch the internet off and reload. Press “Simulate”, then “Stray 65 m”: an alarm names the distance to the trail and the direction back.",
+    highlights: [
+      "Draws relief and contours on the phone from a grid of heights with a checksum. The three mountains together take less than half a megabyte.",
+      "Records steps and leads back along them. Loops are taken out first, so somebody lost on the way down isn't sent up to the summit again.",
+      "Sends SOS in Morse as sound and light, and writes a text message with the position. A person always presses send.",
+    ],
+    decisions: [
+      {
+        title: "Offline is checked, not assumed",
+        body: "“Offline ready” appears only after the browser has confirmed every page as stored, and after the map was read back and compared with its SHA-256 checksum. A damaged download is refused and the old copy stays.",
+      },
+      {
+        title: "Practice never looks like an emergency",
+        body: "The map marks simulated positions, and the SOS page refuses to show them as real. While the simulator runs, the text message begins with “LATIHAN, BUKAN DARURAT” (practice, not an emergency).",
+      },
+      {
+        title: "North on the dial is north on the map",
+        body: "The app works out the difference between magnetic and true north from the World Magnetic Model 2025. The tests hold all twelve values that NOAA publishes for checking an implementation.",
+      },
+      {
+        title: "A jump in GPS has to be confirmed",
+        body: "A step faster than 12 m/s counts only when the next position agrees. Where nothing was recorded, the app says that the line is a guess.",
+      },
+      {
+        title: "Closed means closed",
+        body: "All routes on Merapi have been closed since 2018, and the app says so on the map. Every note about access shows its source and the day it was checked.",
+      },
+    ],
+    tryIt: [
+      "Open the live site and press “Simulate”. No GPS and no sign-up needed.",
+      "Press “Stray 65 m” and follow the arrow, then press “Backtrack to trailhead”.",
+      "Open “Compass” and paste a position in degrees, UTM or as a Plus Code.",
+      "Open “SOS” and read the text message that would go out.",
+    ],
+    limits: [
+      "Still being built: as of 31 December 2026, evacuation shelters, first aid and the medical card are missing.",
+      "The compass, the camera lamp and the message app were tested with stand-ins, not yet on real phones or on a mountain.",
+      "The circles around Merapi show distances, not the official hazard zones, which follow the valleys.",
+      "It helps a map, a guide and good judgement. It doesn't replace them.",
+    ],
+    stack: ["Next.js", "TypeScript", "MapLibre GL", "IndexedDB", "Web Audio", "Device sensors", "World Magnetic Model", "Recharts", "Service worker (PWA)", "Vitest"],
+    tests: "296 automated tests, including NOAA's values for the magnetic model and positions converted with PROJ.",
+    image: { src: "/work/deceng-kompas.webp", width: 1400, height: 875, alt: "Deceng Kompas on Merapi: a contour map with the trail coloured by slope, and an orange alarm that says off the trail by 60 metres" },
+    links: {
+      live: "https://deceng-kompas.vercel.app",
+      code: repo("deceng-kompas"),
+      architecture: `${repo("deceng-kompas")}#how-it-stays-useful-without-a-signal`,
+      architectureLabel: "Architecture diagram",
+    },
+  },
+  {
     slug: "traceeval",
     name: "TraceEval Studio",
     year: 2026,
