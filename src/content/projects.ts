@@ -442,7 +442,7 @@ export const projects: Project[] = [
       live: "https://deceng-brankas.vercel.app",
       code: repo("deceng-brankas"),
       architecture: `${repo("deceng-brankas")}#how-it-is-locked`,
-      architectureLabel: "How it is locked",
+      architectureLabel: "Architecture diagram",
     },
   },
   {
