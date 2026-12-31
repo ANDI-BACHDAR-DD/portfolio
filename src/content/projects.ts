@@ -331,6 +331,63 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "deceng-media",
+    name: "Deceng Media",
+    year: 2026,
+    tagline: "Seven video, sound and photo tools that work without an upload",
+    summary:
+      "A lecture recording is too large for WhatsApp, a campus portal wants a pas foto with a red background, and the usual answer is a website that takes the file. Deceng Media compresses, trims, records and transcribes on the person's own device, and cuts out photos there too.",
+    proof:
+      "Let the site transcribe its example once, then switch off the network and do it again. The words still come, because the speech model is on your device by then.",
+    highlights: [
+      "Fits a video under a limit such as WhatsApp's 16 MB. Bitrate and resolution are worked out before it starts, and a 23 MB clip came out at 9.7 MB for a limit of 10.",
+      "Writes down Indonesian and English speech with Whisper. Each sentence jumps back to its moment, can be corrected, and goes out as text or subtitles.",
+      "Cuts out a person or a product, puts official red or blue behind it, frames the face for 3 × 4 cm and fills a sheet of photo paper with copies.",
+    ],
+    decisions: [
+      {
+        title: "The site serves its own models",
+        body: "Speech and photo models usually come from a model hub, which would then see every visitor. Here the build fetches them, compares each SHA-256 and publishes them with the site. The Content-Security-Policy can therefore refuse every address except this site and the account database.",
+      },
+      {
+        title: "Half a minute at a time, for any length",
+        body: "Whisper hears 30 seconds at once. Each window begins where the last sure sentence ended, so no word is cut in half. Silence is skipped, because the model invents words when there is nothing to hear.",
+      },
+      {
+        title: "A model at a quarter of its size",
+        body: "The model that cuts out photos weighs 178 MB. A script of mine rewrites the ONNX file so that its weights take 8 bits, with one scale for each channel, and are unfolded to 32 bits on loading. The download is 47 MB, and on seven test photos the outline moved by less than 0.2% on average.",
+      },
+      {
+        title: "A graphics chip has to pass a test first",
+        body: "Some chips calculate wrongly without an error. Before one transcribes anything, it gets a sentence whose words are known, and has to get it right and fast. If it fails, then or later, the processor goes on from the same place.",
+      },
+      {
+        title: "Text may leave, and only on request",
+        body: "Key points and tasks come from Gemini, when somebody presses the button. The endpoint takes the words of a transcript and refuses anything that looks like a file. The API key stays on the server, with a limit for each visitor.",
+      },
+    ],
+    tryIt: [
+      "Open “Transcribe” on the live site and press “Try it with an example”, then “Write it down”. No sign-up needed. The first time, the speech model is downloaded.",
+      "Click a sentence to hear it, then press “Key points and tasks”.",
+      "Open “Background & pas foto”, press “Try it with an example”, remove the background and drag the divider.",
+      "Open “Batch images” with a photo from your phone and see which place, time and camera are stored in it.",
+    ],
+    limits: [
+      "Whisper base makes mistakes with names, dialects and several people at once. Indonesian was tested with a synthetic voice.",
+      "A long lecture squeezed to 16 MB loses resolution and takes minutes. An eight-minute video comes out at 360p.",
+      "Tested in Chrome, on desktop and at phone sizes. Safari, Firefox and a real graphics chip have not been tested.",
+    ],
+    stack: ["Next.js", "TypeScript", "WebAssembly (FFmpeg)", "Transformers.js", "ONNX Runtime Web", "Web Workers", "MediaRecorder", "Gemini", "Service worker (PWA)", "Supabase", "Vitest"],
+    tests: "179 automated tests, which run the real video engine and the real speech and photo models.",
+    image: { src: "/work/deceng-media.webp", width: 1400, height: 875, alt: "The Deceng Media studio: a lecture video with a caption on the screen, and below it a timeline with a lecture, a screen recording and a portrait on red and blue" },
+    links: {
+      live: "https://deceng-media.vercel.app",
+      code: repo("deceng-media"),
+      architecture: `${repo("deceng-media")}#how-the-privacy-promise-is-kept`,
+      architectureLabel: "Architecture diagram",
+    },
+  },
+  {
     slug: "traceeval",
     name: "TraceEval Studio",
     year: 2026,
