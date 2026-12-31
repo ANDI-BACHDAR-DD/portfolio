@@ -51,9 +51,11 @@ const base = {
   traceeval: { name: "TraceEval Studio", href: "https://traceeval-studio.vercel.app", code: repo("traceeval-studio"), stack: "Next.js, PostgreSQL, Gemini, MCP" },
   deceng: { name: "Deceng PDF", href: "https://deceng-pdf.vercel.app", code: repo("deceng-pdf"), stack: "Next.js, WebAssembly, Web Workers, Supabase" },
   media: { name: "Deceng Media", href: "https://deceng-media.vercel.app", code: repo("deceng-media"), stack: "Next.js, FFmpeg, Whisper, ONNX Runtime, Gemini" },
-  statflow: { name: "StatFlow", href: "https://statflow-wasm.vercel.app", code: repo("statflow-wasm"), stack: "Next.js, DuckDB, Pyodide" },
+  brankas: { name: "Deceng Brankas", href: "https://deceng-brankas.vercel.app", code: repo("deceng-brankas"), stack: "Next.js, Web Crypto, PostgreSQL, Supabase" },
+  link: { name: "Deceng Link & QR", href: "https://deceng-link-qr.vercel.app", code: repo("deceng-link-qr"), stack: "Next.js, Web Crypto, Supabase, Drizzle" },
 } as const;
 const live = {
+  statflow: { name: "StatFlow", href: "https://statflow-wasm.vercel.app" },
   trailguard: { name: "TrailGuard", href: "https://trailguard-command.vercel.app" },
   pulselake: { name: "PulseLake", href: "https://pulselake-analytics.vercel.app" },
   civitas: { name: "CivitasCAT", href: "https://civitas-cat.vercel.app" },
@@ -94,17 +96,18 @@ export const cv: Record<Lang, Cv> = {
       { ...base.racegate, text: "Race registration for flash sales. When 50 bots race for the last 3 places, exactly 3 get one. Idempotent payment webhooks, offline QR check-in, 67 automated tests." },
       { ...base.traceeval, text: "AI agents that wait for a person before money moves, with full traces, scored evaluations and prompt-injection tests. 162 automated tests." },
       { ...base.deceng, text: "Nine PDF tools that run entirely in the browser, from scanning and compressing to signing and AES-256 locking. No uploads, works offline, 155 automated tests." },
-      { ...base.media, text: "Seven video, sound and photo tools in the browser: compresses to a size limit, transcribes Indonesian and English, and makes ID photos. No uploads, 179 automated tests with the real models." },
-      { ...base.statflow, text: "Statistics in the browser that checks a test’s assumptions first and calculates every result twice, in TypeScript and SciPy." },
+      { ...base.media, text: "Seven video, sound and photo tools in the browser: compresses to a size limit, transcribes Indonesian and English, makes ID photos. No uploads, 179 automated tests." },
+      { ...base.brankas, text: "Zero-knowledge family vault. The key is split into three shares, any two open it, and the server releases its share after 45 days of silence. 111 automated tests." },
+      { ...base.link, text: "Fills the bill into a shop’s static QRIS, makes QR codes that never expire, and sends encrypted notes that open once. 322 automated tests." },
     ],
     more: {
       label: "Also live",
       items: [
-        { ...live.trailguard, text: "race control on PostGIS" }, { ...live.pulselake, text: "API monitoring" }, { ...live.civitas, text: "practice exams" }, { ...live.archboard, text: "multiplayer diagrams" },
+        { ...live.statflow, text: "statistics in the browser" }, { ...live.trailguard, text: "race control on PostGIS" }, { ...live.pulselake, text: "API monitoring" }, { ...live.civitas, text: "practice exams" }, { ...live.archboard, text: "multiplayer diagrams" },
         { ...live.flowforge, text: "workflow automation" }, { ...live.slotpay, text: "booking and POS" }, { ...live.hirepulse, text: "applicant tracking" }, { ...live.rutekita, text: "travel REST API" },
       ],
     },
-    method: "Personal projects from 2026, live with public code. Built with an AI coding assistant and checked with automated tests.",
+    method: "Personal projects, 2026, with public code. AI-assisted and checked by automated tests.",
     coursework: { name: "Warehouse Management System", href: repo("wms-fullstack-portfolio"), stack: "Express, Prisma", text: "Final project of a Universitas Gadjah Mada bootcamp, rated “Excellent”. Code only." },
     skills: [
       { term: "Languages", text: "TypeScript, JavaScript, Python, SQL, Dart" },
@@ -158,18 +161,19 @@ export const cv: Record<Lang, Cv> = {
     engineering: [
       { ...base.racegate, text: "Pendaftaran lomba lari yang tahan war tiket. Saat 50 bot berebut 3 tempat terakhir, tepat 3 yang dapat. Webhook pembayaran idempoten, check-in QR offline, 67 tes." },
       { ...base.traceeval, text: "Agen AI yang menunggu persetujuan manusia sebelum uang berpindah, dengan jejak lengkap, evaluasi berskor, dan uji prompt injection. 162 tes otomatis." },
-      { ...base.deceng, text: "Sembilan alat PDF yang berjalan sepenuhnya di browser, dari memindai dan mengompres sampai tanda tangan dan kunci AES-256. Berkas tidak pernah diunggah, dan semuanya tetap jalan tanpa internet. 155 tes otomatis." },
-      { ...base.media, text: "Tujuh alat video, suara, dan foto di browser: mengompres ke batas ukuran, menulis transkrip bahasa Indonesia dan Inggris, dan membuat pas foto. Tanpa unggah, 179 tes otomatis dengan model aslinya." },
-      { ...base.statflow, text: "Statistik di browser yang memeriksa asumsi uji lebih dulu dan menghitung setiap hasil dua kali, dengan TypeScript dan SciPy." },
+      { ...base.deceng, text: "Sembilan alat PDF di browser, dari memindai dan mengompres sampai tanda tangan dan kunci AES-256. Tanpa unggah, tetap jalan tanpa internet, 155 tes otomatis." },
+      { ...base.media, text: "Tujuh alat video, suara, dan foto di browser: kompres ke batas ukuran, transkrip bahasa Indonesia dan Inggris, pas foto. Tanpa unggah, 179 tes otomatis." },
+      { ...base.brankas, text: "Brankas keluarga yang isinya tidak terbaca server. Kuncinya dibagi tiga, dua cukup untuk membuka. Server melepas bagiannya setelah 45 hari tanpa kabar. 111 tes." },
+      { ...base.link, text: "Mengisi nominal ke QRIS statis toko, membuat kode QR tanpa kedaluwarsa, dan mengirim catatan terenkripsi yang hanya bisa dibuka sekali. 322 tes otomatis." },
     ],
     more: {
       label: "Juga tayang",
       items: [
-        { ...live.trailguard, text: "kendali lomba dengan PostGIS" }, { ...live.pulselake, text: "pemantauan API" }, { ...live.civitas, text: "latihan CAT CPNS" }, { ...live.archboard, text: "diagram kolaboratif" },
+        { ...live.statflow, text: "statistik di browser" }, { ...live.trailguard, text: "kendali lomba dengan PostGIS" }, { ...live.pulselake, text: "pemantauan API" }, { ...live.civitas, text: "latihan CAT CPNS" }, { ...live.archboard, text: "diagram kolaboratif" },
         { ...live.flowforge, text: "otomasi alur kerja" }, { ...live.slotpay, text: "booking dan kasir" }, { ...live.hirepulse, text: "portal rekrutmen" }, { ...live.rutekita, text: "REST API perjalanan" },
       ],
     },
-    method: "Proyek pribadi tahun 2026, bisa dicoba langsung, kodenya terbuka. Dibuat dengan bantuan asisten AI dan diperiksa dengan tes otomatis.",
+    method: "Proyek pribadi 2026, kode terbuka. Dibuat dengan bantuan asisten AI, diuji otomatis.",
     coursework: { name: "Warehouse Management System", href: repo("wms-fullstack-portfolio"), stack: "Express, Prisma", text: "Proyek akhir bootcamp Universitas Gadjah Mada, predikat “Excellent”. Kode saja." },
     skills: [
       { term: "Bahasa", text: "TypeScript, JavaScript, Python, SQL, Dart" },

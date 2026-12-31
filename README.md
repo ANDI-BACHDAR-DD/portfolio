@@ -1,6 +1,6 @@
 # Andi Bachdar DD: portfolio
 
-The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents sixteen projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check, and his CV in English and Indonesian.
+The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents eighteen projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check, and his CV in English and Indonesian.
 
 ## Projects on the site
 
@@ -12,6 +12,8 @@ The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indon
 | CogniPath-ETH | Evacuation of two buildings by people who only know what they can see: social forces, 120° views, working memory, a route comparator, and experiments with confidence intervals | [cognipath-eth.vercel.app](https://cognipath-eth.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/cognipath-eth) |
 | Deceng PDF | Nine PDF tools that run in the browser and never upload a file: scan, convert, compress with text kept, sign, clean metadata, AES-256 lock, all working offline | [deceng-pdf.vercel.app](https://deceng-pdf.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-pdf) |
 | Deceng Media | Seven video, sound and photo tools without an upload: compress to a size limit, trim, record, clean up sound, transcribe with Whisper, pas foto, and batch conversion that removes GPS | [deceng-media.vercel.app](https://deceng-media.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-media) |
+| Deceng Brankas | A family vault encrypted on the device: Shamir 2-of-3 shares, a dead-man's switch, an heirs' portal, a medical card and an inheritance simulator | [deceng-brankas.vercel.app](https://deceng-brankas.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-brankas) |
+| Deceng Link & QR | QR codes that never expire, QRIS with the bill filled in, a WhatsApp queue, notes that open once, short links and bio pages | [deceng-link-qr.vercel.app](https://deceng-link-qr.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/deceng-link-qr) |
 | TraceEval Studio | Teams of AI agents with approvals before risky calls, an append-only trace, branches from any step, scored evaluations and prompt-injection tests | [traceeval-studio.vercel.app](https://traceeval-studio.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/traceeval-studio) |
 | StatFlow | Statistics in the browser with DuckDB and Python in WebAssembly: assumption checks, results calculated twice, APA, LaTeX and scripts, and no uploads | [statflow-wasm.vercel.app](https://statflow-wasm.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/statflow-wasm) |
 | TrailGuard Command | Race control on PostGIS and a 3D map: dead-zone reconstruction, alerts, rescue routing, a live simulator and a public page without medical data | [trailguard-command.vercel.app](https://trailguard-command.vercel.app) | [repo](https://github.com/ANDI-BACHDAR-DD/trailguard-command) |

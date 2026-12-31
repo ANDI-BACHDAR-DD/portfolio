@@ -388,6 +388,121 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "deceng-brankas",
+    name: "Deceng Brankas",
+    year: 2026,
+    tagline: "A family vault that opens for the heirs, and never for the server",
+    summary:
+      "When somebody dies, the family often doesn't know which accounts, policies and debts there were. Deceng Brankas keeps them in a vault that is encrypted on the person's own device. Its key is split into three shares, any two of which open it, and the server hands over the third after a long silence.",
+    proof:
+      "In the demo vault, switch on “Show what the server sees” to read the stored ciphertext beside every entry. Then fire the switch and open the vault as an heir.",
+    highlights: [
+      "Splits the vault key into three shares with Shamir's scheme: one on paper at home, one with an heir, one held by the server. One share alone says nothing about the key.",
+      "Notices a missed check-in and gives three reminders in the app. By default it releases the server's share after 45 days of silence.",
+      "Divides an estate by Islamic inheritance rules and by the Indonesian Civil Code, in exact fractions. The shares add up to one in all 7,168 family constellations that the tests go through.",
+    ],
+    decisions: [
+      {
+        title: "The passphrase stays on the device",
+        body: "600,000 rounds of PBKDF2 turn it into a key that wraps a random vault key. Every entry is encrypted with AES-256-GCM, and its category and id are authenticated with it, so the server can't swap two entries unnoticed.",
+      },
+      {
+        title: "Silence is judged by the database",
+        body: "Whether a share may be released follows from the last check-in and the clock, in one PostgreSQL function. If the hourly job fails, nothing is released early and nothing is forgotten.",
+      },
+      {
+        title: "The server's share sits behind a second lock",
+        body: "It is stored in a table that no role of the app can read, encrypted with a key from Supabase Vault. An heir gets the encrypted vault only after proving possession of two shares.",
+      },
+      {
+        title: "Shares that survive paper and a phone call",
+        body: "A share is a 76-character code without letters that look alike, plus a QR code on a printed certificate. A checksum catches every single wrong character, so a typing mistake shows up at once.",
+      },
+      {
+        title: "Letters wait for their date",
+        body: "A letter can be meant for a birthday years from now. The server keeps it back until that day, even after the vault has been opened.",
+      },
+    ],
+    tryIt: [
+      "Press “Open the demo vault” on the live site. No sign-up needed. The family in it is invented.",
+      "Switch on “Show what the server sees” and compare each entry with what is stored.",
+      "Under “Handover”, copy the code of share 2 and press “Fire the switch”. Then press “See what your heirs will see” and paste it.",
+      "Open “Simulators”, change the family and compare Islamic with civil law.",
+    ],
+    limits: [
+      "The app sends no email. The dates go into the owner's calendar instead.",
+      "As with every web app, you trust the site to deliver honest code each time it loads.",
+      "The inheritance simulator is no legal advice. It leaves out wills, grandchildren, grandparents and half-siblings.",
+      "Tested in Chrome, on desktop and at phone sizes. Safari and Firefox have not been tested.",
+    ],
+    stack: ["Next.js", "TypeScript", "Web Crypto", "PostgreSQL (RLS, pg_cron)", "Supabase Vault", "jsPDF", "Recharts", "Service worker (PWA)", "Vitest", "PGlite"],
+    tests: "111 automated tests, including the encryption, every pair of shares and the database rules on an embedded PostgreSQL.",
+    image: { src: "/work/deceng-brankas.webp", width: 1400, height: 875, alt: "The demo vault of Deceng Brankas: a golden ring shows a family readiness of 71 percent, beside a list of what is still missing" },
+    links: {
+      live: "https://deceng-brankas.vercel.app",
+      code: repo("deceng-brankas"),
+      architecture: `${repo("deceng-brankas")}#how-it-is-locked`,
+      architectureLabel: "How it is locked",
+    },
+  },
+  {
+    slug: "deceng-link-qr",
+    name: "Deceng Link & QR",
+    year: 2026,
+    tagline: "QR codes, QRIS with the bill filled in, and notes that open once",
+    summary:
+      "Some QR sites make codes that stop working when a subscription ends, and customers mistype the amount on a shop's printed QRIS. Deceng Link & QR makes codes that hold their own content, fills the bill into a QRIS, and adds a WhatsApp queue, one-time secrets, short links and bio pages.",
+    proof:
+      "Write a secret note and open its link: the text appears. Open the same link again and it is gone, because reading a note and deleting it are one statement in the database.",
+    highlights: [
+      "Turns a photo of a shop's static QRIS into a code for one bill. The amount and a new checksum go in, and the shop's account stays as it was.",
+      "Fills one WhatsApp message with names from an Excel or CSV list and opens the chats one by one. A person presses send each time.",
+      "Encrypts a password in the browser and sends a link that works once. The key sits behind the # of the link, a part that browsers don't send to servers.",
+    ],
+    decisions: [
+      {
+        title: "A payment code is changed field by field",
+        body: "A QRIS is a list of numbered fields. Two are set, the checksum is worked out again, and a test compares all the others before and after. The checksum itself is tested against the example in EMVCo's specification.",
+      },
+      {
+        title: "Codes that can't be right are refused",
+        body: "Damaged, foreign and one-time codes are turned away with a reason. The page also says plainly that it can't see payments, so nobody hands over goods because of it.",
+      },
+      {
+        title: "Two readers can't both win",
+        body: "A secret is fetched and deleted by a single DELETE ... RETURNING. If two people press the button together, one gets the text. Link previews in chat apps don't use it up, because opening takes a click.",
+      },
+      {
+        title: "Pretty codes still have to scan",
+        body: "The page scans every code in its final colours and with its logo. The shapes were chosen by testing small, tilted, dim and blurred pictures with three different readers.",
+      },
+      {
+        title: "Visitors have four doors",
+        body: "A visitor can't read any table. Four database functions follow a link, show a bio page, store a note and open one, each returning at most one row. Visits are counted by day, device, site and country, with no address or cookie stored.",
+      },
+    ],
+    tryIt: [
+      "Paste a link, a phone number or a Wi-Fi login on the start page. The code changes as you type. No sign-up needed.",
+      "Open “Secret”, write something and press “Make a secret link”. Open the link twice.",
+      "Open “WhatsApp”, choose “A list of people” and press “Try a sample list”.",
+      "Open “QRIS” with a photo of a static QRIS and type an amount.",
+    ],
+    limits: [
+      "Whether a payment app accepts a QRIS made this way is up to the app. Try a small amount first.",
+      "Short links and bio pages need an account, and signing up by email is limited until the site has a mail server of its own.",
+      "Sending one by one lowers the risk that WhatsApp blocks a number. It doesn't remove it.",
+    ],
+    stack: ["Next.js", "TypeScript", "Web Crypto", "jsQR", "Supabase", "PostgreSQL (RLS)", "Drizzle", "SheetJS", "jsPDF", "Service worker (PWA)", "Vitest", "PGlite"],
+    tests: "322 automated tests, including the database rules on an embedded PostgreSQL.",
+    image: { src: "/work/deceng-link-qr.webp", width: 1400, height: 875, alt: "The start page of Deceng Link & QR: a field to paste a link, a number or a Wi-Fi login, and beside it a large QR code in blue and teal" },
+    links: {
+      live: "https://deceng-link-qr.vercel.app",
+      code: repo("deceng-link-qr"),
+      architecture: `${repo("deceng-link-qr")}#how-it-fits-together`,
+      architectureLabel: "Architecture diagram",
+    },
+  },
+  {
     slug: "traceeval",
     name: "TraceEval Studio",
     year: 2026,
