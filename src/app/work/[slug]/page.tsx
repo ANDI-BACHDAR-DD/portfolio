@@ -52,8 +52,8 @@ export default async function CaseStudy({ params }: Props) {
         </header>
 
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a href={project.links.live} className="button button-main">Open the live site</a>
-          <a href={project.links.code} className="link">Code on GitHub</a>
+          {!project.offline && <a href={project.links.live} className="button button-main">Open the live site</a>}
+          <a href={project.links.code} className={project.offline ? "button button-main" : "link"}>Code on GitHub</a>
           <a href={project.links.architecture} className="link">{project.links.architectureLabel}</a>
         </div>
 
@@ -77,6 +77,7 @@ export default async function CaseStudy({ params }: Props) {
           <div>
             <h2 id="try" className={h2}>Check it yourself</h2>
             <p className="mt-4 text-lg"><Rich text={project.proof} /></p>
+            {project.offline && <p className="mt-4 text-lg text-stop">The live demo is offline right now. These steps work again when its database is back. Until then, the code is on GitHub.</p>}
           </div>
           <ol className="flex flex-col">
             {project.tryIt.map((step, i) => (

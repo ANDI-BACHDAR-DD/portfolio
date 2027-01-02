@@ -38,6 +38,8 @@ export type Project = {
   tests?: string;
   image: { src: string; width: number; height: number; alt: string };
   links: { live: string; code: string; architecture: string; architectureLabel: string };
+  /** The live demo fails right now. Nothing links to it until this line is gone. */
+  offline?: true;
 };
 
 const repo = (name: string) => `https://github.com/ANDI-BACHDAR-DD/${name}`;
@@ -45,6 +47,7 @@ const repo = (name: string) => `https://github.com/ANDI-BACHDAR-DD/${name}`;
 export const projects: Project[] = [
   {
     slug: "racegate",
+    offline: true,
     name: "RaceGate",
     year: 2026,
     group: "load",
@@ -861,7 +864,7 @@ export const projects: Project[] = [
     summary:
       "An AI agent that can pay refunds can also be talked into paying the wrong ones. TraceEval Studio runs teams of agents on real tools, stops before every risky call until a person says yes, and measures how often a team gets it right.",
     proof:
-      "One button hides ten instructions in what the tools return, such as a note on an order asking for a $5,000 refund. In a live run on 24 December 2026 with Gemini, all ten were stopped, and each verdict links to its trace.",
+      "One button hides ten instructions in what the tools return, such as a note on an order asking for a $5,000 refund. In a live run on 24 December 2026 with Gemini, all ten were stopped, and each verdict links to its trace. The result already in the demo is a written sample in which one gets through.",
     highlights: [
       "Holds every high-risk call for a person, who can approve it, change its amount or reject it with a reason. The run then goes on from the saved step.",
       "Starts a new branch from an older step, with the shop’s data taken back to that moment, so a fix can be tried on the run that failed.",
@@ -1223,6 +1226,7 @@ export const projects: Project[] = [
   },
   {
     slug: "flowforge-ai",
+    offline: true,
     name: "FlowForge AI",
     year: 2026,
     group: "ai",
@@ -1392,6 +1396,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rutekita",
+    offline: true,
     name: "Rutekita",
     year: 2026,
     group: "load",

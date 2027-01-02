@@ -9,7 +9,7 @@ import { Rich } from "@/components/project-parts";
 import type { GroupId, groups as allGroups, Project } from "@/content/projects";
 
 /** What the list needs. The case studies stay on the server. */
-export type Item = Pick<Project, "slug" | "name" | "tagline" | "group" | "kind" | "metric" | "proof" | "stack" | "image" | "links">;
+export type Item = Pick<Project, "slug" | "name" | "tagline" | "group" | "kind" | "metric" | "proof" | "stack" | "image" | "links" | "offline">;
 type Filter = GroupId | "all";
 /** The moving parts arrive after the page. The list works without them. */
 const features = () => import("@/lib/motion-features").then((module) => module.default);
@@ -22,9 +22,13 @@ function Details({ item }: { item: Item }) {
       </p>
       <p className="mt-3 text-[0.92rem] text-muted">{item.stack.join(", ")}</p>
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <a href={item.links.live} className="button button-main">
-          Open live<span className="sr-only"> site of {item.name}</span>
-        </a>
+        {item.offline ? (
+          <span className="text-stop">Live demo offline right now</span>
+        ) : (
+          <a href={item.links.live} className="button button-main">
+            Open live<span className="sr-only"> site of {item.name}</span>
+          </a>
+        )}
         <Link href={`/work/${item.slug}`} className="link font-medium">
           Case study<span className="sr-only"> of {item.name}</span>
         </Link>

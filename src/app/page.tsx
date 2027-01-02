@@ -31,6 +31,7 @@ const personJsonLd = {
 
 const mail = `mailto:${person.email}`;
 const paper = publications[0]!;
+const offline = projects.filter((one) => one.offline);
 const project = (slug: string): Project => {
   const found = findProject(slug);
   if (!found) throw new Error(`There is no project called ${slug}.`);
@@ -107,7 +108,7 @@ export default function Home() {
             </dl>
           </div>
         </div>
-        <Rush live={project("racegate").links.live} />
+        <Rush live={project("racegate").offline ? undefined : project("racegate").links.live} />
       </section>
 
       <section aria-labelledby="start" className="wrap flex flex-col gap-24 pt-20 sm:gap-32 sm:pt-28">
@@ -193,10 +194,10 @@ export default function Home() {
         <div className="mb-10 grid gap-x-14 gap-y-4 lg:grid-cols-2 lg:items-end">
           <h2 id="work-title" className={h2}>{projects.length} projects, one result each</h2>
           <p className="max-w-[54ch] text-lg text-muted">
-            All of them are live, need no sign-up and have their code on GitHub. Each number is something you can check yourself, and the case study says how.
+            The code of each one is on GitHub, and you can try {offline.length > 0 ? `${projects.length - offline.length} of them` : "them all"} live without an account. Each number is something you can check yourself, and the case study says how.
           </p>
         </div>
-        <WorkIndex groups={groups} items={projects.map(({ slug, name, tagline, group, kind, metric, proof, stack, image, links }) => ({ slug, name, tagline, group, kind, metric, proof, stack, image, links }))} />
+        <WorkIndex groups={groups} items={projects.map(({ slug, name, tagline, group, kind, metric, proof, stack, image, links, offline }) => ({ slug, name, tagline, group, kind, metric, proof, stack, image, links, offline }))} />
 
         <div className="mt-20 grid gap-x-14 gap-y-8 border-t border-rule pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
           <h3 className="text-xl font-semibold tracking-[-0.01em]">From courses and the master’s degree</h3>

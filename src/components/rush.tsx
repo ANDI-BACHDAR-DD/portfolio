@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { GATE, PLACES, rush, SLOTS, type Request } from "@/lib/rush";
 
@@ -32,7 +33,7 @@ function Trail({ request }: { request: Request }) {
   );
 }
 
-export function Rush({ live }: { live: string }) {
+export function Rush({ live }: { live: string | undefined }) {
   const [{ seed, locked }, setRun] = useState({ seed: 7, locked: true });
   const { requests, sold, away, double, perSlot, closes, ends } = rush(seed, locked);
   const run = `${seed}${locked}`;
@@ -109,10 +110,22 @@ export function Rush({ live }: { live: string }) {
 
       <p className="wrap mt-4 text-[0.95rem] text-muted">
         This runs in your browser.{" "}
-        <a href={live} className="link text-ink">
-          Fire 50 real requests at RaceGate
-        </a>
-        , my registration system for trail races.
+        {live ? (
+          <>
+            <a href={live} className="link text-ink">
+              Fire 50 real requests at RaceGate
+            </a>
+            , my registration system for trail races.
+          </>
+        ) : (
+          <>
+            See how{" "}
+            <Link href="/work/racegate" className="link text-ink">
+              RaceGate
+            </Link>
+            , my registration system for trail races, does it with 50 real requests.
+          </>
+        )}
       </p>
     </div>
   );

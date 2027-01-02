@@ -70,7 +70,7 @@ Locally, Lighthouse on a simulated phone scores 89 for performance on the home p
 
 All text lives in the files under `src/content`. Every claim there is copied from the project's own README or measured on its live site, so change the project's README first and copy from it. Words between backticks are shown as code.
 
-To add a project, add an entry to `projects` with its group, its kind and the one number that stands for it, and a 16:10 screenshot to `public/work/`. The home page, the case-study page, the sitemap and the metadata follow automatically.
+To add a project, add an entry to `projects` with its group, its kind and the one number that stands for it, and a 16:10 screenshot to `public/work/`. The home page, the case-study page, the sitemap and the metadata follow automatically. If a live demo stops working, set `offline: true` on its entry: the site then links to the case study instead, until you remove the line.
 
 To change the CV, edit `src/content/cv.ts` in both languages, run `npm run cv` (once before: `npx playwright install chromium`) and commit the two PDFs with it. The command fails when a CV no longer fits on two pages. The phone number is only in the PDFs, not on the page.
 
