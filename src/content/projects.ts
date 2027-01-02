@@ -47,7 +47,6 @@ const repo = (name: string) => `https://github.com/ANDI-BACHDAR-DD/${name}`;
 export const projects: Project[] = [
   {
     slug: "racegate",
-    offline: true,
     name: "RaceGate",
     year: 2026,
     group: "load",
@@ -1226,7 +1225,6 @@ export const projects: Project[] = [
   },
   {
     slug: "flowforge-ai",
-    offline: true,
     name: "FlowForge AI",
     year: 2026,
     group: "ai",
@@ -1396,7 +1394,6 @@ export const projects: Project[] = [
   },
   {
     slug: "rutekita",
-    offline: true,
     name: "Rutekita",
     year: 2026,
     group: "load",
