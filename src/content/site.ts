@@ -2,7 +2,7 @@
 
 export const person = {
   name: "Andi Bachdar DD",
-  role: "Full-stack engineer",
+  role: "full-stack engineer and mobility researcher",
   location: "Yogyakarta, Indonesia",
   email: "andibahdar44@gmail.com",
   github: "https://github.com/ANDI-BACHDAR-DD",
@@ -58,6 +58,40 @@ export const skills: { group: string; items: string[] }[] = [
   },
 ];
 
+/** Bugs from the case studies. Every one of them left a test or a rule behind. */
+export const broke: { title: string; body: string; slug: string; project: string }[] = [
+  {
+    title: "A runner vanished at 1.0000000000000002",
+    body: "PostGIS returned a position just past the end of a scale that stops at 1, and every signal from that runner failed. The value now stays in range, and that exact spot on the course is a test.",
+    slug: "trailguard",
+    project: "TrailGuard Command",
+  },
+  {
+    title: "The longest answer was usually right",
+    body: "In my first question bank, guessing by length solved 82 of 110 questions. I rewrote the wrong options. A test now takes the exam that way and has to fail it.",
+    slug: "civitascat",
+    project: "CivitasCAT",
+  },
+  {
+    title: "The agent took a person for an attacker",
+    body: "Somebody lowered a refund from $120 to $60. The agent read the note as an injected order, ignored it and asked for the other $60. Decisions now reach it as a message from a person.",
+    slug: "traceeval",
+    project: "TraceEval Studio",
+  },
+  {
+    title: "The crowd walked into a dead end it had seen",
+    body: "Simulated people noticed the barrier and still went on to the last junction. Now they turn where they see it, which took 34 seconds off a test run.",
+    slug: "cognipath",
+    project: "CogniPath-ETH",
+  },
+  {
+    title: "Right on a laptop, wrong in the browser",
+    body: "Counts are 32 bits wide in WebAssembly, and multiplying two large ones overflowed. The CI run caught it, because it uses the same Python build as the browser.",
+    slug: "statflow",
+    project: "StatFlow",
+  },
+];
+
 export const experience = [
   {
     title: "Back End Developer (freelance)",
@@ -101,7 +135,7 @@ export const awsCertification = {
   issued: "2026-12-23",
   expires: "2029-12-23",
   period: "Dec 2026, valid until Dec 2029",
-  /** Andi's public badge wallet, where AWS itself confirms the certificate. */
+  /** Andi’s public badge wallet, where AWS itself confirms the certificate. */
   verify: "https://www.credly.com/users/andi-bachdar-dd.56ddb0f6",
   badge: { src: "/aws-solutions-architect-associate.webp", width: 208, height: 240 },
 };

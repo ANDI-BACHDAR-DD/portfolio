@@ -8,7 +8,7 @@ const bare = (url: string) => url.replace(/^https:\/\//, "");
 function Section({ title, children, first = false, turn = false }: { title: string; children: ReactNode; first?: boolean; /** Starts the second sheet. */ turn?: boolean }) {
   return (
     <section className={`cv-section grid gap-x-8 gap-y-3 md:grid-cols-[9.5rem_minmax(0,1fr)] ${first ? "" : "border-t border-rule"} ${turn ? "print:break-before-page print:border-0 print:pt-0" : ""}`}>
-      <h2 className="font-display text-[1.05rem] leading-snug font-semibold tracking-tight text-accent">{title}</h2>
+      <h2 className="font-cv-head text-[1.05rem] leading-snug font-semibold tracking-tight text-accent">{title}</h2>
       <div className="min-w-0">{children}</div>
     </section>
   );
@@ -37,14 +37,14 @@ export function CvSheet({ lang }: { lang: Lang }) {
   return (
     <div lang={lang} className="mx-auto w-full max-w-[58rem] px-5 pt-8 sm:px-8 sm:pt-12 print:max-w-none print:p-0">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 print:hidden">
-        <a href={c.page.pdf} download className="rounded-full bg-ink px-5 py-2.5 font-medium text-paper transition-opacity hover:opacity-85">{c.page.download}</a>
+        <a href={c.page.pdf} download className="button button-main">{c.page.download}</a>
         <Link href={c.page.otherHref} hrefLang={lang === "en" ? "id" : "en"} className="link">{c.page.other}</Link>
       </div>
 
       <article className="cv rounded-lg border border-rule bg-surface px-5 py-8 sm:px-12 sm:py-12 print:rounded-none print:border-0 print:bg-transparent print:p-0">
         <header className="cv-head relative">
           <div className="min-w-0">
-            <h1 className="pr-24 font-display text-4xl leading-none font-semibold tracking-[-0.03em] sm:pr-36 sm:text-5xl">{contact.name}</h1>
+            <h1 className="pr-24 font-cv-head text-4xl leading-none font-semibold tracking-[-0.03em] sm:pr-36 sm:text-5xl">{contact.name}</h1>
             <p className="cv-headline mt-3 pr-24 text-lg font-medium text-accent sm:pr-36">{c.headline}</p>
             <ul className="cv-contact mt-6 flex sm:mt-4 sm:pr-36 flex-wrap gap-x-5 gap-y-1 text-[0.95rem]">
               <li>{c.place}</li>

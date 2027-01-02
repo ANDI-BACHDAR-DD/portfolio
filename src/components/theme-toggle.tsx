@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
-const read = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+const read = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
 
 const subscribe = (notify: () => void) => {
   const observer = new MutationObserver(notify);
@@ -31,7 +31,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={theme ? `Switch to ${next} theme` : "Switch theme"}
-      className="grid size-9 place-items-center rounded-full border border-rule text-muted transition-colors hover:border-ink hover:text-ink"
+      className="grid size-10 shrink-0 place-items-center rounded-lg border border-rule text-muted transition-colors hover:border-muted hover:text-ink"
     >
       <svg aria-hidden viewBox="0 0 20 20" className="size-4">
         <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" strokeWidth="1.5" />

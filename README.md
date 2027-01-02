@@ -1,6 +1,6 @@
 # Andi Bachdar DD: portfolio
 
-The personal site of Andi Bachdar DD, a full-stack engineer in Yogyakarta, Indonesia. It presents twenty-three projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check, and his CV in English and Indonesian.
+The personal site of Andi Bachdar DD, a full-stack engineer and mobility researcher in Yogyakarta, Indonesia. It presents twenty-three projects as short case studies, each with a live demo, its source code and one piece of evidence a reviewer can check, and his CV in English and Indonesian.
 
 ## Projects on the site
 
@@ -34,9 +34,20 @@ The site also lists earlier work: Jogja Wisata, CDR Analyzer, a warehouse manage
 
 ## Built with
 
-Next.js 16 (App Router, every page static), React 19, TypeScript in strict mode, and Tailwind CSS 4. Fonts are self-hosted with `next/font/local` (Latin subsets of Bricolage Grotesque, Public Sans and JetBrains Mono, all under the SIL Open Font License; see `src/fonts`). There is no client-side JavaScript apart from the theme switch.
+Next.js 16 (App Router, every page static), React 19, TypeScript in strict mode, Tailwind CSS 4 and Motion (formerly Framer Motion). One typeface carries the site: Night Sans, a smaller cut of Mona Sans in two widths. The CV keeps Bricolage Grotesque and Public Sans, and code is set in JetBrains Mono. All are self-hosted under the SIL Open Font License; see `src/fonts`.
 
-Locally, Lighthouse on a simulated phone scores 95 for performance with a layout shift of 0, and 100 for accessibility, best practices and SEO.
+The idea is a road at night. The simulation on the first screen sends fifty requests to a gate with three places behind it, with or without a lock. It is an SVG that is drawn on the server and moved by CSS, so it also runs before any script has loaded. Without the lock it sells too many places in almost every run, and now and then it doesn't, as in real life.
+
+| Colour | Dark | Light |
+| --- | --- | --- |
+| Background | `#071a21` | `#eef4f3` |
+| Surface | `#0b232c` | `#ffffff` |
+| Text | `#e9f3f2` | `#08222b` |
+| Second text | `#93adb5` | `#48626b` |
+| Sodium light: results and main actions | `#ffb238` | `#985300` |
+| Brake light: whatever is turned away | `#ff6a55` | `#c5301a` |
+
+Locally, Lighthouse on a simulated phone scores 89 for performance on the home page and 93 on a case study, with a layout shift of 0, and 100 for accessibility, best practices and SEO.
 
 ## Where things are
 
@@ -46,6 +57,9 @@ Locally, Lighthouse on a simulated phone scores 95 for performance with a layout
 | `src/content/site.ts` | Contact links, skills, experience, publications, education and certifications |
 | `src/content/cv.ts` | The CV in both languages |
 | `src/app/page.tsx` | Home page |
+| `src/lib/rush.ts`, `src/components/rush.tsx` | The simulation on the first screen: who gets a place, and how it is drawn |
+| `src/components/work-index.tsx` | The list of all projects with its filter and picture panel |
+| `test/` | The rules of the simulation, and whether each number in the list stands in its case study |
 | `src/app/cv/` | The CV as a page: `/cv` in English, `/cv/id` in Indonesian |
 | `src/app/work/[slug]/page.tsx` | One case study per project, generated at build time |
 | `src/app/opengraph-image.tsx` | The link-preview image, rendered at build time |
@@ -56,7 +70,7 @@ Locally, Lighthouse on a simulated phone scores 95 for performance with a layout
 
 All text lives in the files under `src/content`. Every claim there is copied from the project's own README or measured on its live site, so change the project's README first and copy from it. Words between backticks are shown as code.
 
-To add a project, add an entry to `projects` and a 16:10 screenshot to `public/work/`. The home page, the case-study page, the sitemap and the metadata follow automatically.
+To add a project, add an entry to `projects` with its group, its kind and the one number that stands for it, and a 16:10 screenshot to `public/work/`. The home page, the case-study page, the sitemap and the metadata follow automatically.
 
 To change the CV, edit `src/content/cv.ts` in both languages, run `npm run cv` (once before: `npx playwright install chromium`) and commit the two PDFs with it. The command fails when a CV no longer fits on two pages. The phone number is only in the PDFs, not on the page.
 
@@ -65,6 +79,7 @@ To change the CV, edit `src/content/cv.ts` in both languages, run `npm run cv` (
 ```bash
 npm install
 npm run dev        # http://localhost:3000
+npm test
 npm run typecheck
 npm run lint
 npm run build

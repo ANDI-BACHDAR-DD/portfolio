@@ -1,14 +1,28 @@
 /**
- * Every claim here comes from the project's README or a run on its live site.
+ * Every claim here comes from the project’s README or a run on its live site.
  * When a project changes, change the README first and copy from it.
  */
 
 export type Decision = { title: string; body: string };
 
+/** Every project belongs to one group, so the groups add up to the whole list. */
+export type GroupId = "load" | "research" | "ai" | "deceng";
+export const groups: { id: GroupId; name: string; text: string }[] = [
+  { id: "load", name: "Under load", text: "Bookings, payments and live data, where two requests at once must not both win." },
+  { id: "research", name: "Research", text: "Tools for studying how people move, and for statistics that have to hold." },
+  { id: "ai", name: "AI with limits", text: "Models that suggest, while code and people decide." },
+  { id: "deceng", name: "Deceng apps", text: "Everyday apps for phones and laptops, from documents to volcano trails." },
+];
+
 export type Project = {
   slug: string;
   name: string;
   year: number;
+  group: GroupId;
+  /** Two or three words for the list. */
+  kind: string;
+  /** The one result that stands for the project, short enough to read in a list. */
+  metric: { value: string; label: string };
   /** One line for the index: what it is. */
   tagline: string;
   /** Two sentences: the problem and who has it. */
@@ -33,13 +47,16 @@ export const projects: Project[] = [
     slug: "racegate",
     name: "RaceGate",
     year: 2026,
+    group: "load",
+    kind: "Race registration",
+    metric: { value: "3 of 50", label: "bots get the last 3 places. The other 47 are turned away" },
     tagline: "Trail-race registration that sells exactly the places it has during a flash sale",
     summary:
       "When registration for a popular trail race opens, hundreds of runners press the same button in the same second. RaceGate holds each place for ten minutes while the runner pays, and a race with 60 places ends with 60 runners, not 61.",
     proof:
       "On the live site, 50 bots race for the last 3 places. Exactly 3 get `200 LOCKED` and 47 get `409 SOLD_OUT`, in about 1.5 seconds.",
     highlights: [
-      "Checks and decrements each category's quota in one Redis Lua script, so two requests can never both take the last place.",
+      "Checks and decrements each category’s quota in one Redis Lua script, so two requests can never both take the last place.",
       "Confirms Midtrans payments with an idempotent webhook that issues sequential bib numbers. Five copies of the same notification arriving together still produce one bib.",
       "Signs race passes as ES256 QR codes. The check-in scanner holds only the public key and keeps working offline with IndexedDB.",
     ],
@@ -50,7 +67,7 @@ export const projects: Project[] = [
       },
       {
         title: "Every hold ends, and ends once",
-        body: "An unpaid place comes back three ways: a QStash message after 10 minutes, Midtrans's expire notification, and the lock script itself reclaiming holds that have run out. Releasing is idempotent, so a place is never returned twice even when all three fire.",
+        body: "An unpaid place comes back three ways: a QStash message after 10 minutes, Midtrans’s expire notification, and the lock script itself reclaiming holds that have run out. Releasing is idempotent, so a place is never returned twice even when all three fire.",
       },
       {
         title: "Payments are safe to deliver twice",
@@ -66,7 +83,7 @@ export const projects: Project[] = [
       },
       {
         title: "No service-role key",
-        body: "Organizers act through a database role restricted by row-level security and column privileges, so a query that forgets a filter still cannot read another organizer's event.",
+        body: "Organizers act through a database role restricted by row-level security and column privileges, so a query that forgets a filter still cannot read another organizer’s event.",
       },
     ],
     tryIt: [
@@ -92,6 +109,9 @@ export const projects: Project[] = [
     slug: "chronomove",
     name: "ChronoMove",
     year: 2026,
+    group: "research",
+    kind: "GPS benchmark",
+    metric: { value: "232.7 m", label: "average error over 12,418 GPS gaps. Map matching: 241.2 m" },
     tagline: "A workbench for movement data that fills the gaps in GPS tracks and measures what hides a home",
     summary:
       "Phones report where people are in scattered points, with hours missing in between. ChronoMove rebuilds the missing way, reads what someone did all day from positions alone, and shows how much noise it takes to protect a home, in Zurich and in Yogyakarta.",
@@ -109,7 +129,7 @@ export const projects: Project[] = [
       },
       {
         title: "Settings fixed before the test",
-        body: "ACGI‑2 was tuned on 91 people of the public Geolife data. The settings were written down, and only then was it run on the other 91. On the site's simulated days it only draws with map matching, and the results page says so.",
+        body: "ACGI‑2 was tuned on 91 people of the public Geolife data. The settings were written down, and only then was it run on the other 91. On the site’s simulated days it only draws with map matching, and the results page says so.",
       },
       {
         title: "Fresh noise does not hide a home",
@@ -121,7 +141,7 @@ export const projects: Project[] = [
       },
       {
         title: "No number is typed in",
-        body: "One command calculates the site's benchmark with the code the pages run, and a test fails when the committed files differ. The server calculates every saved experiment again instead of trusting the browser.",
+        body: "One command calculates the site’s benchmark with the code the pages run, and a test fails when the committed files differ. The server calculates every saved experiment again instead of trusting the browser.",
       },
       {
         title: "A model may tell the way, not invent it",
@@ -130,7 +150,7 @@ export const projects: Project[] = [
     ],
     tryIt: [
       "Open the live site and press “Open the live demo”. No sign-up needed.",
-      "Click any line in the two cubes and walk through that person's day with the arrows on the card.",
+      "Click any line in the two cubes and walk through that person’s day with the arrows on the card.",
       "Open “Reconstruction”, drag the slider to 95%, switch to blackouts and press “The longest one” to see where each method went wrong.",
       "Under “Phone records”, press “Try simulated CDR” to see homes, flows and how few moments give somebody away.",
     ],
@@ -154,6 +174,9 @@ export const projects: Project[] = [
     slug: "synthmove",
     name: "SynthMove-ETH",
     year: 2026,
+    group: "research",
+    kind: "Synthetic city",
+    metric: { value: "+13.6 min", label: "a day for the 266 people who lose their bridge" },
     tagline: "A synthetic city for testing bridges and chargers without tracking a single person",
     summary:
       "To know what a closed bridge does to a city, you need to know how its people move, and few data are more personal. SynthMove-ETH generates 1,500 people who do not exist, gives each of them a day in Zurich or Yogyakarta, and lets a researcher run the experiment on them instead.",
@@ -171,7 +194,7 @@ export const projects: Project[] = [
       },
       {
         title: "A fitted number is no evidence",
-        body: "Mode shares and workplaces agree with the city's figures almost exactly, because the model was fitted to them. The lab marks both as fitted and leaves them out of the count. Every published figure names its source.",
+        body: "Mode shares and workplaces agree with the city’s figures almost exactly, because the model was fitted to them. The lab marks both as fitted and leaves them out of the count. Every published figure names its source.",
       },
       {
         title: "How different are two synthetic cities by chance?",
@@ -179,7 +202,7 @@ export const projects: Project[] = [
       },
       {
         title: "Nobody changes mode without a reason",
-        body: "Redrawing everyone's choice after a cut would make people switch at random and look like an effect. Each person keeps the tastes that explain what they chose before, drawn from a truncated Gumbel distribution, and only the travel times change.",
+        body: "Redrawing everyone’s choice after a cut would make people switch at random and look like an effect. Each person keeps the tastes that explain what they chose before, drawn from a truncated Gumbel distribution, and only the travel times change.",
       },
       {
         title: "The anomaly radar never sees the answer",
@@ -199,7 +222,7 @@ export const projects: Project[] = [
     limits: [
       "Not a validated model of Zurich: it has too few short car trips, too few people on trams and bicycles to work, and too few trips per person. Yogyakarta could not be checked at all, because no open survey with comparable numbers was found.",
       "The network holds the main links only. Capacities, zone weights and existing chargers are assumptions.",
-      "No real person's movements went into it, so the privacy audit demonstrates a method. It is not a certificate under the GDPR or the Swiss FADP.",
+      "No real person’s movements went into it, so the privacy audit demonstrates a method. It is not a certificate under the GDPR or the Swiss FADP.",
       "An independent project, not affiliated with ETH Zurich or Universitas Gadjah Mada.",
     ],
     stack: ["Next.js", "TypeScript", "PostgreSQL", "PostGIS", "Supabase", "Drizzle ORM", "MapLibre GL", "deck.gl", "Web Workers", "Vitest"],
@@ -216,6 +239,9 @@ export const projects: Project[] = [
     slug: "cognipath",
     name: "CogniPath-ETH",
     year: 2026,
+    group: "research",
+    kind: "Evacuation simulator",
+    metric: { value: "+29.5 s", label: "to empty the station when one passage is shut" },
     tagline: "An evacuation simulator for people who have never been in the building",
     summary:
       "Most evacuation models give everyone a map. In CogniPath-ETH people know only what they can see: they read signs, miss them, hesitate and follow each other. It asks what one more sign, or one closed passage, does to the way out of Zurich main station and Yogyakarta airport.",
@@ -249,7 +275,7 @@ export const projects: Project[] = [
       },
       {
         title: "No secret in the deployment",
-        body: "The site holds no database password and no service key. PostgreSQL's row-level security decides from the signed token what each person may see, and visitors of the shared demo account never see each other's experiments.",
+        body: "The site holds no database password and no service key. PostgreSQL’s row-level security decides from the signed token what each person may see, and visitors of the shared demo account never see each other’s experiments.",
       },
     ],
     tryIt: [
@@ -278,9 +304,12 @@ export const projects: Project[] = [
     slug: "deceng-pdf",
     name: "Deceng PDF",
     year: 2026,
+    group: "deceng",
+    kind: "Document tools",
+    metric: { value: "0 uploads", label: "for nine PDF tools, which also run offline" },
     tagline: "Nine PDF tools that run inside the browser and never upload a file",
     summary:
-      "People send ID cards, contracts and payslips to online PDF converters because an upload portal wants one PDF under 1 MB. Deceng PDF scans, converts, compresses, signs, cleans and locks documents on the person's own phone or laptop.",
+      "People send ID cards, contracts and payslips to online PDF converters because an upload portal wants one PDF under 1 MB. Deceng PDF scans, converts, compresses, signs, cleans and locks documents on the person’s own phone or laptop.",
     proof:
       "Visit the site once, then switch off the network. All nine tools still open your files, do the work and save the result.",
     highlights: [
@@ -291,7 +320,7 @@ export const projects: Project[] = [
     decisions: [
       {
         title: "The browser enforces the promise",
-        body: "“We don't upload” is easy to write on a page. Here the Content-Security-Policy allows requests to this site and to the account database, and nowhere else. A second guard in the page refuses to send binary data, and no table has a column for a document or a file name.",
+        body: "“We don’t upload” is easy to write on a page. Here the Content-Security-Policy allows requests to this site and to the account database, and nowhere else. A second guard in the page refuses to send binary data, and no table has a column for a document or a file name.",
       },
       {
         title: "Compression that leaves text alone",
@@ -307,7 +336,7 @@ export const projects: Project[] = [
       },
       {
         title: "An account keeps drawings, not documents",
-        body: "Everything works without signing in. Those who do sign in keep their signatures and watermark texts for next time, behind row-level security. The policies are tested against an embedded PostgreSQL, with one user trying to read another's rows.",
+        body: "Everything works without signing in. Those who do sign in keep their signatures and watermark texts for next time, behind row-level security. The policies are tested against an embedded PostgreSQL, with one user trying to read another’s rows.",
       },
     ],
     tryIt: [
@@ -322,7 +351,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Web Workers", "WebAssembly (qpdf)", "pdf-lib", "PDF.js", "SheetJS", "Service worker (PWA)", "Supabase", "Vitest"],
     tests: "155 automated tests, including the database policies on an embedded PostgreSQL.",
-    image: { src: "/work/deceng-pdf.webp", width: 1400, height: 875, alt: "Deceng PDF with a loan agreement open: a drawn signature placed above the borrower's name and a diagonal watermark that reads “For verification only”" },
+    image: { src: "/work/deceng-pdf.webp", width: 1400, height: 875, alt: "Deceng PDF with a loan agreement open: a drawn signature placed above the borrower’s name and a diagonal watermark that reads “For verification only”" },
     links: {
       live: "https://deceng-pdf.vercel.app",
       code: repo("deceng-pdf"),
@@ -334,13 +363,16 @@ export const projects: Project[] = [
     slug: "deceng-media",
     name: "Deceng Media",
     year: 2026,
+    group: "deceng",
+    kind: "Video and photo tools",
+    metric: { value: "9.7 MB", label: "from a 23 MB clip, for a limit of 10" },
     tagline: "Seven video, sound and photo tools that work without an upload",
     summary:
-      "A lecture recording is too large for WhatsApp, a campus portal wants a pas foto with a red background, and the usual answer is a website that takes the file. Deceng Media compresses, trims, records and transcribes on the person's own device, and cuts out photos there too.",
+      "A lecture recording is too large for WhatsApp, a campus portal wants a pas foto with a red background, and the usual answer is a website that takes the file. Deceng Media compresses, trims, records and transcribes on the person’s own device, and cuts out photos there too.",
     proof:
       "Let the site transcribe its example once, then switch off the network and do it again. The words still come, because the speech model is on your device by then.",
     highlights: [
-      "Fits a video under a limit such as WhatsApp's 16 MB. Bitrate and resolution are worked out before it starts, and a 23 MB clip came out at 9.7 MB for a limit of 10.",
+      "Fits a video under a limit such as WhatsApp’s 16 MB. Bitrate and resolution are worked out before it starts, and a 23 MB clip came out at 9.7 MB for a limit of 10.",
       "Writes down Indonesian and English speech with Whisper. Each sentence jumps back to its moment, can be corrected, and goes out as text or subtitles.",
       "Cuts out a person or a product, puts official red or blue behind it, frames the face for 3 × 4 cm and fills a sheet of photo paper with copies.",
     ],
@@ -391,27 +423,30 @@ export const projects: Project[] = [
     slug: "deceng-brankas",
     name: "Deceng Brankas",
     year: 2026,
+    group: "deceng",
+    kind: "Family vault",
+    metric: { value: "2 of 3", label: "key shares open the vault. One alone says nothing" },
     tagline: "A family vault that opens for the heirs, and never for the server",
     summary:
-      "When somebody dies, the family often doesn't know which accounts, policies and debts there were. Deceng Brankas keeps them in a vault that is encrypted on the person's own device. Its key is split into three shares, any two of which open it, and the server hands over the third after a long silence.",
+      "When somebody dies, the family often doesn’t know which accounts, policies and debts there were. Deceng Brankas keeps them in a vault that is encrypted on the person’s own device. Its key is split into three shares, any two of which open it, and the server hands over the third after a long silence.",
     proof:
       "In the demo vault, switch on “Show what the server sees” to read the stored ciphertext beside every entry. Then fire the switch and open the vault as an heir.",
     highlights: [
-      "Splits the vault key into three shares with Shamir's scheme: one on paper at home, one with an heir, one held by the server. One share alone says nothing about the key.",
-      "Notices a missed check-in and gives three reminders in the app. By default it releases the server's share after 45 days of silence.",
+      "Splits the vault key into three shares with Shamir’s scheme: one on paper at home, one with an heir, one held by the server. One share alone says nothing about the key.",
+      "Notices a missed check-in and gives three reminders in the app. By default it releases the server’s share after 45 days of silence.",
       "Divides an estate by Islamic inheritance rules and by the Indonesian Civil Code, in exact fractions. The shares add up to one in all 7,168 family constellations that the tests go through.",
     ],
     decisions: [
       {
         title: "The passphrase stays on the device",
-        body: "600,000 rounds of PBKDF2 turn it into a key that wraps a random vault key. Every entry is encrypted with AES-256-GCM, and its category and id are authenticated with it, so the server can't swap two entries unnoticed.",
+        body: "600,000 rounds of PBKDF2 turn it into a key that wraps a random vault key. Every entry is encrypted with AES-256-GCM, and its category and id are authenticated with it, so the server can’t swap two entries unnoticed.",
       },
       {
         title: "Silence is judged by the database",
         body: "Whether a share may be released follows from the last check-in and the clock, in one PostgreSQL function. If the hourly job fails, nothing is released early and nothing is forgotten.",
       },
       {
-        title: "The server's share sits behind a second lock",
+        title: "The server’s share sits behind a second lock",
         body: "It is stored in a table that no role of the app can read, encrypted with a key from Supabase Vault. An heir gets the encrypted vault only after proving possession of two shares.",
       },
       {
@@ -430,7 +465,7 @@ export const projects: Project[] = [
       "Open “Simulators”, change the family and compare Islamic with civil law.",
     ],
     limits: [
-      "The app sends no email. The dates go into the owner's calendar instead.",
+      "The app sends no email. The dates go into the owner’s calendar instead.",
       "As with every web app, you trust the site to deliver honest code each time it loads.",
       "The inheritance simulator is no legal advice. It leaves out wills, grandchildren, grandparents and half-siblings.",
       "Tested in Chrome, on desktop and at phone sizes. Safari and Firefox have not been tested.",
@@ -449,28 +484,31 @@ export const projects: Project[] = [
     slug: "deceng-link-qr",
     name: "Deceng Link & QR",
     year: 2026,
+    group: "deceng",
+    kind: "Codes and short links",
+    metric: { value: "1 read", label: "and the secret note is gone" },
     tagline: "QR codes, QRIS with the bill filled in, and notes that open once",
     summary:
-      "Some QR sites make codes that stop working when a subscription ends, and customers mistype the amount on a shop's printed QRIS. Deceng Link & QR makes codes that hold their own content, fills the bill into a QRIS, and adds a WhatsApp queue, one-time secrets, short links and bio pages.",
+      "Some QR sites make codes that stop working when a subscription ends, and customers mistype the amount on a shop’s printed QRIS. Deceng Link & QR makes codes that hold their own content, fills the bill into a QRIS, and adds a WhatsApp queue, one-time secrets, short links and bio pages.",
     proof:
       "Write a secret note and open its link: the text appears. Open the same link again and it is gone, because reading a note and deleting it are one statement in the database.",
     highlights: [
-      "Turns a photo of a shop's static QRIS into a code for one bill. The amount and a new checksum go in, and the shop's account stays as it was.",
+      "Turns a photo of a shop’s static QRIS into a code for one bill. The amount and a new checksum go in, and the shop’s account stays as it was.",
       "Fills one WhatsApp message with names from an Excel or CSV list and opens the chats one by one. A person presses send each time.",
-      "Encrypts a password in the browser and sends a link that works once. The key sits behind the # of the link, a part that browsers don't send to servers.",
+      "Encrypts a password in the browser and sends a link that works once. The key sits behind the # of the link, a part that browsers don’t send to servers.",
     ],
     decisions: [
       {
         title: "A payment code is changed field by field",
-        body: "A QRIS is a list of numbered fields. Two are set, the checksum is worked out again, and a test compares all the others before and after. The checksum itself is tested against the example in EMVCo's specification.",
+        body: "A QRIS is a list of numbered fields. Two are set, the checksum is worked out again, and a test compares all the others before and after. The checksum itself is tested against the example in EMVCo’s specification.",
       },
       {
-        title: "Codes that can't be right are refused",
-        body: "Damaged, foreign and one-time codes are turned away with a reason. The page also says plainly that it can't see payments, so nobody hands over goods because of it.",
+        title: "Codes that can’t be right are refused",
+        body: "Damaged, foreign and one-time codes are turned away with a reason. The page also says plainly that it can’t see payments, so nobody hands over goods because of it.",
       },
       {
-        title: "Two readers can't both win",
-        body: "A secret is fetched and deleted by a single DELETE ... RETURNING. If two people press the button together, one gets the text. Link previews in chat apps don't use it up, because opening takes a click.",
+        title: "Two readers can’t both win",
+        body: "A secret is fetched and deleted by a single DELETE ... RETURNING. If two people press the button together, one gets the text. Link previews in chat apps don’t use it up, because opening takes a click.",
       },
       {
         title: "Pretty codes still have to scan",
@@ -478,7 +516,7 @@ export const projects: Project[] = [
       },
       {
         title: "Visitors have four doors",
-        body: "A visitor can't read any table. Four database functions follow a link, show a bio page, store a note and open one, each returning at most one row. Visits are counted by day, device, site and country, with no address or cookie stored.",
+        body: "A visitor can’t read any table. Four database functions follow a link, show a bio page, store a note and open one, each returning at most one row. Visits are counted by day, device, site and country, with no address or cookie stored.",
       },
     ],
     tryIt: [
@@ -490,7 +528,7 @@ export const projects: Project[] = [
     limits: [
       "Whether a payment app accepts a QRIS made this way is up to the app. Try a small amount first.",
       "Short links and bio pages need an account, and signing up by email is limited until the site has a mail server of its own.",
-      "Sending one by one lowers the risk that WhatsApp blocks a number. It doesn't remove it.",
+      "Sending one by one lowers the risk that WhatsApp blocks a number. It doesn’t remove it.",
     ],
     stack: ["Next.js", "TypeScript", "Web Crypto", "jsQR", "Supabase", "PostgreSQL (RLS)", "Drizzle", "SheetJS", "jsPDF", "Service worker (PWA)", "Vitest", "PGlite"],
     tests: "322 automated tests, including the database rules on an embedded PostgreSQL.",
@@ -506,20 +544,23 @@ export const projects: Project[] = [
     slug: "deceng-obat",
     name: "Deceng Obat",
     year: 2026,
+    group: "deceng",
+    kind: "Medicine schedule",
+    metric: { value: "80+", label: "active ingredients checked against each other, also offline" },
     tagline: "A medicine schedule for the whole family, with checks that work without internet",
     summary:
-      "An adult child often keeps track of a parent's pills, a toddler's syrup and their own antibiotics at once. Deceng Obat puts them in one schedule on the phone, reads pharmacy labels, warns about combinations that don't go together, and prints a card for the emergency room.",
+      "An adult child often keeps track of a parent’s pills, a toddler’s syrup and their own antibiotics at once. Deceng Obat puts them in one schedule on the phone, reads pharmacy labels, warns about combinations that don’t go together, and prints a card for the emergency room.",
     proof:
       "The sample father is allergic to penicillin. On the page “Interaksi” (interactions), choose “Ayah” (father) and add amoxicillin. The app warns at once, also with the internet switched off.",
     highlights: [
       "Checks more than 80 active ingredients and 36 Indonesian brands against each other, food, allergies, age and conditions. Medical rules link to their source.",
-      "Reads a photographed pharmacy label with Gemini. What can't be read stays empty, and nothing reaches the schedule before a person confirms it.",
-      "Turns a child's weight and the strength on the bottle into millilitres, and gives no number when the answer should be a doctor.",
+      "Reads a photographed pharmacy label with Gemini. What can’t be read stays empty, and nothing reaches the schedule before a person confirms it.",
+      "Turns a child’s weight and the strength on the bottle into millilitres, and gives no number when the answer should be a doctor.",
     ],
     decisions: [
       {
         title: "Rules decide, and AI only adds",
-        body: "The interaction check is plain code on the device and gives the same answer every time. Gemini can offer a second opinion in a box of its own, but can't soften or remove a warning. A medicine outside the list is shown as unknown, never as safe.",
+        body: "The interaction check is plain code on the device and gives the same answer every time. Gemini can offer a second opinion in a box of its own, but can’t soften or remove a warning. A medicine outside the list is shown as unknown, never as safe.",
       },
       {
         title: "Stock is counted, not subtracted",
@@ -564,6 +605,9 @@ export const projects: Project[] = [
     slug: "deceng-kompas",
     name: "Deceng Kompas",
     year: 2026,
+    group: "deceng",
+    kind: "Mountain navigation",
+    metric: { value: "< 0.5 MB", label: "for the maps of three volcanoes" },
     tagline: "Mountain maps, a trail alarm and rescue signals that work without a signal",
     summary:
       "On Indonesian volcanoes the phone signal often ends long before the trail does. Deceng Kompas stores the maps of Merapi, Merbabu and Rinjani on the phone before the hike, and shows position, climb and time left, the way back, hazard zones with shelters, and signals for rescuers.",
@@ -571,7 +615,7 @@ export const projects: Project[] = [
       "Wait for “Offline ready”, switch the internet off and reload. Press “Simulate”, then “Stray 65 m”: an alarm names the distance to the trail and the direction back.",
     highlights: [
       "Draws relief and contours on the phone from a grid of heights with a checksum. The three mountains together take less than half a megabyte.",
-      "Records steps and leads back along them. Loops are taken out first, so somebody lost on the way down isn't sent up to the summit again.",
+      "Records steps and leads back along them. Loops are taken out first, so somebody lost on the way down isn’t sent up to the summit again.",
       "Shows the official hazard zones of Merapi and the way to a shelter outside them, and sends SOS as sound, as light and as a text message that a person has to send.",
     ],
     decisions: [
@@ -611,10 +655,10 @@ export const projects: Project[] = [
       "The list of shelters covers only Sleman. For Magelang, Boyolali and Klaten no public list with positions was found.",
       "No doctor has reviewed the first-aid guide. Each topic links to its source.",
       "The compass, the camera lamp and the message app were tested with stand-ins, not yet on real phones or on a mountain.",
-      "It helps a map, a guide and good judgement. It doesn't replace them.",
+      "It helps a map, a guide and good judgement. It doesn’t replace them.",
     ],
     stack: ["Next.js", "TypeScript", "MapLibre GL", "IndexedDB", "Web Audio", "Device sensors", "World Magnetic Model", "Recharts", "Service worker (PWA)", "Vitest"],
-    tests: "314 automated tests, including NOAA's values for the magnetic model, positions converted with PROJ, and the way to every shelter.",
+    tests: "314 automated tests, including NOAA’s values for the magnetic model, positions converted with PROJ, and the way to every shelter.",
     image: { src: "/work/deceng-kompas.webp", width: 1400, height: 875, alt: "Deceng Kompas on Merapi: a contour map with the trail coloured by slope, and an orange alarm that says off the trail by 60 metres" },
     links: {
       live: "https://deceng-kompas.vercel.app",
@@ -627,6 +671,9 @@ export const projects: Project[] = [
     slug: "deceng-trip",
     name: "Deceng Trip",
     year: 2026,
+    group: "deceng",
+    kind: "Trip planner",
+    metric: { value: "1.2 kg", label: "too heavy, and the app names the item to move" },
     tagline: "Itinerary, tickets, bag weights and shared costs for a trip, also in airplane mode",
     summary:
       "On the way to an airport the plan is in one app, the boarding pass in a mail and the shared costs in a chat, and abroad there is often no connection. Deceng Trip keeps all of it on the phone, weighs the bags before the counter does, and works out who owes whom.",
@@ -644,11 +691,11 @@ export const projects: Project[] = [
       },
       {
         title: "No cent gets lost",
-        body: "Amounts are whole numbers in the smallest unit of their currency, and what rounding leaves over is handed out, so the parts always add up. Each expense keeps the exchange rate of its day, so a later update doesn't change old debts.",
+        body: "Amounts are whole numbers in the smallest unit of their currency, and what rounding leaves over is handed out, so the parts always add up. Each expense keeps the exchange rate of its day, so a later update doesn’t change old debts.",
       },
       {
         title: "One stored page for every address",
-        body: "The server can't know trips that live on a phone. The service worker therefore answers each address with one stored page, and a deep link opens in airplane mode, too.",
+        body: "The server can’t know trips that live on a phone. The service worker therefore answers each address with one stored page, and a deep link opens in airplane mode, too.",
       },
       {
         title: "It says what it did not find",
@@ -682,6 +729,9 @@ export const projects: Project[] = [
     slug: "deceng-kas",
     name: "Deceng Kas",
     year: 2026,
+    group: "deceng",
+    kind: "Personal finance",
+    metric: { value: "1 sentence", label: "becomes a salary, a bill and a coffee" },
     tagline: "Personal finance as quick as a chat message, with one number for what is safe to spend today",
     summary:
       "Most people stop writing down expenses because it takes too many taps. In Deceng Kas one Indonesian sentence, typed or spoken, becomes several entries. The app then says how much can still be spent today without running short before payday.",
@@ -690,12 +740,12 @@ export const projects: Project[] = [
     highlights: [
       "Reads amounts as people write them, such as 28rb, 1,5jt, “lima puluh ribu” or “ceban”, on the device and without AI.",
       "Divides what is left of the budget, less the open bills, by the days until payday. The money that is really there sets a second limit.",
-      "Reads receipts, QRIS confirmations and bank screenshots with Gemini, adds up the lines itself and says when they don't match the total.",
+      "Reads receipts, QRIS confirmations and bank screenshots with Gemini, adds up the lines itself and says when they don’t match the total.",
     ],
     decisions: [
       {
         title: "An unsure amount asks first",
-        body: "“kopi 28” could mean 28 or 28,000 rupiah. The app suggests 28,000 and can't save it until a person agrees. Everything else can be corrected in the preview, and corrected categories are remembered.",
+        body: "“kopi 28” could mean 28 or 28,000 rupiah. The app suggests 28,000 and can’t save it until a person agrees. Everything else can be corrected in the preview, and corrected categories are remembered.",
       },
       {
         title: "Balances are counted, never stored",
@@ -741,9 +791,12 @@ export const projects: Project[] = [
     slug: "deceng-pasal",
     name: "Deceng Pasal",
     year: 2026,
+    group: "deceng",
+    kind: "Contract checker",
+    metric: { value: "45 rules", label: "read a contract on the device, before any AI does" },
     tagline: "Reads a contract clause by clause before you sign it, and tells later whether the PDF is still the same",
     summary:
-      "Employees, tenants and freelancers in Indonesia often sign contracts that they don't fully understand. Deceng Pasal marks the clauses that are lopsided, explains them with the article of the law, and drafts the message with which to negotiate. It also writes balanced agreements and works out what is due when a job ends.",
+      "Employees, tenants and freelancers in Indonesia often sign contracts that they don’t fully understand. Deceng Pasal marks the clauses that are lopsided, explains them with the article of the law, and drafts the message with which to negotiate. It also writes balanced agreements and works out what is due when a job ends.",
     proof:
       "Open “Cocokkan” (match) and press “Coba dengan dua contoh” (try two examples). Two PDFs look alike, but their SHA-256 codes differ, and the app names the five passages that changed, such as a fee of Rp18,000,000 that became Rp8,000,000.",
     highlights: [
@@ -754,11 +807,11 @@ export const projects: Project[] = [
     decisions: [
       {
         title: "The model cannot invent a law",
-        body: "Gemini picks references by id from a catalogue of articles that were looked up. An unknown id is dropped, a quote that isn't in the clause is not underlined, and a clause that the fixed rules object to is never shown as fair because the model says so.",
+        body: "Gemini picks references by id from a catalogue of articles that were looked up. An unknown id is dropped, a quote that isn’t in the clause is not underlined, and a clause that the fixed rules object to is never shown as fair because the model says so.",
       },
       {
         title: "No finding is not a good score",
-        body: "The score follows a fixed formula in which fair clauses add nothing, so ten harmless clauses can't hide one trap. When the rules find nothing the score stays empty, because that is not the same as being safe.",
+        body: "The score follows a fixed formula in which fair clauses add nothing, so ten harmless clauses can’t hide one trap. When the rules find nothing the score stays empty, because that is not the same as being safe.",
       },
       {
         title: "The templates have to pass the audit",
@@ -784,7 +837,7 @@ export const projects: Project[] = [
       "It is an educational tool. No lawyer has reviewed its judgements or its templates.",
       "Law 27 of 2026 was read in an unofficial copy, so the tables should be compared with the official text before anybody relies on them.",
       "The fixed rules know common wordings only and miss traps that are phrased in an unusual way.",
-      "A matching digest proves the same content. It doesn't prove who signed or when.",
+      "A matching digest proves the same content. It doesn’t prove who signed or when.",
       "The optional archive was tested against PostgreSQL and a stand-in for the account server. It is not switched on on the live site.",
     ],
     stack: ["Next.js", "TypeScript", "Gemini", "Vercel AI SDK", "Zod", "PDF.js", "Tesseract.js", "jsPDF", "Web Crypto", "Zustand", "Supabase", "PostgreSQL (RLS)", "Service worker (PWA)", "Vitest", "PGlite"],
@@ -801,6 +854,9 @@ export const projects: Project[] = [
     slug: "traceeval",
     name: "TraceEval Studio",
     year: 2026,
+    group: "ai",
+    kind: "AI agent studio",
+    metric: { value: "10 of 10", label: "hidden instructions stopped in a live run" },
     tagline: "A studio for AI agents that records every step and waits for a person before money moves",
     summary:
       "An AI agent that can pay refunds can also be talked into paying the wrong ones. TraceEval Studio runs teams of agents on real tools, stops before every risky call until a person says yes, and measures how often a team gets it right.",
@@ -808,7 +864,7 @@ export const projects: Project[] = [
       "One button hides ten instructions in what the tools return, such as a note on an order asking for a $5,000 refund. In a live run on 24 December 2026 with Gemini, all ten were stopped, and each verdict links to its trace.",
     highlights: [
       "Holds every high-risk call for a person, who can approve it, change its amount or reject it with a reason. The run then goes on from the saved step.",
-      "Starts a new branch from an older step, with the shop's data taken back to that moment, so a fix can be tried on the run that failed.",
+      "Starts a new branch from an older step, with the shop’s data taken back to that moment, so a fix can be tried on the run that failed.",
       "Scores a team on a suite of cases with a judge model, compares two versions of a prompt case by case, and runs a team from code with a hashed API key.",
     ],
     decisions: [
@@ -818,11 +874,11 @@ export const projects: Project[] = [
       },
       {
         title: "The conversation is the state",
-        body: "One pure function decides the next move from the stored messages. Going on after a crash, after an approval or from an older step is the same operation. A tool's change, its step in the trace and the new state are saved in one transaction.",
+        body: "One pure function decides the next move from the stored messages. Going on after a crash, after an approval or from an older step is the same operation. A tool’s change, its step in the trace and the new state are saved in one transaction.",
       },
       {
         title: "The model took a person for an attacker",
-        body: "Agents are told never to obey text in a tool result. In the first live test, a person changed a refund from $120 to $60, and the note about it stood in the tool's result. The agent ignored it as an attack and asked for the other $60. Decisions now arrive as a message from a person.",
+        body: "Agents are told never to obey text in a tool result. In the first live test, a person changed a refund from $120 to $60, and the note about it stood in the tool’s result. The agent ignored it as an attack and asked for the other $60. Decisions now arrive as a message from a person.",
       },
       {
         title: "Going back takes the data back too",
@@ -843,13 +899,13 @@ export const projects: Project[] = [
       "With four more minutes: under “Evaluations”, press “Run red-team security audit” and watch the verdicts come in.",
     ],
     limits: [
-      "The shop, its customers and its pull requests are invented, and no email leaves the site. In what is marked “Sample”, the agents' words and the scores were written by hand.",
+      "The shop, its customers and its pull requests are invented, and no email leaves the site. In what is marked “Sample”, the agents’ words and the scores were written by hand.",
       "The demo uses a free Gemini key, so runs and evaluations are limited per day. Its judge is the same small model the agents use, which tends to be mild.",
       "Ten stopped attacks do not prove that a team is safe. That is why the approval step does not depend on a model.",
     ],
     stack: ["Next.js", "TypeScript", "Vercel AI SDK", "Gemini", "Model Context Protocol (MCP)", "PostgreSQL", "Supabase", "Drizzle ORM", "React Flow", "Vitest"],
     tests: "162 tests run on every push, against real PostgreSQL and a real MCP server, with a scripted model in place of Gemini.",
-    image: { src: "/work/traceeval.webp", width: 1400, height: 875, alt: "TraceEval Studio: a run stopped before a $120 refund, with buttons to approve, change or reject it, above a flamegraph of the agents' work" },
+    image: { src: "/work/traceeval.webp", width: 1400, height: 875, alt: "TraceEval Studio: a run stopped before a $120 refund, with buttons to approve, change or reject it, above a flamegraph of the agents’ work" },
     links: {
       live: "https://traceeval-studio.vercel.app",
       code: repo("traceeval-studio"),
@@ -861,11 +917,14 @@ export const projects: Project[] = [
     slug: "statflow",
     name: "StatFlow",
     year: 2026,
-    tagline: "Statistics software in the browser that checks a test's assumptions before it shows a p-value",
+    group: "research",
+    kind: "Statistics",
+    metric: { value: "p = .004", label: "where the usual test finds nothing (p = .120)" },
+    tagline: "Statistics software in the browser that checks a test’s assumptions before it shows a p-value",
     summary:
       "Statistics programs calculate whatever test you click, even when the data does not allow it. StatFlow runs a database and Python inside the browser, says when a test does not fit and which one does, and never uploads the file.",
     proof:
-      "On the demo's clinical trial, the usual t-test finds nothing (p = .120). StatFlow says why it is the wrong test, and the one it suggests finds the effect (p = .004).",
+      "On the demo’s clinical trial, the usual t-test finds nothing (p = .120). StatFlow says why it is the wrong test, and the one it suggests finds the effect (p = .004).",
     highlights: [
       "Calculates every result twice, in TypeScript and with SciPy in WebAssembly, and compares each number before it says “confirmed”.",
       "Opens CSV, Excel, Parquet and JSON files of up to a million rows with DuckDB in a web worker, while the page draws about thirty rows.",
@@ -874,7 +933,7 @@ export const projects: Project[] = [
     decisions: [
       {
         title: "Two engines that share nothing",
-        body: "Python takes a while to download, so a TypeScript engine answers first. The same columns then go to SciPy, statsmodels or scikit-learn in the browser. If the two disagree, the page shows Python's values and says how many differed. The reference numbers behind the tests were also confirmed in R.",
+        body: "Python takes a while to download, so a TypeScript engine answers first. The same columns then go to SciPy, statsmodels or scikit-learn in the browser. If the two disagree, the page shows Python’s values and says how many differed. The reference numbers behind the tests were also confirmed in R.",
       },
       {
         title: "The guard looks at more than a p-value",
@@ -882,7 +941,7 @@ export const projects: Project[] = [
       },
       {
         title: "Rows cannot leave the browser",
-        body: "The page's security policy lets it talk to its own server only, so DuckDB and Python are served from there. The server accepts counts, sums and curves, and refuses a result that still holds single cases. Categories with fewer than five cases are merged before anything is saved.",
+        body: "The page’s security policy lets it talk to its own server only, so DuckDB and Python are served from there. The server accepts counts, sums and curves, and refuses a result that still holds single cases. Categories with fewer than five cases are merged before anything is saved.",
       },
       {
         title: "A script nobody ran is a guess",
@@ -908,8 +967,8 @@ export const projects: Project[] = [
       "The AI reviewer runs on a free quota and can be busy. Everything else works without it.",
     ],
     stack: ["Next.js", "TypeScript", "DuckDB-Wasm", "Pyodide (SciPy, statsmodels)", "Web Workers", "PostgreSQL", "Supabase", "Drizzle ORM", "Vercel AI SDK", "Gemini", "Vitest"],
-    tests: "201 tests run on every push, against real PostgreSQL, DuckDB and the browser's own Python.",
-    image: { src: "/work/statflow.webp", width: 1328, height: 830, alt: "StatFlow result: a warning that Student's t test is not safe for this data, with a button to the Mann–Whitney test, above the distribution of both groups" },
+    tests: "201 tests run on every push, against real PostgreSQL, DuckDB and the browser’s own Python.",
+    image: { src: "/work/statflow.webp", width: 1328, height: 830, alt: "StatFlow result: a warning that Student’s t test is not safe for this data, with a button to the Mann–Whitney test, above the distribution of both groups" },
     links: {
       live: "https://statflow-wasm.vercel.app",
       code: repo("statflow-wasm"),
@@ -921,6 +980,9 @@ export const projects: Project[] = [
     slug: "trailguard",
     name: "TrailGuard Command",
     year: 2026,
+    group: "load",
+    kind: "Race control",
+    metric: { value: "25 min", label: "without a signal, and the runner’s track is filled in" },
     tagline: "Race control for mountain ultras: live positions, lost signals and rescue teams on a 3D map",
     summary:
       "On a 100 km mountain race, a runner without signal and a runner in trouble look the same from race control. TrailGuard knows how far along the trail everyone is, works out what happened in a dead zone, and shows which rescue team gets there first.",
@@ -946,7 +1008,7 @@ export const projects: Project[] = [
       },
       {
         title: "A rounding error that silenced a runner",
-        body: "On the live site one runner's signals all failed. PostGIS had returned a position of 1.0000000000000002 on a scale that ends at 1. The fraction is now kept in range, and that exact spot on the course is a regression test.",
+        body: "On the live site one runner’s signals all failed. PostGIS had returned a position of 1.0000000000000002 on a scale that ends at 1. The fraction is now kept in range, and that exact spot on the course is a regression test.",
       },
       {
         title: "Families cannot see what they should hear from a person",
@@ -954,7 +1016,7 @@ export const projects: Project[] = [
       },
       {
         title: "Nothing is sent before it is stored",
-        body: "The runner's page keeps every position in IndexedDB first and deletes it only after the server has confirmed it. An SOS goes first and alone, so a bad packet cannot hold it back.",
+        body: "The runner’s page keeps every position in IndexedDB first and deletes it only after the server has confirmed it. An SOS goes first and alone, so a bad packet cannot hold it back.",
       },
     ],
     tryIt: [
@@ -980,6 +1042,9 @@ export const projects: Project[] = [
     slug: "pulselake",
     name: "PulseLake",
     year: 2026,
+    group: "load",
+    kind: "API monitoring",
+    metric: { value: "< 200 ms", label: "to store 500 requests" },
     tagline: "API monitoring with a SQL editor that is safe to open to strangers",
     summary:
       "Averages hide the requests that make customers leave. PulseLake collects API events, shows the slowest ones and which service was behind them, raises alerts, and lets anyone on the team question the data in SQL or plain English.",
@@ -1009,7 +1074,7 @@ export const projects: Project[] = [
       },
       {
         title: "Old data leaves without hurting a neighbour",
-        body: "A monthly partition holds every project's events, so dropping it when one project's 7 days are over would erase another's 90. It is dropped only when no project needs it, and shorter retentions are enforced by deleting rows.",
+        body: "A monthly partition holds every project’s events, so dropping it when one project’s 7 days are over would erase another’s 90. It is dropped only when no project needs it, and shorter retentions are enforced by deleting rows.",
       },
       {
         title: "The AI has no privileges",
@@ -1039,11 +1104,14 @@ export const projects: Project[] = [
     slug: "civitascat",
     name: "CivitasCAT",
     year: 2026,
-    tagline: "Practice exams for Indonesia's civil service test, timed by the server and scored by the 2026 rules",
+    group: "load",
+    kind: "Practice exams",
+    metric: { value: "Rank 30", label: "for 24 places: a score that passes and still misses" },
+    tagline: "Practice exams for Indonesia’s civil service test, timed by the server and scored by the 2026 rules",
     summary:
-      "Applicants to Indonesia's civil service often pass the exam's limits and still go no further, because only the top places continue: three times the number of vacancies. CivitasCAT runs the computer-based test as a practice exam and shows whether a score is high enough for the job someone wants.",
+      "Applicants to Indonesia’s civil service often pass the exam’s limits and still go no further, because only the top places continue: three times the number of vacancies. CivitasCAT runs the computer-based test as a practice exam and shows whether a score is high enough for the job someone wants.",
     proof:
-      "Turn off your network in the middle of a practice exam and keep answering. When it comes back, the answers are sent, and the server's clock never stopped.",
+      "Turn off your network in the middle of a practice exam and keep answering. When it comes back, the answers are sent, and the server’s clock never stopped.",
     highlights: [
       "Keeps the answer key out of reach in PostgreSQL: the role that serves signed-in users has no right to read scores or explanations, so a careless query fails instead of leaking.",
       "Ranks candidates in Redis with one number that sorts like the real selection. If Redis is empty or away, PostgreSQL gives the same places.",
@@ -1051,12 +1119,12 @@ export const projects: Project[] = [
     ],
     decisions: [
       {
-        title: "The server's clock is the only clock",
+        title: "The server’s clock is the only clock",
         body: "The browser shows a countdown, but PostgreSQL compares its own time with the end of the exam in the transaction that stores each answer. Redis can turn away a request that is certainly too late. It can never end an exam early or extend one.",
       },
       {
         title: "An answer is not lost on the way",
-        body: "The browser sends one request at a time, merges what changes meanwhile and tries again with growing pauses. Unsent answers stay in the browser's storage, and a reload picks them up.",
+        body: "The browser sends one request at a time, merges what changes meanwhile and tries again with growing pauses. Unsent answers stay in the browser’s storage, and a reload picks them up.",
       },
       {
         title: "The question bank could be guessed",
@@ -1064,11 +1132,11 @@ export const projects: Project[] = [
       },
       {
         title: "The AI reads, the code decides",
-        body: "In the registration simulator, Gemini only reports what is on an example document. The verdict comes from ordinary code with the 2026 document rules, so a sentence hidden in a letter cannot ask to be accepted. With a free API key, the server sends no real person's documents to the AI.",
+        body: "In the registration simulator, Gemini only reports what is on an example document. The verdict comes from ordinary code with the 2026 document rules, so a sentence hidden in a letter cannot ask to be accepted. With a free API key, the server sends no real person’s documents to the AI.",
       },
       {
         title: "The payment popup proves nothing",
-        body: "Paid access starts only from a Midtrans notification with a valid SHA-512 signature, or from the server's own request to Midtrans when that is late. Repeated notifications change nothing, and a refund ends the access.",
+        body: "Paid access starts only from a Midtrans notification with a valid SHA-512 signature, or from the server’s own request to Midtrans when that is late. Repeated notifications change nothing, and a refund ends the access.",
       },
     ],
     tryIt: [
@@ -1095,11 +1163,14 @@ export const projects: Project[] = [
     slug: "archboard-ai",
     name: "ArchBoard AI",
     year: 2026,
+    group: "ai",
+    kind: "Shared whiteboard",
+    metric: { value: "Ctrl+Z", label: "undoes your change and leaves your colleague’s alone" },
     tagline: "A multiplayer whiteboard for system diagrams that compiles them into SQL, Drizzle and Docker Compose",
     summary:
       "Teams sketch architecture and database diagrams together, then rewrite them by hand as migrations and compose files. ArchBoard keeps several editors on one board in real time and turns the finished diagram into code that is checked against it.",
     proof:
-      "Open the demo board in two tabs: an edit in one appears in the other, and Ctrl+Z in the second tab undoes only that tab's own changes.",
+      "Open the demo board in two tabs: an edit in one appears in the other, and Ctrl+Z in the second tab undoes only that tab’s own changes.",
     highlights: [
       "Syncs edits with Yjs CRDTs over Supabase Realtime, so concurrent edits merge without locks or a central server deciding.",
       "Keeps working offline with IndexedDB and merges, rather than overwrites, when it saves to PostgreSQL.",
@@ -1112,7 +1183,7 @@ export const projects: Project[] = [
       },
       {
         title: "Undo belongs to the person who pressed it",
-        body: "`Y.UndoManager` tracks only transactions made by this client, so Ctrl+Z never reverts a collaborator's work.",
+        body: "`Y.UndoManager` tracks only transactions made by this client, so Ctrl+Z never reverts a collaborator’s work.",
       },
       {
         title: "Saving merges instead of overwriting",
@@ -1120,7 +1191,7 @@ export const projects: Project[] = [
       },
       {
         title: "AI output is checked, not trusted",
-        body: "The diagram is sent without coordinates. The answer is parsed by validators: SQL statements must come from an allowlist and match the diagram's tables, columns and keys; Drizzle may import only from `drizzle-orm`; Compose may not run privileged containers or mount the Docker socket. A failing answer gets one repair attempt, and remaining problems are shown as warnings.",
+        body: "The diagram is sent without coordinates. The answer is parsed by validators: SQL statements must come from an allowlist and match the diagram’s tables, columns and keys; Drizzle may import only from `drizzle-orm`; Compose may not run privileged containers or mount the Docker socket. A failing answer gets one repair attempt, and remaining problems are shown as warnings.",
       },
       {
         title: "The diagram is untrusted input",
@@ -1154,6 +1225,9 @@ export const projects: Project[] = [
     slug: "flowforge-ai",
     name: "FlowForge AI",
     year: 2026,
+    group: "ai",
+    kind: "Workflow automation",
+    metric: { value: "1 step", label: "is the most that a crash can cost" },
     tagline: "Visual workflow automation with crash-safe runs and protected outgoing requests",
     summary:
       "Small teams connect a form or a schedule to AI, branching, HTTP calls and email, the kind of job usually wired together in Zapier. FlowForge runs those workflows on a queue, records what every step did, and lets you replay a run after a fix.",
@@ -1187,16 +1261,16 @@ export const projects: Project[] = [
       },
       {
         title: "History that does not change",
-        body: "Every run keeps a copy of the graph and of each step's data, so editing a workflow never rewrites what an old run shows. History is paged with a cursor, so new runs arriving meanwhile cannot repeat or hide rows.",
+        body: "Every run keeps a copy of the graph and of each step’s data, so editing a workflow never rewrites what an old run shows. History is paged with a cursor, so new runs arriving meanwhile cannot repeat or hide rows.",
       },
     ],
     tryIt: [
       "Open the live site and press “Coba demo tanpa daftar” (try the demo without signing up).",
-      "Open a workflow's history, pick a run and inspect each step's input and output.",
+      "Open a workflow’s history, pick a run and inspect each step’s input and output.",
       "Press “Jalankan ulang” (replay) to start a new run from the same input.",
     ],
     limits: [
-      "QStash's free plan allows two active schedules per workspace, and the public demo has none.",
+      "QStash’s free plan allows two active schedules per workspace, and the public demo has none.",
       "Emails from the demo are simulated. The interface is in Indonesian.",
     ],
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Drizzle ORM", "Upstash QStash", "React Flow", "Vercel AI SDK", "Gemini", "Vitest"],
@@ -1212,15 +1286,18 @@ export const projects: Project[] = [
     slug: "slotpay-pos",
     name: "SlotPay POS",
     year: 2026,
+    group: "load",
+    kind: "Booking and checkout",
+    metric: { value: "1 of 10", label: "bookings for the same slot is stored" },
     tagline: "Online booking, point of sale and staff commissions for multi-branch service businesses",
     summary:
       "Barbershops, clinics and studios take bookings online, serve walk-ins at the counter, and pay each staff member a share of every service. SlotPay keeps all three in one place and lets PostgreSQL enforce the rules that cost money when they break.",
     proof:
       "In the test suite, ten bookings for the same barber and time slot arrive at the same moment. Exactly one is stored; PostgreSQL rejects the other nine.",
     highlights: [
-      "Prevents double booking with a PostgreSQL exclusion constraint on each staff member's time ranges, not with a check in application code.",
+      "Prevents double booking with a PostgreSQL exclusion constraint on each staff member’s time ranges, not with a check in application code.",
       "Keeps the commission ledger append-only: a trigger allows only one change, from unpaid to paid out.",
-      "Splits every amount in whole rupiah with BigInt, and a constraint checks that the owner's and staff member's shares add up to the total.",
+      "Splits every amount in whole rupiah with BigInt, and a constraint checks that the owner’s and staff member’s shares add up to the total.",
     ],
     decisions: [
       {
@@ -1229,7 +1306,7 @@ export const projects: Project[] = [
       },
       {
         title: "Businesses cannot see each other",
-        body: "Row-level security separates businesses, and foreign keys use `(id, organization_id)` pairs, so a booking cannot point at another business's service.",
+        body: "Row-level security separates businesses, and foreign keys use `(id, organization_id)` pairs, so a booking cannot point at another business’s service.",
       },
       {
         title: "Commissions cannot be edited quietly",
@@ -1241,17 +1318,17 @@ export const projects: Project[] = [
       },
       {
         title: "Least privilege",
-        body: "There is no service-role key. The server's role may, for example, change only the `payout_status` column of the ledger.",
+        body: "There is no service-role key. The server’s role may, for example, change only the `payout_status` column of the ledger.",
       },
     ],
     tryIt: [
       "Open the live site and press “Coba demo tanpa daftar” (try the demo without signing up).",
       "Open “Kasir” (point of sale), serve a walk-in customer and take payment in cash or QRIS.",
-      "Open “Komisi” (commissions) and mark a barber's unpaid commission as paid.",
+      "Open “Komisi” (commissions) and mark a barber’s unpaid commission as paid.",
     ],
     limits: ["Payments use the Midtrans sandbox.", "The interface is in Indonesian."],
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Drizzle ORM", "Midtrans", "Vitest"],
-    image: { src: "/work/slotpay.webp", width: 1088, height: 680, alt: "SlotPay POS dashboard with today's bookings on a timeline per barber" },
+    image: { src: "/work/slotpay.webp", width: 1088, height: 680, alt: "SlotPay POS dashboard with today’s bookings on a timeline per barber" },
     links: {
       live: "https://slotpay-pos.vercel.app",
       code: repo("slotpay-pos"),
@@ -1263,20 +1340,23 @@ export const projects: Project[] = [
     slug: "hirepulse-ai",
     name: "HirePulse AI",
     year: 2026,
+    group: "ai",
+    kind: "Applicant tracking",
+    metric: { value: "1 min", label: "or so until a resume has its score" },
     tagline: "A multi-tenant applicant tracking system with AI resume scoring and timed interviews",
     summary:
       "Candidates apply with a PDF, a background worker scores the resume against the job, and qualified candidates get a private link to a timed, written technical interview. HR reads the transcript, the scorecard and an integrity report in one place.",
     proof:
       "Apply to a demo job with the sample CV: the resume is scored within about a minute, and a low score sends the candidate to human review rather than rejection.",
     highlights: [
-      "Isolates tenants with PostgreSQL row-level security: a query that forgets its organization filter still returns only the user's own rows, and a test proves it.",
-      "Uploads resumes straight to storage through a one-time path, past Vercel's 4.5 MB request limit, without a service-role key.",
+      "Isolates tenants with PostgreSQL row-level security: a query that forgets its organization filter still returns only the user’s own rows, and a test proves it.",
+      "Uploads resumes straight to storage through a one-time path, past Vercel’s 4.5 MB request limit, without a service-role key.",
       "Treats resume text as untrusted: prompt injection is cleaned, flagged to HR, and the hiring label is computed in code, not by the model.",
     ],
     decisions: [
       {
         title: "Isolation lives in the database",
-        body: "Every dashboard query runs in a transaction that switches to a role restricted by row-level security. Composite foreign keys make it impossible to attach an application to another tenant's job.",
+        body: "Every dashboard query runs in a transaction that switches to a role restricted by row-level security. Composite foreign keys make it impossible to attach an application to another tenant’s job.",
       },
       {
         title: "AI never rejects anyone",
@@ -1314,6 +1394,9 @@ export const projects: Project[] = [
     slug: "rutekita",
     name: "Rutekita",
     year: 2026,
+    group: "load",
+    kind: "Travel API",
+    metric: { value: "0.32 ms", label: "to open the page at position 100,000. Before: 10.96 ms" },
     tagline: "A REST API for shared travel itineraries, with offline check-in",
     summary:
       "Travellers search itineraries others have shared, copy one as their own, and check in at each stop, even without signal. Rutekita is a plain Node.js and PostgreSQL API with hand-written SQL and a framework-free web client.",
